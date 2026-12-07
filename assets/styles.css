@@ -211,6 +211,12 @@ textarea.field__control { height: 100px; resize: none; }
 .article__body h2 { margin-top: 32px; }
 .article__cta { margin-top: 32px; }
 
+/* Framer places these CTAs at the left edge of their column */
+@media (min-width: 900px) {
+  .hero__text .btn,
+  .approach__intro .btn { align-self: flex-end; }
+}
+
 /* ---------- Responsive ---------- */
 /* Framer's own breakpoint (<1200px) only scales the headings */
 @media (max-width: 1199px) {
