@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Generates the site's HTML pages from one template so the header, footer and
+head stay identical everywhere. Run:  python3 tools/build.py
+Edit content here, not in the generated .html files."""
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+
+FIRM = "אלירז מיכאל ושות'"
+FIRM_FULL = "אלירז מיכאל ושות' משרד רואי חשבון"
+EMAIL = "office@eliraz.co.il"
+PHONE = "04-8732323"
+ADDRESS = "דרך עכו 80, קריית ביאליק"
+WAZE = f"https://waze.com/ul?q={quote(ADDRESS, safe='')}&navigate=yes"
+TEL = "tel:" + PHONE.replace("-", "")
+DESC = "ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות."
+
+# Hero video: set to "assets/video/hero.mp4" once the file is in the repo.
+HERO_VIDEO = ""
+
+GUIDES = [
+    {
+        "slug": "exempt-or-registered",
+        "title": "עוסק פטור או עוסק מורשה: מה ההבדל?",
+        "excerpt": "הבחירה שמשפיעה על ההתנהלות העסקית כבר מהיום הראשון.",
+        "image": "hero-photo",
+        "p1": "עוסק פטור ועוסק מורשה הם סיווגים לצורכי מע״מ. הפטור מתייחס לגביית מע״מ בלבד, ולא לפטור ממס הכנסה או מביטוח לאומי. התאמת הסיווג תלויה בין היתר בתחום העיסוק ובמחזור הפעילות.",
+        "h2": "לפני שמקבלים החלטה",
+        "p2": "כדאי לבחון את סוג הלקוחות, ההוצאות והצפי לפעילות. יש מקצועות המחייבים רישום כעוסק מורשה ללא קשר למחזור. מומלץ לקבל ייעוץ אישי ולבדוק את הכללים והתקרות המעודכנים.",
+    },
+    {
+        "slug": "capital-declaration",
+        "title": "הצהרת הון: עושים סדר בתמונה המלאה",
+        "excerpt": "מה כדאי להכין ואיך ניגשים לתהליך בצורה מסודרת.",
+        "image": "about-office",
+        "p1": "הצהרת הון מציגה תמונת מצב של הנכסים וההתחייבויות למועד מסוים, בהתאם לדרישת רשות המסים. הכנה מסודרת מתחילה באיסוף מסמכים ובבדיקת הנתונים.",
+        "h2": "מתכוננים מראש",
+        "p2": "ריכוז אישורי בנקים, מסמכי רכוש, הלוואות והשקעות מסייע לבנות תמונה מלאה. חשוב לשמור מסמכים תומכים ולהיעזר באיש מקצוע לבדיקת אופן הדיווח.",
+    },
+    {
+        "slug": "starting-a-business",
+        "title": "פותחים עסק? מתחילים עם בסיס נכון",
+        "excerpt": "הצעדים החשבונאיים שכדאי להכיר לפני שיוצאים לדרך.",
+        "image": "hero-photo",
+        "p1": "פתיחת עסק היא הזדמנות לבנות הרגלים פיננסיים נכונים. לצד התוכנית העסקית, חשוב להסדיר את הרישום ברשויות הרלוונטיות ואת אופן התיעוד של ההכנסות וההוצאות.",
+        "h2": "בונים שגרת עבודה",
+        "p2": "בחירת מערכת להפקת מסמכים, הפרדה ומעקב אחר כספי העסק ותכנון תזרים הם בסיס חשוב. ליווי מותאם יסייע להבין אילו דיווחים נדרשים ומה מתאים לאופי הפעילות.",
+    },
+]
+
+ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+ARROW_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+
+
+def picture(p, name, alt, sizes, cls="", eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (
+        f'<picture>'
+        f'<source type="image/webp" srcset="{p}assets/img/{name}-960.webp 960w, {p}assets/img/{name}-1600.webp 1600w" sizes="{sizes}">'
+        f'<img src="{p}assets/img/{name}-1600.jpg" srcset="{p}assets/img/{name}-960.jpg 960w, {p}assets/img/{name}-1600.jpg 1600w" sizes="{sizes}" alt="{alt}"{" class=" + chr(34) + cls + chr(34) if cls else ""} {load}>'
+        f'</picture>'
+    )
+
+
+def head(p, title, description, base=""):
+    return f"""<!DOCTYPE html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {base}<title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="theme-color" content="#0a1c30">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:image" content="{p}og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{p}favicon.png">
+  <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
+  <link rel="preload" href="{p}assets/fonts/frank-ruhl-libre-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{p}assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{p}assets/styles.css?v=dev">
+  <script src="{p}assets/main.js?v=dev" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">דילוג לתוכן</a>"""
+
+
+def header(p, home, solid=False):
+    h = "" if home else f"{p}"
+    return f"""
+<header class="site-header{' site-header--solid' if solid else ''}">
+  <div class="container site-header__inner">
+    <a class="brand" href="{p}" aria-label="{FIRM_FULL} — דף הבית">
+      <picture><source srcset="{p}assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="{p}assets/img/logo.png" alt="" width="165" height="144"></picture>
+      <span class="brand__name"><strong>{FIRM}</strong><span>משרד רואי חשבון</span></span>
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <ul class="nav__links">
+        <li><a href="{h}#services">השירותים</a></li>
+        <li><a href="{h}#about">אודות</a></li>
+      </ul>
+      <a class="btn btn--light btn--sm" href="{h}#contact">יצירת קשר {ARROW}</a>
+    </nav>
+  </div>
+</header>"""
+
+
+def footer(p, home):
+    h = "" if home else f"{p}"
+    guides = "\n".join(f'          <li><a href="{p}insights/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDES)
+    return f"""
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <picture><source srcset="{p}assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="{p}assets/img/logo.png" alt="" width="165" height="144"></picture>
+        <p class="footer-brand__name">{FIRM}<br>משרד רואי חשבון</p>
+      </div>
+      <div class="footer-col">
+        <h3>ניווט</h3>
+        <ul>
+          <li><a href="{h}#services">השירותים שלנו</a></li>
+          <li><a href="{h}#about">אודות</a></li>
+          <li><a href="{h}#process">תהליך העבודה</a></li>
+          <li><a href="{h}#contact">יצירת קשר</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>ידע מקצועי</h3>
+        <ul>
+{guides}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>יצירת קשר</h3>
+        <ul>
+          <li><a href="{WAZE}" target="_blank" rel="noopener">{ADDRESS}</a></li>
+          <li><a href="mailto:{EMAIL}"><bdi dir="ltr">{EMAIL}</bdi></a></li>
+          <li><a href="{TEL}"><bdi dir="ltr">{PHONE}</bdi></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© כל הזכויות שמורות - {FIRM_FULL}</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def home():
+    p = ""
+    video = f'<video muted loop playsinline preload="none" data-src="{HERO_VIDEO}" aria-hidden="true"></video>' if HERO_VIDEO else ""
+    services = [
+        ("gold", "01", "business", "ליווי עסקים ועצמאיים"),
+        ("navy", "02", "tax", "ייעוץ מס"),
+        ("photo", "03", "reports", "דוחות שנתיים"),
+        ("line", "04", "bookkeeping", "הנהלת חשבונות"),
+    ]
+    cards = []
+    for i, (style, num, icon, title) in enumerate(services):
+        photo = picture(p, "about-office", "", "(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw") if style == "photo" else ""
+        cards.append(f"""        <li class="service service--{style} reveal reveal-delay-{i}">
+          {photo}
+          <div class="service__top">
+            <span class="service__icon"><i class="icon-{icon}"></i></span>
+            <span class="service__num">{num}</span>
+          </div>
+          <div>
+            <h3 class="service__title">{title}</h3>
+            <span class="service__rule" aria-hidden="true"></span>
+          </div>
+        </li>""")
+    steps = [
+        ("היכרות והבנת הצרכים", "לומדים להכיר את העסק, הפעילות והצרכים הפיננסיים."),
+        ("התאמת השירות", "בוחנים את הצרכים ומתאימים את השירות המקצועי הנדרש."),
+        ("טיפול וליווי מקצועי", "מעניקים שירות מקצועי, זמינות ושקיפות לאורך הדרך."),
+        ("ליווי שוטף", "נשארים בקשר ומלווים את העסק לאורך זמן."),
+    ]
+    step_html = "\n".join(
+        f"""        <li class="step">
+          <span class="step__marker">{i:02d}</span>
+          <h3 class="step__title">{t}</h3>
+          <p class="step__text">{d}</p>
+        </li>""" for i, (t, d) in enumerate(steps, 1))
+    nl = "\n"
+    return f"""{head(p, f"{FIRM_FULL}", DESC)}
+{header(p, True)}
+<main id="main">
+
+  <section class="hero" aria-label="{FIRM}">
+    <div class="hero__media">
+      {picture(p, "hero-photo", "", "100vw", eager=True)}
+      {video}
+    </div>
+    <div class="container hero__content">
+      <div class="hero__inner">
+        <div>
+          <p class="eyebrow reveal">ראיית חשבון · ייעוץ מס · ליווי פיננסי</p>
+          <h1 class="hero__title reveal reveal-delay-1">
+            <span class="display">{FIRM}</span>
+            <span class="sub">משרד רואי חשבון</span>
+          </h1>
+          <p class="lead hero__lead reveal reveal-delay-2">ראיית חשבון, ייעוץ וליווי פיננסי<br>לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+          <div class="hero__actions reveal reveal-delay-3">
+            <a class="btn" href="#contact">יצירת קשר {ARROW}</a>
+          </div>
+        </div>
+        <div class="hero__aside reveal reveal-delay-3">
+          <a href="{WAZE}" target="_blank" rel="noopener">{ADDRESS}</a>
+          <a href="{TEL}"><bdi dir="ltr">{PHONE}</bdi></a>
+        </div>
+      </div>
+    </div>
+    <span class="hero__scroll" aria-hidden="true"></span>
+  </section>
+
+  <section class="section bg-sand" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">השירותים</p>
+          <h2 class="h2">השירותים שלנו</h2>
+        </div>
+      </div>
+      <ul class="services">
+{nl.join(cards)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-paper" id="about">
+    <div class="container about">
+      <div class="about__text reveal">
+        <p class="eyebrow">אודות המשרד</p>
+        <h2 class="h2">אודות</h2>
+        <div class="about__body">
+          <p>משרד אלירז הוא משרד רואי חשבון קטן ובוטיקי שמעניק שירות אישי ומקצועי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+          <p>אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.</p>
+        </div>
+      </div>
+      <figure class="about__media reveal reveal-delay-1">
+        {picture(p, "hero-photo", "משרד אלירז מיכאל ושות'", "(max-width: 860px) 100vw, 50vw")}
+        <figcaption class="about__badge"><picture><source srcset="assets/img/logo.webp" type="image/webp"><img src="assets/img/logo.png" alt="" width="165" height="144"></picture>שירות אישי ומקצועי</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section bg-navy on-dark" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">תהליך העבודה</p>
+          <h2 class="h2">ליווי מקצועי, מהצעד הראשון</h2>
+        </div>
+      </div>
+      <ol class="process">
+{step_html}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-sand" id="contact">
+    <div class="container contact">
+      <div class="reveal">
+        <p class="eyebrow">צרו קשר</p>
+        <h2 class="h2" style="margin-top:24px">יצירת קשר</h2>
+        <ul class="contact__list">
+          <li><a class="contact-item" href="{WAZE}" target="_blank" rel="noopener" aria-label="ניווט בוויז אל {ADDRESS}">
+            <span class="contact-item__label">כתובת</span>
+            <span class="contact-item__value">{ADDRESS}</span>
+            <span class="contact-item__go contact-item__go--waze"><img src="assets/img/waze.png" alt="" width="72" height="72"></span>
+          </a></li>
+          <li><a class="contact-item" href="mailto:{EMAIL}">
+            <span class="contact-item__label">דואר אלקטרוני</span>
+            <span class="contact-item__value"><bdi dir="ltr">{EMAIL}</bdi></span>
+            <span class="contact-item__go">{ARROW_GO}</span>
+          </a></li>
+          <li><a class="contact-item" href="{TEL}">
+            <span class="contact-item__label">טלפון</span>
+            <span class="contact-item__value"><bdi dir="ltr">{PHONE}</bdi></span>
+            <span class="contact-item__go">{ARROW_GO}</span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="form-card reveal reveal-delay-1">
+        <h3 class="form-card__title">השאירו הודעה</h3>
+        <form class="form" id="contact-form" data-to="{EMAIL}" novalidate>
+          <label class="field"><span class="field__label">שם מלא</span><input class="field__control" type="text" name="name" autocomplete="name" required></label>
+          <label class="field"><span class="field__label">טלפון</span><input class="field__control" type="tel" name="phone" autocomplete="tel" dir="ltr"></label>
+          <label class="field"><span class="field__label">במה נוכל לעזור?</span><textarea class="field__control" name="message"></textarea></label>
+          <p class="form__note" aria-live="polite"></p>
+          <button class="btn btn--navy" type="submit">שליחה {ARROW}</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+{footer(p, True)}"""
+
+
+def guide_page(g):
+    p = "../../"
+    others = "\n".join(
+        f"""        <a class="guide" href="{p}insights/{o['slug']}/"><span class="eyebrow">ידע מקצועי</span><span class="guide__title">{o['title']}</span><span>{o['excerpt']}</span><span class="guide__more">לקריאה ←</span></a>"""
+        for o in GUIDES if o is not g)
+    return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'])}
+{header(p, False, solid=True)}
+<main id="main">
+  <section class="page-hero on-dark">
+    <div class="container">
+      <p class="breadcrumb"><a href="{p}">דף הבית</a> / ידע מקצועי</p>
+      <h1 class="h2">{g['title']}</h1>
+    </div>
+  </section>
+  <article class="article">
+    <div class="article__inner">
+      <div class="article__image">{picture(p, g['image'], "", "(max-width: 860px) 100vw, 760px", eager=True)}</div>
+      <div class="article__body">
+        <p>{g['p1']}</p>
+        <h2>{g['h2']}</h2>
+        <p>{g['p2']}</p>
+        <p class="article__note">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי.</p>
+      </div>
+      <div class="article__cta">
+        <p>רוצים לבדוק מה מתאים לעסק שלכם?</p>
+        <a class="btn btn--navy" href="{p}#contact">יצירת קשר {ARROW}</a>
+      </div>
+    </div>
+  </article>
+  <section class="section bg-sand" style="padding-block: 88px">
+    <div class="container">
+      <p class="eyebrow" style="margin-bottom: 32px">מדריכים נוספים</p>
+      <div class="guides">
+{others}
+      </div>
+    </div>
+  </section>
+</main>
+{footer(p, False)}"""
+
+
+def not_found():
+    p = "/mikieliraz/"
+    return f"""{head(p, f"הדף לא נמצא | {FIRM_FULL}", DESC)}
+<main id="main" class="notfound">
+  <div>
+    <p class="display">404</p>
+    <p class="lead">הדף שחיפשתם לא נמצא.</p>
+    <a class="btn" href="{p}">חזרה לדף הבית {ARROW}</a>
+  </div>
+</main>
+</body>
+</html>
+"""
+
+
+def write(rel, html):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html, encoding="utf-8")
+    print("wrote", rel)
+
+
+write("index.html", home())
+for g in GUIDES:
+    write(f"insights/{g['slug']}/index.html", guide_page(g))
+write("404.html", not_found())

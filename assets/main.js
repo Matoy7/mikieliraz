@@ -1,0 +1,57 @@
+// Site behaviour: solid header on scroll, reveal-on-scroll, hero video, mailto contact form.
+(function () {
+  document.documentElement.classList.remove("no-js");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header turns solid once the hero is scrolled past */
+  const header = document.querySelector(".site-header");
+  if (header && !header.classList.contains("site-header--solid")) {
+    const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* Reveal-on-scroll */
+  const targets = document.querySelectorAll(".reveal, .process");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach((t) => io.observe(t));
+  } else {
+    targets.forEach((t) => t.classList.add("is-visible"));
+  }
+
+  /* Hero video: loads only when a source is configured (data-src), the visitor
+     doesn't prefer reduced motion and isn't on Save-Data. Until it plays, the photo shows. */
+  const video = document.querySelector(".hero__media video");
+  const conn = navigator.connection || {};
+  if (video && video.dataset.src && !reduceMotion && !conn.saveData) {
+    video.src = video.dataset.src;
+    video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+    video.play().catch(() => {});
+  }
+
+  /* Contact form → opens the visitor's email app with the message pre-filled */
+  const form = document.getElementById("contact-form");
+  if (form) {
+    const note = form.querySelector(".form__note");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = form.elements.name.value.trim();
+      const phone = form.elements.phone.value.trim();
+      const message = form.elements.message.value.trim();
+      if (!name || (!phone && !message)) {
+        note.textContent = "נא למלא שם ואת מספר הטלפון או את תוכן הפנייה.";
+        return;
+      }
+      const subject = `פנייה מהאתר — ${name}`;
+      const details = [`שם: ${name}`, phone ? `טלפון: ${phone}` : null].filter(Boolean).join("\n");
+      const body = message ? `${details}\n\n${message}` : details;
+      window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.textContent = "תוכנת הדואר שלך נפתחה עם הפנייה — נותר רק לשלוח.";
+    });
+  }
+})();

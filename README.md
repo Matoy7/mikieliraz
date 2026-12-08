@@ -1,12 +1,19 @@
-# אלירז מיכאל ושות׳ — משרד רואי חשבון
+# אלירז מיכאל ושות' — משרד רואי חשבון
 
-Static website (HTML/CSS, no build step), rebuilt from the Framer site.
+Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies, in an Accora-inspired editorial design.
 
-- `index.html` — home page
-- `insights/<slug>/index.html` — the three guide pages
-- `assets/styles.css`, `assets/form.js`
+## Structure
+- `tools/build.py` generates every page (`index.html`, `insights/*/index.html`, `404.html`) from one template, so the header, footer and head stay identical. **Edit content there, then run `python3 tools/build.py`.**
+- `assets/styles.css`: the design system (colors, type, sections, responsive, motion).
+- `assets/main.js`: header on scroll, reveal animations, the hero video loader, and the contact form (opens the visitor's email app addressed to office@eliraz.co.il).
+- `assets/fonts/`: self-hosted Frank Ruhl Libre and Heebo (SIL OFL).
+- `assets/img/`, `assets/icons/`: the logo, photos and icons from the original site (Matoy7/miki-eliraz), optimized as WebP/JPEG at 960/1600px.
 
-Every push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`. The workflow replaces `?v=dev` on CSS/JS links with the commit hash so browsers always load the latest files.
+## Hero video
+1. Add an MP4 (H.264, ~10–15s loop, ≤ 4 MB, 1920×1080) at `assets/video/hero.mp4`.
+2. Set `HERO_VIDEO = "assets/video/hero.mp4"` in `tools/build.py` and rebuild.
 
-## Contact form
-Set `FORM_ENDPOINT` in `assets/form.js` to a form backend (Formspree, Web3Forms, etc.) to start receiving submissions.
+Until a video is set, the hero shows the office photo. The video is skipped for visitors with reduced-motion or Save-Data enabled.
+
+## Deploy
+Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
