@@ -276,33 +276,6 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .why-card:nth-child(even) p { color: var(--grey); }
 
 /* =========================================================================
-   Testimonials → principles carousel
-   ========================================================================= */
-.quotes { background: var(--cream); padding: 60px 0 60px; }
-.quotes__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.quotes__head > div { flex: 1; }
-.quotes__head .h2 + .h2 { color: var(--grey-light); }
-.quotes__head p { max-width: 360px; color: var(--grey); }
-.carousel { margin-top: 40px; overflow: hidden; }
-.carousel__track { display: flex; gap: 10px; transition: transform .8s var(--ease); }
-.quote {
-  flex: 0 0 100%; display: grid; grid-template-columns: 240px 1fr 1px 237px; gap: 32px;
-  padding: 24px; background: var(--white); border-radius: var(--radius); min-height: 288px;
-}
-.quote img { width: 240px; height: 240px; object-fit: cover; border-radius: var(--radius-xs); }
-.quote__body { display: flex; flex-direction: column; justify-content: space-between; padding-block: 4px; }
-.quote blockquote { font-size: var(--fs-small); line-height: 1.4; color: var(--grey); max-width: 591px; }
-.quote cite { font-style: normal; font-size: var(--fs-small); font-weight: 600; color: var(--grey); }
-.quote cite span { display: block; font-weight: 400; font-size: 14px; }
-.quote__rule { background: var(--line); }
-.quote__stat { display: flex; flex-direction: column; justify-content: flex-end; }
-.quote__stat p { margin-top: 4px; font-size: 14px; color: var(--grey); }
-.carousel__nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
-.carousel__nav button { width: 32px; height: 32px; border-radius: 40px; border: 0; background: rgba(0, 0, 0, .2); color: var(--white); display: grid; place-items: center; cursor: pointer; transition: background-color .3s var(--ease); }
-.carousel__nav button:hover { background: var(--ink); }
-.carousel__nav svg { width: 14px; height: 14px; }
-
-/* =========================================================================
    FAQ
    ========================================================================= */
 .faq { background: var(--cream); padding: 60px 0 100px; }
@@ -396,10 +369,6 @@ html.lenis, html.lenis body { height: auto; }
     .services__sticky { grid-template-columns: 220px 1fr; }
   .panel { grid-template-columns: 260px 1fr; }
   .ind-grid { grid-template-columns: repeat(3, 1fr); }
-  .quote { grid-template-columns: 200px 1fr; }
-  .quote img { width: 200px; height: 200px; }
-  .quote__rule { display: none; }
-  .quote__stat { grid-column: 2; }
   .footer-card { width: calc(100% - 48px); }
   .footer-top { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
   .footer-brand { grid-column: 1 / -1; }
@@ -441,10 +410,6 @@ html.lenis, html.lenis body { height: auto; }
 
   .ind-grid { grid-template-columns: 1fr 1fr; }
   .why-card { transform: none; }
-  .quotes__head { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .quote { grid-template-columns: 1fr; }
-  .quote img { width: 100%; height: 260px; }
-  .quote__stat { grid-column: auto; }
   .faq__q { font-size: 17px; }
   .cta { padding: 70px 0 70px; }
   .footer-card { width: calc(100% - 40px); padding: 24px 24px 0; }

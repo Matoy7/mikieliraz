@@ -20,8 +20,8 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
   - the audience cards rise in, and the Mission sheet stays sticky while About slides over it;
   - the services panel stays sticky while scrolling advances the tabs;
   - the "why" cards stick in place and fan out with scroll, and the process ticks light up in sequence;
-  - a client-type marquee, a statement carousel and a FAQ accordion.
-- **Content:** all copy is in `tools/build.py` (SERVICES, AUDIENCE, WHY, QUOTES, FAQ). There are no invented statistics or testimonials: the carousel quotes the firm's own statements.
+  - a client-type marquee and a FAQ accordion.
+- **Content:** all copy is in `tools/build.py` (SERVICES, AUDIENCE, WHY, FAQ). There are no invented statistics or testimonials.
 
 ## Hero video
 Current clip: "A Person Writing in a Paper while Working" by RDNE Stock project on Pexels, under the Pexels License (free for commercial use): https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/

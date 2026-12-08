@@ -96,8 +96,6 @@ def head(p, title, description, base=""):
 
 
 CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
-ARROW_R = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>'
-ARROW_L = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>'
 
 NAV = [("#services", "השירותים"), ("#about", "אודות"), ("#why", "למה אנחנו"), ("#faq", "שאלות נפוצות")]
 
@@ -218,15 +216,6 @@ WHY = [
     {"big": "1:1", "title": "ליווי לאורך כל הדרך", "text": "מכירים אותך בשם, מבינים את הצרכים ומתאימים את הפתרון."},
 ]
 
-QUOTES = [
-    {"img": "hero-photo", "q": "אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.",
-     "big": "1:1", "sub": "ליווי אישי לאורך כל הדרך"},
-    {"img": "service-business", "q": "משרד אישי ונגיש, עם הקפדה מקצועית וראייה רחבה. מההתנהלות השוטפת ועד לתכנון הצעד הבא — יש עם מי להתייעץ.",
-     "big": "שקיפות", "sub": "בכל שלב ובכל דיווח"},
-    {"img": "service-tax", "q": "באלירז מיכאל ושות׳ אנחנו מאמינים שראיית חשבון טובה מתחילה בהקשבה. אנחנו לומדים את העסק שלך, מבינים את האתגרים ומלווים אותך בקבלת ההחלטות הקטנות והגדולות.",
-     "big": "4", "sub": "תחומי שירות תחת קורת גג אחת"},
-]
-
 FAQ = [
     ("אילו שירותים המשרד מעניק?",
      "הנהלת חשבונות, שירותי חשבות שכר, דוחות שנתיים והצהרות הון, ייעוץ ותכנון מס, ליווי עצמאים ופתיחת עסקים ושירותים לחברות בע״מ."),
@@ -281,12 +270,6 @@ def home():
         top = f'<p class="h3">{w["big"]}</p>' if "big" in w else f'<span class="icon icon--{w["icon"]} why-card__icon"></span>'
         why.append(f"""<li class="why-card" style="--k:{2 - k}">{top}<h3 class="h5">{w['title']}</h3><p>{w['text']}</p></li>""")
 
-    quotes = "".join(f"""<figure class="quote">
-          {picture(p, q['img'], '', '240px', widths=(480, 960) if q['img'].startswith('service') else (960, 1600))}
-          <div class="quote__body"><blockquote>״{q['q']}״</blockquote><figcaption><cite>{FIRM}<span>משרד רואי חשבון</span></cite></figcaption></div>
-          <span class="quote__rule" aria-hidden="true"></span>
-          <div class="quote__stat"><p class="h3">{q['big']}</p><p>{q['sub']}</p></div>
-        </figure>""" for q in QUOTES)
 
     faq = "".join(f"""<div class="faq__item fade-up" style="--d:{k * 70}ms">
           <button class="faq__q" type="button" aria-expanded="false">{q}<i aria-hidden="true"></i></button>
@@ -393,17 +376,6 @@ def home():
         <p class="lead fade-up" style="--d:200ms">משרד אישי ונגיש, עם הקפדה מקצועית וראייה רחבה — שותף לדרך בכל החלטה פיננסית.</p>
       </div>
       <ul class="why__cards">{"".join(why)}</ul>
-    </div>
-  </section>
-
-  <section class="quotes" aria-labelledby="quotes-title">
-    <div class="container">
-      <div class="quotes__head">
-        <div><h2 class="h2 split" id="quotes-title">שותפות אמיתית</h2><p class="h2 split" style="--d:150ms">תוצאות לאורך זמן</p></div>
-        <p class="fade-up">כך אנחנו רואים את העבודה עם כל לקוח — מההתנהלות השוטפת ועד לתכנון הצעד הבא.</p>
-      </div>
-      <div class="carousel fade-up"><div class="carousel__track">{quotes}</div></div>
-      <div class="carousel__nav"><button type="button" data-prev aria-label="הקודם">{ARROW_R}</button><button type="button" data-next aria-label="הבא">{ARROW_L}</button></div>
     </div>
   </section>
 
