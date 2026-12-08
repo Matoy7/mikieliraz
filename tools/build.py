@@ -16,8 +16,9 @@ WAZE = f"https://waze.com/ul?q={quote(ADDRESS, safe='')}&navigate=yes"
 TEL = "tel:" + PHONE.replace("-", "")
 DESC = "ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות."
 
-# Hero video: set to "assets/video/hero.mp4" once the file is in the repo.
-HERO_VIDEO = ""
+# Hero video: run tools/encode-hero-video.sh on the source clip, then set to True.
+HERO_VIDEO = False
+
 
 GUIDES = [
     {
@@ -168,7 +169,15 @@ def section_head(eyebrow, title, tag="h2"):
 
 def home():
     p = ""
-    video = f'<video muted loop playsinline preload="none" data-src="{HERO_VIDEO}" aria-hidden="true"></video>' if HERO_VIDEO else ""
+    if HERO_VIDEO:
+        media = f"""<picture>
+        <source media="(max-width: 860px)" srcset="assets/video/hero-poster-mobile.jpg">
+        <img class="hero__poster" src="assets/video/hero-poster.jpg" alt="" fetchpriority="high">
+      </picture>
+      <video class="hero__video" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
+             data-webm="assets/video/hero-1080.webm" data-mp4="assets/video/hero-1080.mp4" data-mobile="assets/video/hero-mobile.mp4"></video>"""
+    else:
+        media = picture(p, "hero-photo", "", "100vw", eager=True)
     services = [
         ("01", "business", "ליווי עסקים ועצמאיים"),
         ("02", "tax", "ייעוץ מס"),
@@ -207,9 +216,8 @@ def home():
 <main id="main">
 
   <section class="hero on-dark" aria-label="{FIRM}">
-    <div class="hero__media">
-      {picture(p, "hero-photo", "", "100vw", eager=True)}
-      {video}
+    <div class="hero__media{' hero__media--video' if HERO_VIDEO else ''}">
+      {media}
     </div>
     <div class="container">
       <div class="hero__content">

@@ -19,11 +19,16 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
 - **Components:** `.section-head` (eyebrow + heading); `.btn` (gold), `.btn--navy`, `.btn--outline`, in sizes `--sm`/`--lg`; `.icon--*` (the original site's icons, colored with currentColor).
 - **Breakpoints:** 1080, 860 and 560px.
 
-## Hero video
-1. Add an MP4 (H.264, ~10–15s loop, ≤ 4 MB, 1920×1080) at `assets/video/hero.mp4`.
-2. Set `HERO_VIDEO = "assets/video/hero.mp4"` in `tools/build.py` and rebuild.
+## Hero video (Envato)
+1. Download the clip from Envato (the highest-quality MP4 your license allows).
+2. Run `tools/encode-hero-video.sh <clip.mp4> [focus-x%] [start-sec] [duration-sec]`. Requires ffmpeg. It writes to `assets/video/`:
+   - `hero-1080.mp4` (H.264) and `hero-1080.webm` (VP9): desktop and tablet, 1920×1080, no audio, faststart.
+   - `hero-mobile.mp4`: a 720×1280 vertical crop centered on `focus-x%`. Point that at the hands and documents.
+   - `hero-poster.jpg` and `hero-poster-mobile.jpg`: the first frames, shown instantly and as the fallback.
+3. Set `HERO_VIDEO = True` in `tools/build.py`, run `python3 tools/build.py`, and push.
+4. If the subject sits off-center on wide screens, adjust `--hero-focus-x` on `.hero__media` in `assets/styles.css`.
 
-Until a video is set, the hero shows the office photo. The video is skipped for visitors with reduced-motion or Save-Data enabled.
+Behavior: the video is muted, loops, plays inline and has no controls. It starts loading after the page has loaded and fades in only once frames are actually playing. Visitors with reduced motion or Save-Data enabled, and browsers that block autoplay, keep the poster. Until a video is set, the hero shows the office photo.
 
 ## Deploy
 Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.

@@ -38,14 +38,31 @@
     targets.forEach((t) => t.classList.add("is-visible"));
   }
 
-  /* Hero video: loads only when a source is configured (data-src), the visitor
-     doesn't prefer reduced motion and isn't on Save-Data. Until it plays, the photo shows. */
-  const video = document.querySelector(".hero__media video");
+  /* Hero video: muted, looping, inline, no controls. Loads after the page has loaded
+     (never delays the first paint), picks the mobile crop on narrow screens, and is
+     skipped for reduced-motion / Save-Data visitors — they keep the poster image. */
+  const video = document.querySelector(".hero__video");
   const conn = navigator.connection || {};
-  if (video && video.dataset.src && !reduceMotion && !conn.saveData) {
-    video.src = video.dataset.src;
-    video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
-    video.play().catch(() => {});
+  if (video && !reduceMotion && !conn.saveData) {
+    const start = () => {
+      const mobile = window.matchMedia("(max-width: 860px)").matches;
+      const sources = mobile
+        ? [[video.dataset.mobile, "video/mp4"]]
+        : [[video.dataset.webm, "video/webm"], [video.dataset.mp4, "video/mp4"]];
+      sources.forEach(([src, type]) => {
+        if (!src) return;
+        const s = document.createElement("source");
+        s.src = src; s.type = type;
+        video.appendChild(s);
+      });
+      video.muted = true;
+      video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+      video.load();
+      const p = video.play();
+      if (p) p.catch(() => {});   // autoplay blocked → poster stays
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
   }
 
   /* Contact form → opens the visitor's email app with the message pre-filled */
