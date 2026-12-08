@@ -10,14 +10,18 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
 - Fonts (Google Fonts): Heebo ExtraBold 800 for primary headlines and the brand name; Assistant 600 for secondary headings; Assistant 400 for body text, subtitles and UI.
 - `assets/img/`, `assets/icons/`: the logo, photos and icons from the original site (Matoy7/miki-eliraz), optimized as WebP/JPEG at 960/1600px.
 
-## Design system (all values are tokens at the top of `assets/styles.css`)
-- **Colors:** navy `#172B40`, champagne gold `#D6AD68` (accent only: primary CTA, rules, highlights), white, warm off-white `#F5F1E9`, warm gray `#E2DED6` (lines and borders). Muted text uses navy or white at reduced opacity, never a new color.
-- **Type:** Heebo 800 for the hero, brand name and section headings (`.display`, `.h2`); Assistant 600 for secondary headings (`.h3`); Assistant 400 for body text and subtitles; Assistant 500/600 for UI.
-- **Spacing:** a 4/8px scale, `--s-1` … `--s-12`. Sections share `--section` padding, and every heading block sits `--head-gap` above its content.
-- **Layout:** a 1240px container on a 12-column grid with a `--grid-gap` gutter.
-- **Shape:** one radius (`--radius`, 6px) for cards, images and inputs; pill buttons; one shadow (`--shadow`).
-- **Components:** `.section-head` (eyebrow + heading); `.btn` (gold), `.btn--navy`, `.btn--outline`, in sizes `--sm`/`--lg`; `.icon--*` (the original site's icons, colored with currentColor).
-- **Breakpoints:** 1080, 860 and 560px.
+## Design system (recreated from the Accora reference, mirrored for RTL)
+- **Palette:** #111111 ink, #F7F2EB cream, #F1EADE sand, #FEE600 yellow accent, #575757 grey, white.
+- **Type:** Heebo 800 for headlines, at 68 / 50 / 40px (h1 / h2 / h3). Assistant 600 for 28 / 22 / 18px headings, Assistant 400 for 16px body text. Breakpoints at 1199 and 809px.
+- **Layout:** a 1200px container, a fixed 57px dark header with rounded bottom corners, a 600px video hero, and section rhythm taken from the reference.
+- **Effects** (in `assets/main.js`):
+  - Lenis smooth scroll;
+  - headings reveal word by word with a blur, and blocks fade up;
+  - the audience cards rise in, and the Mission sheet stays sticky while About slides over it;
+  - the services panel stays sticky while scrolling advances the tabs;
+  - the "why" cards stick in place and fan out with scroll, and the process ticks light up in sequence;
+  - a client-type marquee, a statement carousel and a FAQ accordion.
+- **Content:** all copy is in `tools/build.py` (SERVICES, AUDIENCE, WHY, QUOTES, FAQ). There are no invented statistics or testimonials: the carousel quotes the firm's own statements.
 
 ## Hero video
 Current clip: "A Person Writing in a Paper while Working" by RDNE Stock project on Pexels, under the Pexels License (free for commercial use): https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/
