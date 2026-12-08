@@ -17,7 +17,7 @@ TEL = "tel:" + PHONE.replace("-", "")
 DESC = "ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות."
 
 # Hero video: run tools/encode-hero-video.sh on the source clip, then set to True.
-HERO_VIDEO = False
+HERO_VIDEO = True
 
 
 GUIDES = [

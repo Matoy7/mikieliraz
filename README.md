@@ -19,16 +19,22 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
 - **Components:** `.section-head` (eyebrow + heading); `.btn` (gold), `.btn--navy`, `.btn--outline`, in sizes `--sm`/`--lg`; `.icon--*` (the original site's icons, colored with currentColor).
 - **Breakpoints:** 1080, 860 and 560px.
 
-## Hero video (Envato)
-1. Download the clip from Envato (the highest-quality MP4 your license allows).
-2. Run `tools/encode-hero-video.sh <clip.mp4> [focus-x%] [start-sec] [duration-sec]`. Requires ffmpeg. It writes to `assets/video/`:
-   - `hero-1080.mp4` (H.264) and `hero-1080.webm` (VP9): desktop and tablet, 1920×1080, no audio, faststart.
-   - `hero-mobile.mp4`: a 720×1280 vertical crop centered on `focus-x%`. Point that at the hands and documents.
-   - `hero-poster.jpg` and `hero-poster-mobile.jpg`: the first frames, shown instantly and as the fallback.
-3. Set `HERO_VIDEO = True` in `tools/build.py`, run `python3 tools/build.py`, and push.
-4. If the subject sits off-center on wide screens, adjust `--hero-focus-x` on `.hero__media` in `assets/styles.css`.
+## Hero video
+Current clip: "A Person Writing in a Paper while Working" by RDNE Stock project on Pexels, under the Pexels License (free for commercial use): https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/
 
-Behavior: the video is muted, loops, plays inline and has no controls. It starts loading after the page has loaded and fades in only once frames are actually playing. Visitors with reduced motion or Save-Data enabled, and browsers that block autoplay, keep the poster. Until a video is set, the hero shows the office photo.
+Encoded with:
+`MOBILE_HEIGHT=1700 FOCUS_Y=100 tools/encode-hero-video.sh <clip.mp4> 40`
+
+The script needs ffmpeg and writes to `assets/video/`:
+- `hero-1080.webm` (VP9) and `hero-1080.mp4` (H.264): desktop and tablet, 1920×1080, no audio, faststart.
+- `hero-mobile.mp4`: a 720×1280 crop on the hand and pen.
+- `hero-poster.jpg` and `hero-poster-mobile.jpg`: the first frames.
+
+The loop is seamless: the last second crossfades into the opening frames.
+
+To swap the clip, run the script on a new source, set `HERO_VIDEO = True` in `tools/build.py`, rebuild and push. On screens wider than 860px, the frame is enlarged from its right edge (`--hero-video-scale` in `assets/styles.css`) so the subject sits left of the text.
+
+Behavior: the video is muted, loops, plays inline and has no controls. It loads after the page has loaded and fades in on its first played frame. Visitors with reduced motion or Save-Data enabled, and browsers that block autoplay, keep the poster.
 
 ## Deploy
 Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
