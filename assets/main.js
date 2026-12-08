@@ -39,7 +39,7 @@
   });
 
   /* Reveal on view */
-  const reveal = document.querySelectorAll(".split, .fade-up, .rise, .spark, [data-ticks]");
+  const reveal = document.querySelectorAll(".split, .fade-up, .rise, [data-ticks]");
   if ("IntersectionObserver" in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });

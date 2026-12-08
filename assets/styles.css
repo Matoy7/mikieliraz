@@ -197,12 +197,6 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .widget__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pill { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 30px; background: var(--yellow); font-size: 12px; font-weight: 600; }
 .widget__sub { margin-top: 2px; font-size: 14px; color: var(--grey); }
-.widget__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--grey); }
-.widget__foot strong { font-family: var(--font-display); font-weight: 800; color: var(--ink); font-size: 18px; }
-.about .widget { width: 380px; min-height: 214px; inset-inline-start: 120px; top: 170px; }
-.spark { width: 100%; height: 76px; margin-top: 8px; }
-.spark path { fill: none; stroke: var(--yellow); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.8s var(--ease) .3s; }
-.is-visible .spark path, .spark.is-visible path { stroke-dashoffset: 0; }
 
 /* =========================================================================
    Services (sticky panel; tabs advance with scroll)
@@ -399,8 +393,7 @@ html.lenis, html.lenis body { height: auto; }
   :root { --gutter: 40px; --fs-h1: 56px; --fs-h2: 44px; --fs-h3: 34px; }
   .about__media { width: 46%; inset-inline-end: calc(-1 * var(--gutter)); }
   .about__text { width: 50%; }
-  .about .widget { inset-inline-start: 40px; width: 320px; }
-  .services__sticky { grid-template-columns: 220px 1fr; }
+    .services__sticky { grid-template-columns: 220px 1fr; }
   .panel { grid-template-columns: 260px 1fr; }
   .ind-grid { grid-template-columns: repeat(3, 1fr); }
   .quote { grid-template-columns: 200px 1fr; }
@@ -435,8 +428,7 @@ html.lenis, html.lenis body { height: auto; }
   .about__inner { padding: 60px 0 0; }
   .about__text { width: 100%; }
   .about__media { position: relative; inset: auto; width: calc(100% + 40px); margin: 40px -20px 0; height: 420px; }
-  .about .widget { inset-inline-start: 20px; top: auto; bottom: 20px; width: calc(100% - 40px); }
-
+  
   .services { padding-bottom: 40px; }
   .services__track { height: auto; }
   .services__sticky { position: static; display: block; height: auto; }

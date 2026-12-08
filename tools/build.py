@@ -354,11 +354,6 @@ def home():
         </div>
         <div class="about__media">
           {picture(p, "hero-photo", "משרד אלירז מיכאל ושות׳", "(max-width: 809px) 100vw, 640px")}
-          <div class="widget fade-up" style="--d:300ms" aria-hidden="true">
-            <div class="widget__head"><span class="h6">תמונה פיננסית ברורה</span><span class="pill">↗ מעודכן</span></div>
-            <svg class="spark" viewBox="0 0 340 76" preserveAspectRatio="none"><path d="M4 62 C 40 60, 60 40, 96 46 S 150 64, 186 40 S 250 30, 280 24 S 320 10, 336 6"/></svg>
-            <div class="widget__foot"><span>דיווח שוטף</span><strong>בזמן</strong></div>
-          </div>
         </div>
       </div>
     </section>
