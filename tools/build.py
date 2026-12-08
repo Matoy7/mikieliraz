@@ -87,6 +87,7 @@ def head(p, title, description, base=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Heebo:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{p}assets/styles.css?v=dev">
+  <script src="{p}assets/vendor/lenis.min.js?v=dev" defer></script>
   <script src="{p}assets/main.js?v=dev" defer></script>
 </head>
 <body>

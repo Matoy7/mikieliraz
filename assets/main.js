@@ -3,6 +3,20 @@
   document.documentElement.classList.remove("no-js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Smooth scrolling (Lenis). Native scrolling for reduced-motion visitors and on touch. */
+  if (window.Lenis && !reduceMotion) {
+    window.lenis = new window.Lenis({
+      lerp: 0.1,               // glide strength (Lenis default)
+      smoothWheel: true,       // smooth mouse wheel and trackpad
+      syncTouch: false,        // touch scrolling stays native on phones
+      autoRaf: true,           // Lenis runs its own animation loop
+      autoResize: true,
+      allowNestedScroll: true, // inner scroll boxes keep native scrolling
+      anchors: true,           // #section links glide too (offset comes from CSS scroll-padding-top)
+      virtualScroll: ({ event }) => !event.defaultPrevented, // skip events another handler already took
+    });
+  }
+
   /* Header turns solid once the hero is scrolled past */
   const header = document.querySelector(".site-header");
   if (header && !header.classList.contains("site-header--solid")) {

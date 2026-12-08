@@ -413,6 +413,14 @@ textarea.field__control { height: 128px; padding: var(--s-3) var(--s-4); resize:
 .notfound .display { color: var(--gold); }
 .notfound .lead { margin-block: var(--s-4) var(--s-7); color: var(--text-on-dark-muted); }
 
+/* Lenis smooth scroll (assets/vendor/lenis.min.js). While Lenis is active it
+   replaces native smooth scrolling; scroll-padding-top still sets the header offset. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
 /* =========================================================================
    10. Motion
    ========================================================================= */
