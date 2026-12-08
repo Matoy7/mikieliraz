@@ -288,7 +288,7 @@ def home():
     <div class="container hero__inner">
       <div class="hero__content">
         <p class="tags fade-up"><span>ראיית חשבון</span><i></i><span>ייעוץ מס</span><i></i><span>ליווי פיננסי</span></p>
-        <h1 class="h1 hero__title split" style="--d:100ms"><span>{FIRM}</span> <span>משרד רואי חשבון</span></h1>
+        <h1 class="h1 hero__title split" style="--d:100ms"><span>{FIRM}</span> <span class="hero__title-sub">משרד רואי חשבון</span></h1>
         <p class="hero__lead fade-up" style="--d:500ms">ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
         <div class="hero__actions fade-up" style="--d:650ms"><a class="btn" href="#contact">יצירת קשר</a></div>
       </div>
