@@ -80,8 +80,9 @@ def head(p, title, description, base=""):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="{p}favicon.png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
-  <link rel="preload" href="{p}assets/fonts/frank-ruhl-libre-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{p}assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Heebo:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{p}assets/styles.css?v=dev">
   <script src="{p}assets/main.js?v=dev" defer></script>
 </head>

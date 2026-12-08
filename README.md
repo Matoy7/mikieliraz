@@ -6,7 +6,7 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
 - `tools/build.py` generates every page (`index.html`, `insights/*/index.html`, `404.html`) from one template, so the header, footer and head stay identical. **Edit content there, then run `python3 tools/build.py`.**
 - `assets/styles.css`: the design system (colors, type, sections, responsive, motion).
 - `assets/main.js`: header on scroll, reveal animations, the hero video loader, and the contact form (opens the visitor's email app addressed to office@eliraz.co.il).
-- `assets/fonts/`: self-hosted Frank Ruhl Libre and Heebo (SIL OFL).
+- Fonts (Google Fonts): Heebo ExtraBold 800 for primary headlines and the brand name; Assistant 600 for secondary headings; Assistant 400 for body text, subtitles and UI.
 - `assets/img/`, `assets/icons/`: the logo, photos and icons from the original site (Matoy7/miki-eliraz), optimized as WebP/JPEG at 960/1600px.
 
 ## Hero video
