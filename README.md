@@ -9,6 +9,15 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
 - Fonts (Google Fonts): Heebo ExtraBold 800 for primary headlines and the brand name; Assistant 600 for secondary headings; Assistant 400 for body text, subtitles and UI.
 - `assets/img/`, `assets/icons/`: the logo, photos and icons from the original site (Matoy7/miki-eliraz), optimized as WebP/JPEG at 960/1600px.
 
+## Design system (all values are tokens at the top of `assets/styles.css`)
+- **Colors:** navy `#172B40`, champagne gold `#D6AD68` (accent only: primary CTA, rules, highlights), white, warm off-white `#F5F1E9`, warm gray `#E2DED6` (lines and borders). Muted text uses navy or white at reduced opacity, never a new color.
+- **Type:** Heebo 800 for the hero, brand name and section headings (`.display`, `.h2`); Assistant 600 for secondary headings (`.h3`); Assistant 400 for body text and subtitles; Assistant 500/600 for UI.
+- **Spacing:** a 4/8px scale, `--s-1` … `--s-12`. Sections share `--section` padding, and every heading block sits `--head-gap` above its content.
+- **Layout:** a 1240px container on a 12-column grid with a `--grid-gap` gutter.
+- **Shape:** one radius (`--radius`, 6px) for cards, images and inputs; pill buttons; one shadow (`--shadow`).
+- **Components:** `.section-head` (eyebrow + heading); `.btn` (gold), `.btn--navy`, `.btn--outline`, in sizes `--sm`/`--lg`; `.icon--*` (the original site's icons, colored with currentColor).
+- **Breakpoints:** 1080, 860 and 560px.
+
 ## Hero video
 1. Add an MP4 (H.264, ~10–15s loop, ≤ 4 MB, 1920×1080) at `assets/video/hero.mp4`.
 2. Set `HERO_VIDEO = "assets/video/hero.mp4"` in `tools/build.py` and rebuild.

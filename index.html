@@ -34,89 +34,88 @@
         <li><a href="#services">השירותים</a></li>
         <li><a href="#about">אודות</a></li>
       </ul>
-      <a class="btn btn--light btn--sm" href="#contact">יצירת קשר <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <a class="btn btn--outline btn--sm" href="#contact">יצירת קשר <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-  <section class="hero" aria-label="אלירז מיכאל ושות׳">
+  <section class="hero on-dark" aria-label="אלירז מיכאל ושות׳">
     <div class="hero__media">
       <picture><source type="image/webp" srcset="assets/img/hero-photo-960.webp 960w, assets/img/hero-photo-1600.webp 1600w" sizes="100vw"><img src="assets/img/hero-photo-1600.jpg" srcset="assets/img/hero-photo-960.jpg 960w, assets/img/hero-photo-1600.jpg 1600w" sizes="100vw" alt="" fetchpriority="high"></picture>
       
     </div>
-    <div class="container hero__content">
-      <div class="hero__inner">
-        <div>
-          <p class="eyebrow reveal">ראיית חשבון · ייעוץ מס · ליווי פיננסי</p>
-          <h1 class="hero__title reveal reveal-delay-1">
-            <span class="display">אלירז מיכאל ושות׳</span>
-            <span class="sub">משרד רואי חשבון</span>
-          </h1>
-          <p class="lead hero__lead reveal reveal-delay-2">ראיית חשבון, ייעוץ וליווי פיננסי<br>לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
-          <div class="hero__actions reveal reveal-delay-3">
-            <a class="btn" href="#contact">יצירת קשר <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-          </div>
-        </div>
-        <div class="hero__aside reveal reveal-delay-3">
-          <a href="https://waze.com/ul?q=%D7%93%D7%A8%D7%9A%20%D7%A2%D7%9B%D7%95%2080%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%91%D7%99%D7%90%D7%9C%D7%99%D7%A7&navigate=yes" target="_blank" rel="noopener">דרך עכו 80, קריית ביאליק</a>
-          <a href="tel:048732323"><bdi dir="ltr">04-8732323</bdi></a>
+    <div class="container">
+      <div class="hero__content">
+        <p class="eyebrow reveal">ראיית חשבון · ייעוץ מס · ליווי פיננסי</p>
+        <h1 class="hero__title reveal reveal-delay-1">
+          <span class="display">אלירז מיכאל ושות׳</span>
+          <span class="subtitle">משרד רואי חשבון</span>
+        </h1>
+        <p class="lead hero__lead reveal reveal-delay-2">ראיית חשבון, ייעוץ וליווי פיננסי<br>לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+        <div class="hero__actions reveal reveal-delay-3">
+          <a class="btn btn--lg" href="#contact">יצירת קשר <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         </div>
       </div>
     </div>
-    <span class="hero__scroll" aria-hidden="true"></span>
+    <div class="hero__contact">
+      <div class="container">
+        <ul class="reveal reveal-delay-3" aria-label="פרטי התקשרות">
+          <li><a href="tel:048732323"><span class="icon icon--phone" aria-hidden="true"></span><bdi dir="ltr">04-8732323</bdi></a></li>
+          <li><a href="https://waze.com/ul?q=%D7%93%D7%A8%D7%9A%20%D7%A2%D7%9B%D7%95%2080%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%91%D7%99%D7%90%D7%9C%D7%99%D7%A7&navigate=yes" target="_blank" rel="noopener"><span class="icon icon--pin" aria-hidden="true"></span>דרך עכו 80, קריית ביאליק</a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section class="section bg-sand" id="services">
+  <section class="section bg-offwhite" id="services">
     <div class="container">
-      <div class="section-head">
-        <div class="section-head__title reveal">
-          <p class="eyebrow">השירותים</p>
-          <h2 class="h2">השירותים שלנו</h2>
-        </div>
+      <div class="section-head reveal">
+        <p class="eyebrow">השירותים</p>
+        <h2 class="h2">השירותים שלנו</h2>
       </div>
       <ul class="services">
         <li class="service service--gold reveal reveal-delay-0">
           
           <div class="service__top">
-            <span class="service__icon"><i class="icon-business"></i></span>
+            <span class="service__icon"><span class="icon icon--business" aria-hidden="true"></span></span>
             <span class="service__num">01</span>
           </div>
           <div>
-            <h3 class="service__title">ליווי עסקים ועצמאיים</h3>
+            <h3 class="h3 service__title">ליווי עסקים ועצמאיים</h3>
             <span class="service__rule" aria-hidden="true"></span>
           </div>
         </li>
         <li class="service service--navy reveal reveal-delay-1">
           
           <div class="service__top">
-            <span class="service__icon"><i class="icon-tax"></i></span>
+            <span class="service__icon"><span class="icon icon--tax" aria-hidden="true"></span></span>
             <span class="service__num">02</span>
           </div>
           <div>
-            <h3 class="service__title">ייעוץ מס</h3>
+            <h3 class="h3 service__title">ייעוץ מס</h3>
             <span class="service__rule" aria-hidden="true"></span>
           </div>
         </li>
         <li class="service service--photo reveal reveal-delay-2">
           <picture><source type="image/webp" srcset="assets/img/about-office-960.webp 960w, assets/img/about-office-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw"><img src="assets/img/about-office-1600.jpg" srcset="assets/img/about-office-960.jpg 960w, assets/img/about-office-1600.jpg 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw" alt="" loading="lazy" decoding="async"></picture>
           <div class="service__top">
-            <span class="service__icon"><i class="icon-reports"></i></span>
+            <span class="service__icon"><span class="icon icon--reports" aria-hidden="true"></span></span>
             <span class="service__num">03</span>
           </div>
           <div>
-            <h3 class="service__title">דוחות שנתיים</h3>
+            <h3 class="h3 service__title">דוחות שנתיים</h3>
             <span class="service__rule" aria-hidden="true"></span>
           </div>
         </li>
         <li class="service service--line reveal reveal-delay-3">
           
           <div class="service__top">
-            <span class="service__icon"><i class="icon-bookkeeping"></i></span>
+            <span class="service__icon"><span class="icon icon--bookkeeping" aria-hidden="true"></span></span>
             <span class="service__num">04</span>
           </div>
           <div>
-            <h3 class="service__title">הנהלת חשבונות</h3>
+            <h3 class="h3 service__title">הנהלת חשבונות</h3>
             <span class="service__rule" aria-hidden="true"></span>
           </div>
         </li>
@@ -124,14 +123,16 @@
     </div>
   </section>
 
-  <section class="section bg-paper" id="about">
+  <section class="section bg-white" id="about">
     <div class="container about">
       <div class="about__text reveal">
-        <p class="eyebrow">אודות המשרד</p>
-        <h2 class="h2">אודות</h2>
+        <div class="stack">
+          <p class="eyebrow">אודות המשרד</p>
+          <h2 class="h2">אודות</h2>
+        </div>
         <div class="about__body">
-          <p>משרד אלירז הוא משרד רואי חשבון קטן ובוטיקי שמעניק שירות אישי ומקצועי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
-          <p>אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.</p>
+          <p class="lead">משרד אלירז הוא משרד רואי חשבון קטן ובוטיקי שמעניק שירות אישי ומקצועי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+          <p class="muted">אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.</p>
         </div>
       </div>
       <figure class="about__media reveal reveal-delay-1">
@@ -143,68 +144,68 @@
 
   <section class="section bg-navy on-dark" id="process">
     <div class="container">
-      <div class="section-head">
-        <div class="section-head__title reveal">
-          <p class="eyebrow">תהליך העבודה</p>
-          <h2 class="h2">ליווי מקצועי, מהצעד הראשון</h2>
-        </div>
+      <div class="section-head reveal">
+        <p class="eyebrow">תהליך העבודה</p>
+        <h2 class="h2">ליווי מקצועי, מהצעד הראשון</h2>
       </div>
       <ol class="process">
         <li class="step">
           <span class="step__marker">01</span>
-          <h3 class="step__title">היכרות והבנת הצרכים</h3>
+          <h3 class="h3 step__title">היכרות והבנת הצרכים</h3>
           <p class="step__text">לומדים להכיר את העסק, הפעילות והצרכים הפיננסיים.</p>
         </li>
         <li class="step">
           <span class="step__marker">02</span>
-          <h3 class="step__title">התאמת השירות</h3>
+          <h3 class="h3 step__title">התאמת השירות</h3>
           <p class="step__text">בוחנים את הצרכים ומתאימים את השירות המקצועי הנדרש.</p>
         </li>
         <li class="step">
           <span class="step__marker">03</span>
-          <h3 class="step__title">טיפול וליווי מקצועי</h3>
+          <h3 class="h3 step__title">טיפול וליווי מקצועי</h3>
           <p class="step__text">מעניקים שירות מקצועי, זמינות ושקיפות לאורך הדרך.</p>
         </li>
         <li class="step">
           <span class="step__marker">04</span>
-          <h3 class="step__title">ליווי שוטף</h3>
+          <h3 class="h3 step__title">ליווי שוטף</h3>
           <p class="step__text">נשארים בקשר ומלווים את העסק לאורך זמן.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section bg-sand" id="contact">
+  <section class="section bg-offwhite" id="contact">
     <div class="container contact">
-      <div class="reveal">
+      <div class="contact__info reveal">
+        <div class="section-head reveal">
         <p class="eyebrow">צרו קשר</p>
-        <h2 class="h2" style="margin-top:24px">יצירת קשר</h2>
+        <h2 class="h2">יצירת קשר</h2>
+      </div>
         <ul class="contact__list">
           <li><a class="contact-item" href="https://waze.com/ul?q=%D7%93%D7%A8%D7%9A%20%D7%A2%D7%9B%D7%95%2080%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%91%D7%99%D7%90%D7%9C%D7%99%D7%A7&navigate=yes" target="_blank" rel="noopener" aria-label="ניווט בוויז אל דרך עכו 80, קריית ביאליק">
+            <span class="contact-item__icon"><img src="assets/img/waze.png" alt="" width="72" height="72"></span>
             <span class="contact-item__label">כתובת</span>
             <span class="contact-item__value">דרך עכו 80, קריית ביאליק</span>
-            <span class="contact-item__go contact-item__go--waze"><img src="assets/img/waze.png" alt="" width="72" height="72"></span>
           </a></li>
           <li><a class="contact-item" href="mailto:office@eliraz.co.il">
+            <span class="contact-item__icon"><span class="icon icon--mail" aria-hidden="true"></span></span>
             <span class="contact-item__label">דואר אלקטרוני</span>
             <span class="contact-item__value"><bdi dir="ltr">office@eliraz.co.il</bdi></span>
-            <span class="contact-item__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
           </a></li>
           <li><a class="contact-item" href="tel:048732323">
+            <span class="contact-item__icon"><span class="icon icon--phone" aria-hidden="true"></span></span>
             <span class="contact-item__label">טלפון</span>
             <span class="contact-item__value"><bdi dir="ltr">04-8732323</bdi></span>
-            <span class="contact-item__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
           </a></li>
         </ul>
       </div>
-      <div class="form-card reveal reveal-delay-1">
-        <h3 class="form-card__title">השאירו הודעה</h3>
+      <div class="contact__form form-card reveal reveal-delay-1">
+        <h3 class="h3">השאירו הודעה</h3>
         <form class="form" id="contact-form" data-to="office@eliraz.co.il" novalidate>
           <label class="field"><span class="field__label">שם מלא</span><input class="field__control" type="text" name="name" autocomplete="name" required></label>
           <label class="field"><span class="field__label">טלפון</span><input class="field__control" type="tel" name="phone" autocomplete="tel" dir="ltr"></label>
           <label class="field"><span class="field__label">במה נוכל לעזור?</span><textarea class="field__control" name="message"></textarea></label>
           <p class="form__note" aria-live="polite"></p>
-          <button class="btn btn--navy" type="submit">שליחה <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="btn btn--navy" type="submit">שליחה <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         </form>
       </div>
     </div>
@@ -217,7 +218,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <picture><source srcset="assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo.png" alt="" width="165" height="144"></picture>
-        <p class="footer-brand__name">אלירז מיכאל ושות׳<br>משרד רואי חשבון</p>
+        <p class="footer-brand__name">אלירז מיכאל ושות׳<span>משרד רואי חשבון</span></p>
       </div>
       <div class="footer-col">
         <h3>ניווט</h3>

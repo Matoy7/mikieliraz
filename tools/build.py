@@ -49,8 +49,11 @@ GUIDES = [
     },
 ]
 
-ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
-ARROW_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+
+
+def icon(name):
+    return f'<span class="icon icon--{name}" aria-hidden="true"></span>'
 
 
 def picture(p, name, alt, sizes, cls="", eager=False):
@@ -91,7 +94,7 @@ def head(p, title, description, base=""):
 
 
 def header(p, home, solid=False):
-    h = "" if home else f"{p}"
+    h = "" if home else p
     return f"""
 <header class="site-header{' site-header--solid' if solid else ''}">
   <div class="container site-header__inner">
@@ -104,14 +107,14 @@ def header(p, home, solid=False):
         <li><a href="{h}#services">השירותים</a></li>
         <li><a href="{h}#about">אודות</a></li>
       </ul>
-      <a class="btn btn--light btn--sm" href="{h}#contact">יצירת קשר {ARROW}</a>
+      <a class="btn btn--outline btn--sm" href="{h}#contact">יצירת קשר {ARROW}</a>
     </nav>
   </div>
 </header>"""
 
 
 def footer(p, home):
-    h = "" if home else f"{p}"
+    h = "" if home else p
     guides = "\n".join(f'          <li><a href="{p}insights/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDES)
     return f"""
 <footer class="site-footer">
@@ -119,7 +122,7 @@ def footer(p, home):
     <div class="footer-top">
       <div class="footer-brand">
         <picture><source srcset="{p}assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="{p}assets/img/logo.png" alt="" width="165" height="144"></picture>
-        <p class="footer-brand__name">{FIRM}<br>משרד רואי חשבון</p>
+        <p class="footer-brand__name">{FIRM}<span>משרד רואי חשבון</span></p>
       </div>
       <div class="footer-col">
         <h3>ניווט</h3>
@@ -155,6 +158,13 @@ def footer(p, home):
 """
 
 
+def section_head(eyebrow, title, tag="h2"):
+    return f"""<div class="section-head reveal">
+        <p class="eyebrow">{eyebrow}</p>
+        <{tag} class="h2">{title}</{tag}>
+      </div>"""
+
+
 def home():
     p = ""
     video = f'<video muted loop playsinline preload="none" data-src="{HERO_VIDEO}" aria-hidden="true"></video>' if HERO_VIDEO else ""
@@ -165,16 +175,16 @@ def home():
         ("line", "04", "bookkeeping", "הנהלת חשבונות"),
     ]
     cards = []
-    for i, (style, num, icon, title) in enumerate(services):
+    for i, (style, num, ic, title) in enumerate(services):
         photo = picture(p, "about-office", "", "(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw") if style == "photo" else ""
         cards.append(f"""        <li class="service service--{style} reveal reveal-delay-{i}">
           {photo}
           <div class="service__top">
-            <span class="service__icon"><i class="icon-{icon}"></i></span>
+            <span class="service__icon">{icon(ic)}</span>
             <span class="service__num">{num}</span>
           </div>
           <div>
-            <h3 class="service__title">{title}</h3>
+            <h3 class="h3 service__title">{title}</h3>
             <span class="service__rule" aria-hidden="true"></span>
           </div>
         </li>""")
@@ -187,63 +197,61 @@ def home():
     step_html = "\n".join(
         f"""        <li class="step">
           <span class="step__marker">{i:02d}</span>
-          <h3 class="step__title">{t}</h3>
+          <h3 class="h3 step__title">{t}</h3>
           <p class="step__text">{d}</p>
         </li>""" for i, (t, d) in enumerate(steps, 1))
     nl = "\n"
-    return f"""{head(p, f"{FIRM_FULL}", DESC)}
+    return f"""{head(p, FIRM_FULL, DESC)}
 {header(p, True)}
 <main id="main">
 
-  <section class="hero" aria-label="{FIRM}">
+  <section class="hero on-dark" aria-label="{FIRM}">
     <div class="hero__media">
       {picture(p, "hero-photo", "", "100vw", eager=True)}
       {video}
     </div>
-    <div class="container hero__content">
-      <div class="hero__inner">
-        <div>
-          <p class="eyebrow reveal">ראיית חשבון · ייעוץ מס · ליווי פיננסי</p>
-          <h1 class="hero__title reveal reveal-delay-1">
-            <span class="display">{FIRM}</span>
-            <span class="sub">משרד רואי חשבון</span>
-          </h1>
-          <p class="lead hero__lead reveal reveal-delay-2">ראיית חשבון, ייעוץ וליווי פיננסי<br>לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
-          <div class="hero__actions reveal reveal-delay-3">
-            <a class="btn" href="#contact">יצירת קשר {ARROW}</a>
-          </div>
-        </div>
-        <div class="hero__aside reveal reveal-delay-3">
-          <a href="{WAZE}" target="_blank" rel="noopener">{ADDRESS}</a>
-          <a href="{TEL}"><bdi dir="ltr">{PHONE}</bdi></a>
+    <div class="container">
+      <div class="hero__content">
+        <p class="eyebrow reveal">ראיית חשבון · ייעוץ מס · ליווי פיננסי</p>
+        <h1 class="hero__title reveal reveal-delay-1">
+          <span class="display">{FIRM}</span>
+          <span class="subtitle">משרד רואי חשבון</span>
+        </h1>
+        <p class="lead hero__lead reveal reveal-delay-2">ראיית חשבון, ייעוץ וליווי פיננסי<br>לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+        <div class="hero__actions reveal reveal-delay-3">
+          <a class="btn btn--lg" href="#contact">יצירת קשר {ARROW}</a>
         </div>
       </div>
     </div>
-    <span class="hero__scroll" aria-hidden="true"></span>
+    <div class="hero__contact">
+      <div class="container">
+        <ul class="reveal reveal-delay-3" aria-label="פרטי התקשרות">
+          <li><a href="{TEL}">{icon("phone")}<bdi dir="ltr">{PHONE}</bdi></a></li>
+          <li><a href="{WAZE}" target="_blank" rel="noopener">{icon("pin")}{ADDRESS}</a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section class="section bg-sand" id="services">
+  <section class="section bg-offwhite" id="services">
     <div class="container">
-      <div class="section-head">
-        <div class="section-head__title reveal">
-          <p class="eyebrow">השירותים</p>
-          <h2 class="h2">השירותים שלנו</h2>
-        </div>
-      </div>
+      {section_head("השירותים", "השירותים שלנו")}
       <ul class="services">
 {nl.join(cards)}
       </ul>
     </div>
   </section>
 
-  <section class="section bg-paper" id="about">
+  <section class="section bg-white" id="about">
     <div class="container about">
       <div class="about__text reveal">
-        <p class="eyebrow">אודות המשרד</p>
-        <h2 class="h2">אודות</h2>
+        <div class="stack">
+          <p class="eyebrow">אודות המשרד</p>
+          <h2 class="h2">אודות</h2>
+        </div>
         <div class="about__body">
-          <p>משרד אלירז הוא משרד רואי חשבון קטן ובוטיקי שמעניק שירות אישי ומקצועי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
-          <p>אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.</p>
+          <p class="lead">משרד אלירז הוא משרד רואי חשבון קטן ובוטיקי שמעניק שירות אישי ומקצועי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
+          <p class="muted">אני מאמין בשירות זמין, שקיפות ויחס אישי, עם דגש על הבנה מעמיקה של הצרכים הייחודיים של כל לקוח וליווי לאורך כל הדרך.</p>
         </div>
       </div>
       <figure class="about__media reveal reveal-delay-1">
@@ -255,43 +263,37 @@ def home():
 
   <section class="section bg-navy on-dark" id="process">
     <div class="container">
-      <div class="section-head">
-        <div class="section-head__title reveal">
-          <p class="eyebrow">תהליך העבודה</p>
-          <h2 class="h2">ליווי מקצועי, מהצעד הראשון</h2>
-        </div>
-      </div>
+      {section_head("תהליך העבודה", "ליווי מקצועי, מהצעד הראשון")}
       <ol class="process">
 {step_html}
       </ol>
     </div>
   </section>
 
-  <section class="section bg-sand" id="contact">
+  <section class="section bg-offwhite" id="contact">
     <div class="container contact">
-      <div class="reveal">
-        <p class="eyebrow">צרו קשר</p>
-        <h2 class="h2" style="margin-top:24px">יצירת קשר</h2>
+      <div class="contact__info reveal">
+        {section_head("צרו קשר", "יצירת קשר")}
         <ul class="contact__list">
           <li><a class="contact-item" href="{WAZE}" target="_blank" rel="noopener" aria-label="ניווט בוויז אל {ADDRESS}">
+            <span class="contact-item__icon"><img src="assets/img/waze.png" alt="" width="72" height="72"></span>
             <span class="contact-item__label">כתובת</span>
             <span class="contact-item__value">{ADDRESS}</span>
-            <span class="contact-item__go contact-item__go--waze"><img src="assets/img/waze.png" alt="" width="72" height="72"></span>
           </a></li>
           <li><a class="contact-item" href="mailto:{EMAIL}">
+            <span class="contact-item__icon">{icon("mail")}</span>
             <span class="contact-item__label">דואר אלקטרוני</span>
             <span class="contact-item__value"><bdi dir="ltr">{EMAIL}</bdi></span>
-            <span class="contact-item__go">{ARROW_GO}</span>
           </a></li>
           <li><a class="contact-item" href="{TEL}">
+            <span class="contact-item__icon">{icon("phone")}</span>
             <span class="contact-item__label">טלפון</span>
             <span class="contact-item__value"><bdi dir="ltr">{PHONE}</bdi></span>
-            <span class="contact-item__go">{ARROW_GO}</span>
           </a></li>
         </ul>
       </div>
-      <div class="form-card reveal reveal-delay-1">
-        <h3 class="form-card__title">השאירו הודעה</h3>
+      <div class="contact__form form-card reveal reveal-delay-1">
+        <h3 class="h3">השאירו הודעה</h3>
         <form class="form" id="contact-form" data-to="{EMAIL}" novalidate>
           <label class="field"><span class="field__label">שם מלא</span><input class="field__control" type="text" name="name" autocomplete="name" required></label>
           <label class="field"><span class="field__label">טלפון</span><input class="field__control" type="tel" name="phone" autocomplete="tel" dir="ltr"></label>
@@ -310,13 +312,13 @@ def home():
 def guide_page(g):
     p = "../../"
     others = "\n".join(
-        f"""        <a class="guide" href="{p}insights/{o['slug']}/"><span class="eyebrow">ידע מקצועי</span><span class="guide__title">{o['title']}</span><span>{o['excerpt']}</span><span class="guide__more">לקריאה ←</span></a>"""
+        f"""        <a class="guide" href="{p}insights/{o['slug']}/"><span class="eyebrow">ידע מקצועי</span><span class="h3">{o['title']}</span><span class="muted">{o['excerpt']}</span><span class="guide__more">לקריאה {ARROW}</span></a>"""
         for o in GUIDES if o is not g)
     return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'])}
 {header(p, False, solid=True)}
 <main id="main">
   <section class="page-hero on-dark">
-    <div class="container">
+    <div class="container stack">
       <p class="breadcrumb"><a href="{p}">דף הבית</a> / ידע מקצועי</p>
       <h1 class="h2">{g['title']}</h1>
     </div>
@@ -325,20 +327,20 @@ def guide_page(g):
     <div class="article__inner">
       <div class="article__image">{picture(p, g['image'], "", "(max-width: 860px) 100vw, 760px", eager=True)}</div>
       <div class="article__body">
-        <p>{g['p1']}</p>
-        <h2>{g['h2']}</h2>
+        <p class="lead">{g['p1']}</p>
+        <h2 class="h3">{g['h2']}</h2>
         <p>{g['p2']}</p>
         <p class="article__note">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי.</p>
       </div>
       <div class="article__cta">
-        <p>רוצים לבדוק מה מתאים לעסק שלכם?</p>
+        <p class="h3">רוצים לבדוק מה מתאים לעסק שלכם?</p>
         <a class="btn btn--navy" href="{p}#contact">יצירת קשר {ARROW}</a>
       </div>
     </div>
   </article>
-  <section class="section bg-sand" style="padding-block: 88px">
+  <section class="section section--compact bg-offwhite">
     <div class="container">
-      <p class="eyebrow" style="margin-bottom: 32px">מדריכים נוספים</p>
+      <div class="section-head"><p class="eyebrow">מדריכים נוספים</p></div>
       <div class="guides">
 {others}
       </div>
@@ -355,7 +357,7 @@ def not_found():
   <div>
     <p class="display">404</p>
     <p class="lead">הדף שחיפשתם לא נמצא.</p>
-    <a class="btn" href="{p}">חזרה לדף הבית {ARROW}</a>
+    <a class="btn btn--lg" href="{p}">חזרה לדף הבית {ARROW}</a>
   </div>
 </main>
 </body>
