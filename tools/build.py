@@ -97,32 +97,21 @@ def head(p, title, description, base=""):
 
 CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
 
-NAV = [("#services", "השירותים"), ("#about", "אודות"), ("#why", "למה אנחנו"), ("#faq", "שאלות נפוצות")]
-
-
 def logo(p, cls="brand__logo"):
     return f'<picture><source srcset="{p}assets/img/logo.webp" type="image/webp"><img class="{cls}" src="{p}assets/img/logo.png" alt="" width="165" height="144"></picture>'
 
 
-def header(p, home):
-    h = "" if home else p
-    links = "".join(f'<a href="{h}{href}">{label}</a>' for href, label in NAV)
+def header(p):
     return f"""
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="{p}" aria-label="{FIRM_FULL} — דף הבית">{logo(p)}<span class="brand__name">{FIRM}</span></a>
-    <nav class="nav" aria-label="ניווט ראשי">{links}</nav>
-    <a class="btn" href="{h}#contact">יצירת קשר</a>
-    <button class="menu-toggle" type="button" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="brand">{logo(p)}<span class="brand__name">{FIRM}</span></div>
+    <a class="btn" href="{TEL}">יצירת קשר</a>
   </div>
-</header>
-<nav class="mobile-menu" aria-label="ניווט נייד">{links}<a class="btn" href="{h}#contact">יצירת קשר</a></nav>"""
+</header>"""
 
 
-def footer(p, home):
-    h = "" if home else p
-    guides = "".join(f'<li><a href="{p}insights/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDES)
-    nav = "".join(f'<li><a href="{h}{href}">{label}</a></li>' for href, label in NAV)
+def footer(p):
     return f"""
 <footer class="site-footer" id="contact">
   <div class="container cta">
@@ -133,11 +122,9 @@ def footer(p, home):
   <div class="footer-card fade-up">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="{p}">{logo(p)}<span class="brand__name">{FIRM}</span></a>
+        <div class="brand">{logo(p)}<span class="brand__name">{FIRM}</span></div>
         <p>ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
       </div>
-      <div class="footer-col"><h3>ניווט</h3><ul>{nav}</ul></div>
-      <div class="footer-col"><h3>ידע מקצועי</h3><ul>{guides}</ul></div>
       <div class="footer-col"><h3>יצירת קשר</h3><ul>
         <li><a href="{WAZE}" target="_blank" rel="noopener">{ADDRESS}</a></li>
         <li><a href="mailto:{EMAIL}"><bdi dir="ltr">{EMAIL}</bdi></a></li>
@@ -173,11 +160,22 @@ def status_widget(title, rows):
           </div>"""
 
 
+HERO_LIST = [
+    "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עוסק זעיר", "עמותות", "הנהלת חשבונות",
+    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס",
+]
+
 SERVICES = [
     {
         "icon": "business", "title": "ליווי עסקים ועצמאיים", "img": "service-business",
         "text": "מהרעיון הראשון, דרך פתיחת התיקים ועד לבניית שגרת עבודה פיננסית נכונה.",
-        "bullets": ["פתיחת תיקים ברשויות", "בחירת סוג העוסק המתאים", "ליווי שוטף ותכנון תזרים", "ייעוץ בקבלת החלטות עסקיות"],
+        "bullets": [
+            "בחירת סוג העוסק המתאים (עצמאי, פטור, זעיר, מורשה, חברה בע״מ)",
+            "פתיחת תיקים ברשויות",
+            "ליווי שוטף ותכנון תזרים",
+            "דיווחים שוטפים ושנתיים",
+            "ייעוץ בקבלת החלטות עסקיות",
+        ],
         "widget": None,
     },
     {
@@ -202,7 +200,7 @@ SERVICES = [
 
 AUDIENCE = [
     ("עצמאים ובעלי מקצועות חופשיים", "service-business"),
-    ("עסקים קטנים ובינוניים", "hero-photo"),
+    ("עסקים קטנים ובינוניים", "hero-photo", "עוסקים פטורים, זעירים"),
     ("חברות בע״מ", "service-reports"),
     ("עמותות", "service-bookkeeping"),
     ("יזמים בתחילת הדרך", "service-tax"),
@@ -214,6 +212,7 @@ WHY = [
     {"big": "רו״ח", "title": "משרד רואי חשבון", "text": "ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות."},
     {"icon": "tax", "title": "זמינות ושקיפות", "text": "לא רק כשמגיע מועד הדוח. כתובת מקצועית לאורך כל השנה."},
     {"big": "1:1", "title": "ליווי לאורך כל הדרך", "text": "מכירים אותך בשם, מבינים את הצרכים ומתאימים את הפתרון."},
+    {"icon": "tech", "title": "שימוש בטכנולוגיות מהשורה הראשונה בתחום", "text": "תוכנות מתקדמות, עבודה דיגיטלית ובענן ודיווח מקוון לרשויות, לחיסכון בזמן ובניירת."},
 ]
 
 FAQ = [
@@ -242,6 +241,7 @@ def home():
     else:
         media = picture(p, "hero-photo", "", "100vw", eager=True)
 
+    hero_list = "".join(f"<li>{t}</li>" for t in HERO_LIST)
     ticks = "".join("<i></i>" for _ in range(32))
     marquee_items = ["עוסקים מורשים", "פטורים זעירים", "חברות בע״מ", "עמותות", "עצמאים", "יזמים", "בעלי מקצועות חופשיים"]
     marquee = "".join(f"<span>{m}</span>" for m in marquee_items * 2)
@@ -263,12 +263,12 @@ def home():
           </div>
         </article>""")
 
-    audience = "".join(f"""<li class="ind-card rise" style="--i:{k}"><h3 class="h6">{t}</h3><div class="ind-card__img">{picture(p, img, '', '(max-width: 809px) 50vw, 232px', widths=(480, 960) if img.startswith('service') else (960, 1600))}</div></li>""" for k, (t, img) in enumerate(AUDIENCE))
+    audience = "".join(f"""<li class="ind-card rise" style="--i:{k}"><div class="ind-card__head"><h3 class="h6">{t}</h3>{f'<p class="ind-card__sub">{sub[0]}</p>' if sub else ''}</div><div class="ind-card__img">{picture(p, img, '', '(max-width: 809px) 50vw, 232px', widths=(480, 960) if img.startswith('service') else (960, 1600))}</div></li>""" for k, (t, img, *sub) in enumerate(AUDIENCE))
 
     why = []
     for k, w in enumerate(WHY):
         top = f'<p class="h3">{w["big"]}</p>' if "big" in w else f'<span class="icon icon--{w["icon"]} why-card__icon"></span>'
-        why.append(f"""<li class="why-card" style="--k:{2 - k}">{top}<h3 class="h5">{w['title']}</h3><p>{w['text']}</p></li>""")
+        why.append(f"""<li class="why-card" style="--k:{(len(WHY) - 1) / 2 - k:g}">{top}<h3 class="h5">{w['title']}</h3><p>{w['text']}</p></li>""")
 
 
     faq = "".join(f"""<div class="faq__item fade-up" style="--d:{k * 70}ms">
@@ -278,7 +278,7 @@ def home():
 
     nl = "\n"
     return f"""{head(p, FIRM_FULL, DESC)}
-{header(p, True)}
+{header(p)}
 <main id="main">
 
   <section class="hero" aria-label="{FIRM}">
@@ -289,12 +289,9 @@ def home():
       <div class="hero__content">
         <p class="tags fade-up"><span>ראיית חשבון</span><i></i><span>ייעוץ מס</span><i></i><span>ליווי פיננסי</span></p>
         <h1 class="h1 hero__title split" style="--d:100ms"><span>{FIRM}</span> <span class="hero__title-sub">משרד רואי חשבון</span></h1>
-        <p class="hero__lead fade-up" style="--d:500ms">ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, פטורים זעירים, חברות ועמותות.</p>
-        <div class="hero__actions fade-up" style="--d:650ms"><a class="btn" href="#contact">יצירת קשר</a></div>
-      </div>
-      <div class="hero__stats fade-up" style="--d:800ms">
-        <div class="stat"><strong>4 תחומי שירות</strong><span>עסקים, מס, דוחות והנהלת חשבונות</span></div>
-        <div class="stat"><strong>יחס אישי</strong><span>משרד בוטיק בקריית ביאליק</span></div>
+        <p class="hero__exp fade-up" style="--d:400ms">משרד רואה חשבון עם 40 שנות ניסיון</p>
+        <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
+        <div class="hero__actions fade-up" style="--d:650ms"><a class="btn" href="{TEL}">יצירת קשר</a></div>
       </div>
     </div>
   </section>
@@ -390,7 +387,7 @@ def home():
   </section>
 
 </main>
-{footer(p, True)}"""
+{footer(p)}"""
 
 
 def guide_page(g):
@@ -399,7 +396,7 @@ def guide_page(g):
         f"""<a class="guide" href="{p}insights/{o['slug']}/"><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
         for o in GUIDES if o is not g)
     return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'])}
-{header(p, False)}
+{header(p)}
 <main id="main">
   <section class="page-hero">
     <div class="container">
@@ -418,7 +415,7 @@ def guide_page(g):
       </div>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לעסק שלכם?</p>
-        <a class="btn btn--dark" href="{p}#contact">יצירת קשר</a>
+        <a class="btn btn--dark" href="{TEL}">יצירת קשר</a>
       </div>
     </div>
   </article>
@@ -429,7 +426,7 @@ def guide_page(g):
     </div>
   </section>
 </main>
-{footer(p, False)}"""
+{footer(p)}"""
 
 
 def not_found():

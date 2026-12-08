@@ -21,7 +21,8 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
   - the services panel stays sticky while scrolling advances the tabs;
   - the "why" cards stick in place and fan out with scroll, and the process ticks light up in sequence;
   - a client-type marquee and a FAQ accordion.
-- **Content:** all copy is in `tools/build.py` (SERVICES, AUDIENCE, WHY, FAQ). There are no invented statistics or testimonials.
+- **Content:** all copy is in `tools/build.py` (HERO_LIST, SERVICES, AUDIENCE, WHY, FAQ). There are no invented statistics or testimonials.
+- **Landing page:** no navigation menu and no links to the guides. The only links are contact actions: "יצירת קשר" dials the office (`tel:`), the email opens the mail app (`mailto:`), and the address opens Waze. The guide pages under `insights/` are still generated but are not linked from the home page.
 
 ## Hero video
 Current clip: "A Person Writing in a Paper while Working" by RDNE Stock project on Pexels, under the Pexels License (free for commercial use): https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/

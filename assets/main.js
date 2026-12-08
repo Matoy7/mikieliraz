@@ -1,6 +1,6 @@
 // Interactions recreated from the reference: Lenis smooth scroll, word blur-in headings,
 // fade-up blocks, rising cards, scroll-driven service tabs, fanning "why" cards,
-// FAQ accordion, process ticks, mobile menu, hero video.
+// FAQ accordion, process ticks, hero video.
 (function () {
   const root = document.documentElement;
   root.classList.remove("no-js");
@@ -56,19 +56,6 @@
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
     io.observe(box);
   });
-
-  /* Mobile menu */
-  const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".menu-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const open = header.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open);
-    });
-    document.querySelectorAll(".mobile-menu a").forEach((a) => a.addEventListener("click", () => {
-      header.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false");
-    }));
-  }
 
   /* Services: sticky panel, tab follows scroll progress; clicking a tab scrolls to it */
   const track = document.querySelector(".services__track");
