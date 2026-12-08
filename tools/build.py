@@ -180,7 +180,7 @@ SERVICES = [
         "icon": "business", "title": "ליווי עסקים ועצמאיים", "img": "service-business",
         "text": "מהרעיון הראשון, דרך פתיחת התיקים ועד לבניית שגרת עבודה פיננסית נכונה.",
         "bullets": ["פתיחת תיקים ברשויות", "בחירת סוג העוסק המתאים", "ליווי שוטף ותכנון תזרים", "ייעוץ בקבלת החלטות עסקיות"],
-        "widget": lambda: status_widget("פתיחת עסק", [("פתיחת תיק במע״מ", "הושלם", True), ("מס הכנסה וביטוח לאומי", "הושלם", True), ("שגרת דיווח חודשית", "פעיל", False)]),
+        "widget": None,
     },
     {
         "icon": "tax", "title": "ייעוץ מס", "img": "service-tax",
@@ -270,7 +270,7 @@ def home():
           </div>
           <div class="panel__media">
             {picture(p, s['img'], '', '(max-width: 809px) 100vw, 530px', widths=(480, 960))}
-            {s['widget']()}
+            {s['widget']() if s['widget'] else ''}
           </div>
         </article>""")
 
