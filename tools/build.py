@@ -7,8 +7,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 
-FIRM = "אלירז מיכאל ושות'"
-FIRM_FULL = "אלירז מיכאל ושות' משרד רואי חשבון"
+FIRM = "אלירז מיכאל ושות׳"
+FIRM_FULL = "אלירז מיכאל ושות׳ משרד רואי חשבון"
 EMAIL = "office@eliraz.co.il"
 PHONE = "04-8732323"
 ADDRESS = "דרך עכו 80, קריית ביאליק"
@@ -246,7 +246,7 @@ def home():
         </div>
       </div>
       <figure class="about__media reveal reveal-delay-1">
-        {picture(p, "hero-photo", "משרד אלירז מיכאל ושות'", "(max-width: 860px) 100vw, 50vw")}
+        {picture(p, "hero-photo", "משרד אלירז מיכאל ושות׳", "(max-width: 860px) 100vw, 50vw")}
         <figcaption class="about__badge"><picture><source srcset="assets/img/logo.webp" type="image/webp"><img src="assets/img/logo.png" alt="" width="165" height="144"></picture>שירות אישי ומקצועי</figcaption>
       </figure>
     </div>
