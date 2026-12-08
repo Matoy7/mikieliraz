@@ -56,12 +56,12 @@ def icon(name):
     return f'<span class="icon icon--{name}" aria-hidden="true"></span>'
 
 
-def picture(p, name, alt, sizes, cls="", eager=False):
+def picture(p, name, alt, sizes, cls="", eager=False, widths=(960, 1600)):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (
         f'<picture>'
-        f'<source type="image/webp" srcset="{p}assets/img/{name}-960.webp 960w, {p}assets/img/{name}-1600.webp 1600w" sizes="{sizes}">'
-        f'<img src="{p}assets/img/{name}-1600.jpg" srcset="{p}assets/img/{name}-960.jpg 960w, {p}assets/img/{name}-1600.jpg 1600w" sizes="{sizes}" alt="{alt}"{" class=" + chr(34) + cls + chr(34) if cls else ""} {load}>'
+        f'<source type="image/webp" srcset="{", ".join(f"{p}assets/img/{name}-{w}.webp {w}w" for w in widths)}" sizes="{sizes}">'
+        f'<img src="{p}assets/img/{name}-{widths[-1]}.jpg" srcset="{", ".join(f"{p}assets/img/{name}-{w}.jpg {w}w" for w in widths)}" sizes="{sizes}" alt="{alt}"{" class=" + chr(34) + cls + chr(34) if cls else ""} {load}>'
         f'</picture>'
     )
 
@@ -170,15 +170,15 @@ def home():
     p = ""
     video = f'<video muted loop playsinline preload="none" data-src="{HERO_VIDEO}" aria-hidden="true"></video>' if HERO_VIDEO else ""
     services = [
-        ("gold", "01", "business", "ליווי עסקים ועצמאיים"),
-        ("navy", "02", "tax", "ייעוץ מס"),
-        ("photo", "03", "reports", "דוחות שנתיים"),
-        ("line", "04", "bookkeeping", "הנהלת חשבונות"),
+        ("01", "business", "ליווי עסקים ועצמאיים"),
+        ("02", "tax", "ייעוץ מס"),
+        ("03", "reports", "דוחות שנתיים"),
+        ("04", "bookkeeping", "הנהלת חשבונות"),
     ]
     cards = []
-    for i, (style, num, ic, title) in enumerate(services):
-        photo = picture(p, "about-office", "", "(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw") if style == "photo" else ""
-        cards.append(f"""        <li class="service service--{style} reveal reveal-delay-{i}">
+    for i, (num, ic, title) in enumerate(services):
+        photo = picture(p, f"service-{ic}", "", "(max-width: 560px) 100vw, (max-width: 1080px) 50vw, 25vw", widths=(480, 960))
+        cards.append(f"""        <li class="service reveal reveal-delay-{i}">
           {photo}
           <div class="service__top">
             <span class="service__icon">{icon(ic)}</span>
@@ -257,7 +257,6 @@ def home():
       </div>
       <figure class="about__media reveal reveal-delay-1">
         {picture(p, "hero-photo", "משרד אלירז מיכאל ושות׳", "(max-width: 860px) 100vw, 50vw")}
-        <figcaption class="about__badge"><picture><source srcset="assets/img/logo.webp" type="image/webp"><img src="assets/img/logo.png" alt="" width="165" height="144"></picture>שירות אישי ומקצועי</figcaption>
       </figure>
     </div>
   </section>
