@@ -42,4 +42,4 @@ To swap the clip, run the script on a new source, set `HERO_VIDEO = True` in `to
 Behavior: the video is muted, loops, plays inline and has no controls. It loads after the page has loaded and fades in on its first played frame. Visitors with reduced motion or Save-Data enabled, and browsers that block autoplay, keep the poster.
 
 ## Deploy
-Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
+Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The site is served at https://eliraz.co.il/ (custom domain on GitHub Pages; the domain's mail and DNS stay at the Plesk host). Root-relative paths, such as those in `404.html`, assume the site is at the domain root. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
