@@ -175,7 +175,7 @@ OAP_SLUG = "old-age-pension"  # the National Insurance guide page
 
 HERO_LIST = [
     "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עסק זעיר", "עמותות", "הנהלת חשבונות",
-    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס",
+    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "מיסוי בינלאומי", "מס ערך מוסף",
     ("ביטוח לאומי", f"{OAP_SLUG}/"),
 ]
 
@@ -212,7 +212,7 @@ SERVICES = [
     },
     {
         "icon": "nii", "title": "ביטוח לאומי", "img": "about-office", "widths": (960, 1600),
-        "text": "ליווי מול המוסד לביטוח לאומי: בדיקת זכאות, חישוב הקצבה ותכנון נכון לקראת גיל הפרישה.",
+        "text": "טיפול ובדיקת נושאים בביטוח לאומי: בדיקת זכאות, חישוב הקצבה ותכנון נכון לקראת גיל הפרישה.",
         "bullets": ["קצבת אזרח ותיק (זקנה)", "מבחן הכנסות וקצבה חלקית", "תוספת דחייה וויתור על קצבה", "דמי ביטוח לאומי ובריאות"],
         "link": (f"{OAP_SLUG}/", "קצבת אזרח ותיק: המדריך המלא"),
         "widget": None,
@@ -238,7 +238,7 @@ WHY = [
 
 FAQ = [
     ("אילו שירותים המשרד מעניק?",
-     "הנהלת חשבונות, שירותי חשבות שכר, דוחות שנתיים והצהרות הון, ייעוץ ותכנון מס, ליווי עצמאים, עוסקים פטורים ועסקים זעירים, פתיחת עסקים, שירותים לחברות בע״מ וביטוח לאומי."),
+     "הנהלת חשבונות, שירותי חשבות שכר, דוחות שנתיים והצהרות הון, ייעוץ ותכנון מס, מיסוי בינלאומי, מס ערך מוסף, ליווי עצמאים, עוסקים פטורים ועסקים זעירים, פתיחת עסקים, שירותים לחברות בע״מ וביטוח לאומי."),
     ("עם מי אתם עובדים?",
      "עם עוסקים מורשים, עוסקים פטורים ועסקים זעירים, חברות ועמותות — מעצמאים ויזמים בתחילת הדרך ועד עסקים וחברות פעילים."),
     ("מה ההבדל בין עוסק פטור לעוסק מורשה?",
@@ -262,7 +262,7 @@ def home():
     else:
         media = picture(p, "hero-photo", "", "100vw", eager=True)
 
-    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}">{t[0]}{ARROW}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
+    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}">{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
     ticks = "".join("<i></i>" for _ in range(32))
     marquee_items = ["עוסקים מורשים", "עוסקים פטורים", "עסקים זעירים", "חברות בע״מ", "עמותות", "עצמאים", "יזמים", "בעלי מקצועות חופשיים"]
     marquee = "".join(f"<span>{m}</span>" for m in marquee_items * 2)
@@ -578,6 +578,12 @@ YEAR_END = [
 ]
 
 
+UPDATED = ('<p class="page-hero__updated fade-up" style="--d:200ms">'
+           '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" '
+           'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+           '<span>עודכן: <time datetime="2026-12-10">10 בדצמבר 2026</time></span></p>')
+
+
 def year_end_page():
     p = "../"
     sections = "".join(
@@ -596,6 +602,7 @@ def year_end_page():
     <div class="container">
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
+      {UPDATED}
       <p class="page-hero__lead fade-up" style="--d:300ms">כמה בדיקות לפני 31 בדצמבר יכולות לחסוך מס, להגדיל את החיסכון ולהיערך נכון לשנה הבאה. ריכזנו את הנושאים החשובים לעצמאים, לבעלי חברות, לשכירים ולגמלאים.</p>
     </div>
   </section>
@@ -838,8 +845,9 @@ def oap_page():
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <p class="tags fade-up"><span>ביטוח לאומי</span><i></i><span>לפי סכומי 2026 · עודכן בדצמבר 2026</span></p>
+      <p class="tags fade-up"><span>ביטוח לאומי</span><i></i><span>לפי סכומי 2026</span></p>
       <h1 class="h2 split">{OAP_TITLE}</h1>
+      {UPDATED}
       <p class="page-hero__lead fade-up" style="--d:300ms">ריכוז כללים, עקרונות, מקורות חוקיים ודוגמאות מספריות</p>
     </div>
   </section>

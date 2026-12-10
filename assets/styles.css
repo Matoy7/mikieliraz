@@ -143,9 +143,8 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .hero__list { margin-top: 16px; columns: 3; column-gap: 24px; font-size: var(--fs-small); line-height: 1.4; }
 .hero__list li { display: flex; align-items: center; gap: 8px; padding-block: 2px; break-inside: avoid; }
 .hero__list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); flex: none; }
-.hero__list-link { display: inline-flex; align-items: center; gap: 4px; color: var(--yellow); font-weight: 600; border-bottom: 1px solid rgba(254, 230, 0, .5); transition: border-color .3s var(--ease); }
-.hero__list-link:hover { border-color: var(--yellow); }
-.hero__list-link .btn__arrow { width: 14px; height: 14px; }
+.hero__list-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .3s var(--ease); }
+.hero__list-link:hover { text-decoration-color: var(--yellow); }
 .hero__actions { margin-top: 27px; }
 
 /* Year-end bar: festive link at the top of the hero (shimmer, confetti, nudging arrow) */
@@ -364,6 +363,7 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .article__body .h4 { color: var(--ink); margin-top: 12px; }
 .article__note { padding: 16px 20px; background: var(--sand); border-radius: var(--radius-md); font-size: var(--fs-small); }
 .article__cta { margin-top: 48px; padding: 28px; background: var(--white); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.page-hero__updated { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--grey-light); font-size: var(--fs-tag); }
 .page-hero__lead { margin-top: 20px; max-width: 640px; color: var(--grey-light); }
 /* Year-end page */
 .ye .article__inner { padding-top: 64px; display: flex; flex-direction: column; gap: 16px; }
