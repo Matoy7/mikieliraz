@@ -250,6 +250,16 @@ FAQ = [
 ]
 
 
+# "Founded 1986" seal shown next to the experience line in the hero
+SEAL = ('<svg class="seal" viewBox="0 0 120 120" role="img" aria-label="נוסד 1986 · 40 שנות ניסיון">'
+        '<circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+        '<circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 3.2"/>'
+        '<path d="M30 82c-9-10-11-28-3-41M90 82c9-10 11-28 3-41" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'
+        '<text x="60" y="44" text-anchor="middle" font-size="12" font-weight="600">נוסד</text>'
+        '<text class="seal__year" x="60" y="70" text-anchor="middle" font-size="26">1986</text>'
+        '<text x="60" y="88" text-anchor="middle" font-size="10" fill-opacity=".85">40 שנות ניסיון</text></svg>')
+
+
 def home():
     p = ""
     if HERO_VIDEO:
@@ -304,13 +314,6 @@ def home():
 <main id="main">
 
   <section class="hero" aria-label="{FIRM}">
-    <a class="ye-bar" href="{YEAR_END_SLUG}/">
-      <span class="ye-bar__confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="ye-bar__pill">חדש</span>
-      <svg class="ye-bar__spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.6 6.8 2.2-6.8 2.3L12 19.2l-2.2-6.6-6.8-2.3 6.8-2.2zM19.5 15.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg>
-      <span class="ye-bar__text"><span class="ye-bar__long">סוף שנת 2026: מה כדאי לבדוק לפני שהשנה נגמרת</span><span class="ye-bar__short">סוף שנת 2026: מה לבדוק</span></span>
-      {ARROW}
-    </a>
     <div class="hero__media">
       {media}
     </div>
@@ -318,9 +321,15 @@ def home():
       <div class="hero__content">
         <p class="tags fade-up"><span>ראיית חשבון</span><i></i><span>ייעוץ מס</span><i></i><span>ליווי פיננסי</span></p>
         <h1 class="h1 hero__title split" style="--d:100ms"><span>{FIRM}</span> <span class="hero__title-sub">משרד רואי חשבון</span></h1>
-        <p class="hero__exp fade-up" style="--d:400ms">משרד רואה חשבון עם 40 שנות ניסיון</p>
+        <p class="hero__exp fade-up" style="--d:400ms"><span>משרד רואה חשבון עם 40 שנות ניסיון</span>{SEAL}</p>
         <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
-        <div class="hero__actions fade-up" style="--d:650ms"><a class="btn" href="{TEL}">יצירת קשר</a></div>
+        <div class="hero__actions fade-up" style="--d:650ms">
+          <a class="btn" href="{TEL}">יצירת קשר</a>
+          <a class="ye-chip" href="{YEAR_END_SLUG}/">
+            <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
+            {ARROW}
+          </a>
+        </div>
       </div>
     </div>
   </section>
