@@ -90,6 +90,7 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .icon--reports { --icon: url("icons/reports.svg"); }
 .icon--bookkeeping { --icon: url("icons/bookkeeping.svg"); }
 .icon--tech { --icon: url("icons/tech.svg"); }
+.icon--nii { --icon: url("icons/nii.svg"); }
 
 /* =========================================================================
    Buttons
@@ -142,6 +143,9 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .hero__list { margin-top: 16px; columns: 3; column-gap: 24px; font-size: var(--fs-small); line-height: 1.4; }
 .hero__list li { display: flex; align-items: center; gap: 8px; padding-block: 2px; break-inside: avoid; }
 .hero__list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); flex: none; }
+.hero__list-link { display: inline-flex; align-items: center; gap: 4px; color: var(--yellow); font-weight: 600; border-bottom: 1px solid rgba(254, 230, 0, .5); transition: border-color .3s var(--ease); }
+.hero__list-link:hover { border-color: var(--yellow); }
+.hero__list-link .btn__arrow { width: 14px; height: 14px; }
 .hero__actions { margin-top: 27px; }
 
 /* Year-end bar: festive link at the top of the hero (shimmer, confetti, nudging arrow) */
@@ -247,6 +251,8 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .panel__icon { width: 40px; height: 40px; border-radius: var(--radius-xs); background: var(--yellow); display: grid; place-items: center; font-size: 22px; }
 .panel__text .h4 { margin-top: auto; padding-top: 24px; }
 .panel__text p { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--grey); }
+.panel__link { align-self: flex-start; margin-top: 16px; }
+.panel__link .btn__arrow { width: 16px; height: 16px; }
 .bullets { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--grey); }
 .bullets li { display: flex; align-items: flex-start; gap: 10px; }
 .bullets li::before { content: ""; width: 4px; height: 4px; margin-top: calc(.725em - 2px); border-radius: 50%; background: currentColor; flex: none; }
@@ -375,14 +381,16 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .ye-checks svg { flex: none; width: 16px; height: 16px; margin-top: calc(.8em - 8px); color: var(--ink); background: var(--yellow); border-radius: 50%; padding: 2px; }
 .ye-note { padding: 16px 20px; background: var(--sand); border-radius: var(--radius-md); }
 .ye-note__title, .ye-example__title, .ye-todo__title { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
-.ye-note__title::before { content: "💡 "; }
 .ye-example { padding: 16px 20px; border: 1px solid var(--line); border-inline-start: 4px solid var(--yellow); border-radius: var(--radius-xs); }
 .ye-todo { padding: 16px 20px; background: var(--ink); color: var(--cream); border-radius: var(--radius-md); }
 .ye-todo__title { color: var(--yellow); }
+.ye-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ye-table--wide { min-width: 560px; }
+.ye-table td { vertical-align: top; }
 .ye-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); color: var(--ink); }
 .ye-table th, .ye-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
 .ye-table th { font-weight: 600; color: var(--grey); background: var(--cream); }
-.ye-table td:last-child, .ye-table th:last-child { width: 110px; font-weight: 600; }
+
 .ye-steps { counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
 .ye-steps li { counter-increment: step; display: flex; align-items: flex-start; gap: 12px; }
 .ye-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 600; }
