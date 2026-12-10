@@ -3,7 +3,7 @@
 Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies, in an Accora-inspired editorial design.
 
 ## Structure
-- `tools/build.py` generates every page (`index.html`, `insights/*/index.html`, `404.html`) from one template, so the header, footer and head stay identical. **Edit content there, then run `python3 tools/build.py`.**
+- `tools/build.py` generates every page (`index.html`, `year-end-2026/index.html`, `insights/*/index.html`, `404.html`) from one template, so the header, footer and head stay identical. **Edit content there, then run `python3 tools/build.py`.**
 - `assets/styles.css`: the design system (colors, type, sections, responsive, motion).
 - `assets/vendor/lenis.min.js`: Lenis smooth scroll (v1.3.30, MIT). It's initialized in `main.js` and turned off for visitors who prefer reduced motion. Touch scrolling stays native, and `#anchor` links glide to the section with the header offset taken from CSS `scroll-padding-top`.
 - `assets/main.js`: header on scroll, reveal animations, the hero video loader, and the contact form (opens the visitor's email app addressed to office@eliraz.co.il).
@@ -22,7 +22,7 @@ Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies,
   - the "why" cards stick in place and fan out with scroll, and the process ticks light up in sequence;
   - a client-type marquee and a FAQ accordion.
 - **Content:** all copy is in `tools/build.py` (HERO_LIST, SERVICES, AUDIENCE, WHY, FAQ). There are no invented statistics or testimonials.
-- **Landing page:** no navigation menu and no links to the guides. The only links are contact actions: "יצירת קשר" dials the office (`tel:`), the email opens the mail app (`mailto:`), and the address opens Waze. The guide pages under `insights/` are still generated but are not linked from the home page.
+- **Landing page:** no navigation menu and no links to the guides. The only links are contact actions: "יצירת קשר" dials the office (`tel:`), the email opens the mail app (`mailto:`), and the address opens Waze. The guide pages under `insights/` are still generated but are not linked from the home page. The one exception is the festive yellow bar at the top of the hero, which links to the year-end page `year-end-2026/` (content in `YEAR_END` in `tools/build.py`; amounts and rates for tax year 2026 were supplied by the firm).
 
 ## Hero video
 Current clip: "A Person Writing in a Paper while Working" by RDNE Stock project on Pexels, under the Pexels License (free for commercial use): https://www.pexels.com/video/a-person-writing-in-a-paper-while-working-8124023/
