@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 FIRM = "אלירז מיכאל ושות׳"
 FIRM_FULL = "אלירז מיכאל ושות׳ משרד רואי חשבון"
+SITE_URL = "https://eliraz.co.il/"  # canonical address; share previews need absolute URLs
 EMAIL = "office@eliraz.co.il"
 PHONE = "04-8732323"
 ADDRESS = "דרך עכו 80, קריית ביאליק"
@@ -67,7 +68,7 @@ def picture(p, name, alt, sizes, cls="", eager=False, widths=(960, 1600)):
     )
 
 
-def head(p, title, description, base=""):
+def head(p, title, description, base="", url=None):
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl" class="no-js">
 <head>
@@ -78,10 +79,20 @@ def head(p, title, description, base=""):
   <meta name="theme-color" content="#0a1c30">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="{FIRM_FULL}">
+  <meta property="og:url" content="{url or SITE_URL}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{p}og-image.jpg">
+  <meta property="og:image" content="{SITE_URL}og-image.jpg?v=2">
+  <meta property="og:image:secure_url" content="{SITE_URL}og-image.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{FIRM_FULL}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{SITE_URL}og-image.jpg?v=2">
   <link rel="icon" type="image/png" href="{p}favicon.png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,7 +406,7 @@ def guide_page(g):
     others = "".join(
         f"""<a class="guide" href="{p}insights/{o['slug']}/"><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
         for o in GUIDES if o is not g)
-    return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'])}
+    return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'], url=f"{SITE_URL}insights/{g['slug']}/")}
 {header(p)}
 <main id="main">
   <section class="page-hero">
