@@ -54,6 +54,11 @@ GUIDES = [
 ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 
 
+# Cloudflare Web Analytics (page views, cookie-free). The token is public by design.
+ANALYTICS = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+             "data-cf-beacon='{\"token\": \"dbd30d0753764b4cacac3b2971748e26\"}'></script><!-- End Cloudflare Web Analytics -->")
+
+
 def icon(name):
     return f'<span class="icon icon--{name}" aria-hidden="true"></span>'
 
@@ -146,6 +151,7 @@ def footer(p):
     <div class="wordmark" aria-hidden="true">אלירז</div>
   </div>
 </footer>
+{ANALYTICS}
 </body>
 </html>
 """
@@ -904,6 +910,7 @@ def not_found():
     <a class="btn" href="{p}">חזרה לדף הבית</a>
   </div>
 </main>
+{ANALYTICS}
 </body>
 </html>
 """

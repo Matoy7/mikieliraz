@@ -44,3 +44,7 @@ Behavior: the video is muted, loops, plays inline and has no controls. It loads 
 
 ## Deploy
 Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The site is served at https://eliraz.co.il/ (custom domain on GitHub Pages; the domain's mail and DNS stay at the Plesk host). Root-relative paths, such as those in `404.html`, assume the site is at the domain root. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
+
+## Page-view statistics
+
+Every page loads Cloudflare Web Analytics (cookie-free, no consent banner needed). The snippet is `ANALYTICS` in `tools/build.py`; view the numbers in the Cloudflare dashboard under Web Analytics → eliraz.co.il.
