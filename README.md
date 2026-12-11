@@ -1,4 +1,4 @@
-# אלירז מיכאל ושות' — משרד רואי חשבון
+# אלירז ושות׳ רואי חשבון
 
 Hebrew RTL website for the firm. Plain HTML/CSS/JS with no runtime dependencies, in an Accora-inspired editorial design.
 

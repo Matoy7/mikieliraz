@@ -1,4 +1,4 @@
-/* אלירז מיכאל ושות׳ — משרד רואי חשבון
+/* אלירז ושות׳ רואי חשבון
    Recreated from the Accora reference (accora.framer.website): palette, grid,
    proportions, sticky/scroll effects and entrance animations — mirrored for RTL. */
 
@@ -136,9 +136,8 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .hero__content { width: 600px; max-width: 100%; }
 .tags { display: flex; align-items: center; gap: 11px; color: var(--yellow); font-size: var(--fs-tag); font-weight: 600; line-height: 1; }
 .tags i { width: 3px; height: 3px; border-radius: 4px; background: currentColor; }
-.hero__title { margin-top: 16px; }
-.hero__title span { display: block; }
-.hero__title-sub { font-size: .75em; }
+/* the firm name stays on one line; on phones the size shrinks with the screen */
+.hero__title { margin-top: 16px; white-space: nowrap; }
 .hero__exp { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
 .hero__list { margin-top: 16px; columns: 3; column-gap: 24px; font-size: var(--fs-small); line-height: 1.4; }
 .hero__list li { display: flex; align-items: center; gap: 8px; padding-block: 2px; break-inside: avoid; }
@@ -371,6 +370,8 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .ye-todo__title { color: var(--yellow); }
 .ye-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .ye-table--wide { min-width: 560px; }
+/* short labels and amounts: keep each cell on one line */
+.ye-table--labels th, .ye-table--labels td { white-space: nowrap; }
 .ye-table td { vertical-align: top; }
 .ye-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); color: var(--ink); }
 .ye-table th, .ye-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
@@ -424,11 +425,13 @@ html.lenis, html.lenis body { height: auto; }
   .hero { min-height: 620px; }
   .hero__inner { padding: 130px 0 48px; }
   .hero__content { width: 100%; }
+  .hero__title { font-size: min(var(--fs-h1), calc(10vw - 5px)); }
   .hero__list { columns: 2; }
   .hero__actions { grid-template-columns: 1fr; row-gap: 20px; }
   .ye-chip { grid-column: auto; justify-self: stretch; justify-content: space-between; }
   .seal { width: 56px; height: 56px; }
   .ye-section { padding: 24px 20px; }
+  .ye-table--labels th, .ye-table--labels td { padding: 10px 6px; }
 
   .mission { position: relative; top: auto; }
   .mission__title { margin-bottom: 32px; }

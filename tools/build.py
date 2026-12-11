@@ -7,8 +7,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 
-FIRM = "אלירז מיכאל ושות׳"
-FIRM_FULL = "אלירז מיכאל ושות׳ משרד רואי חשבון"
+FIRM = "אלירז ושות׳ רואי חשבון"
+FIRM_FULL = FIRM
 SITE_URL = "https://eliraz.co.il/"  # canonical address; share previews need absolute URLs
 EMAIL = "office@eliraz.co.il"
 PHONE = "04-8732323"
@@ -83,8 +83,8 @@ def head(p, title, description, base="", url=None):
   <meta property="og:url" content="{url or SITE_URL}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE_URL}og-image.jpg?v=2">
-  <meta property="og:image:secure_url" content="{SITE_URL}og-image.jpg?v=2">
+  <meta property="og:image" content="{SITE_URL}og-image.jpg?v=3">
+  <meta property="og:image:secure_url" content="{SITE_URL}og-image.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -92,7 +92,7 @@ def head(p, title, description, base="", url=None):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{SITE_URL}og-image.jpg?v=2">
+  <meta name="twitter:image" content="{SITE_URL}og-image.jpg?v=3">
   <link rel="icon" type="image/png" href="{p}favicon.png">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -320,7 +320,7 @@ def home():
     <div class="container hero__inner">
       <div class="hero__content">
         <p class="tags fade-up"><span>ראיית חשבון</span><i></i><span>ייעוץ מס</span><i></i><span>ליווי פיננסי</span></p>
-        <h1 class="h1 hero__title split" style="--d:100ms"><span>{FIRM}</span> <span class="hero__title-sub">משרד רואי חשבון</span></h1>
+        <h1 class="h1 hero__title split" style="--d:100ms">{FIRM}</h1>
         <p class="hero__exp fade-up" style="--d:400ms"><span>משרד רואה חשבון עם 40 שנות ניסיון</span>{SEAL}</p>
         <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
         <div class="hero__actions fade-up" style="--d:650ms">
@@ -371,7 +371,7 @@ def home():
           </ul>
         </div>
         <div class="about__media">
-          {picture(p, "hero-photo", "משרד אלירז מיכאל ושות׳", "(max-width: 809px) 100vw, 640px")}
+          {picture(p, "hero-photo", "משרד " + FIRM, "(max-width: 809px) 100vw, 640px")}
         </div>
       </div>
     </section>
@@ -473,7 +473,7 @@ def guide_page(g):
 # ---------------------------------------------------------------------------
 YEAR_END_SLUG = "year-end-2026"
 YEAR_END_TITLE = "סוף שנת 2026: מה כדאי לבדוק לפני שהשנה נגמרת"
-YEAR_END_DESC = "פנסיה, קרן השתלמות, תזמון הכנסות והוצאות, חובות אבודים, רווחים כלואים ועוד: הבדיקות שכדאי לעשות לפני 31 בדצמבר 2026."
+YEAR_END_DESC = "פנסיה, קרן השתלמות, תזמון הכנסות והוצאות, ספירת מלאי, חובות אבודים, רווחים כלואים ועוד: הבדיקות שכדאי לעשות לפני 31 בדצמבר 2026."
 
 
 def ye_checks(items):
@@ -491,6 +491,12 @@ def ye_note(title, body, icon="💡"):
 
 def ye_todo(text):
     return f'<div class="ye-todo"><p class="ye-todo__title">מה כדאי לעשות עכשיו?</p><p>{text}</p></div>'
+
+
+def tbl(head, rows, cls=""):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="ye-table-wrap"><table class="ye-table{" " + cls if cls else ""}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
 YEAR_END = [
@@ -514,6 +520,26 @@ YEAR_END = [
 {ye_bullets(["<strong>דחיית הכנסות:</strong> תשלום שיתקבל בינואר ולא בדצמבר יירשם כהכנסה של השנה הבאה. כך אפשר להקטין את ההכנסה החייבת השנה.", "<strong>הקדמת הוצאות שוטפות:</strong> הוצאה עסקית שוטפת שהייתם משלמים בכל מקרה, כמו ציוד משרדי, תחזוקה או שירותים מקצועיים, אפשר לשלם עד סוף דצמבר, ואז היא תוכר כבר השנה."])}
 {ye_note("חשוב לדעת", ye_bullets(["הכלל מתאים בעיקר למי שמדווח על בסיס מזומן. חברות ועסקים שמדווחים על בסיס מצטבר פועלים לפי כללים אחרים.", "תשלום מראש על תקופה של השנה הבאה, כמו שכירות או מנוי שנתי, לא בהכרח יוכר כולו כהוצאה השנה.", "דחיית הכנסה לא תמיד משתלמת. אם צפויה הכנסה גבוהה יותר בשנה הבאה, המס עלול להיות גבוה יותר.", "למועד הוצאת החשבונית יש השלכה גם על הדיווח למע״מ. כדאי לתאם אותו מראש.", "התזמון צריך לשקף עסקאות אמיתיות, ולא רק לנסות לשנות תאריכים על הנייר."]))}
 {ye_todo("לבדוק עם רואה החשבון את ההכנסה הצפויה לשנת 2026 ולשנת 2027, ולהחליט אילו תקבולים והוצאות כדאי לתזמן לפני סוף השנה ואילו אחריה.")}""",
+    },
+    {
+        "title": "ספירת מלאי",
+        "body": f"""
+<p>עסק שמחזיק מלאי חייב לערוך ספירת מלאי בסוף שנת המס ולשמור את רשימות הספירה. זו לא רק חובה פורמלית: ערך המלאי בסוף השנה הוא אחד הנתונים שמשפיעים הכי הרבה על הרווח שמדווח, ועל המס שמשלמים עליו.</p>
+<h3 class="h6">מה נכלל במלאי?</h3>
+<p>בספירת המלאי נכללים רק פריטים שהעסק מוכר במהלך העסקים הרגיל שלו, כלומר סחורה. רכוש קבוע אינו חלק מהמלאי: ריהוט, ציוד, מחשבים, אביזרים וכדומה לא נספרים במלאי.</p>
+<h3 class="h6">למה המלאי כל כך חשוב?</h3>
+<p>עלות המכר מחושבת כך: <strong>מלאי פתיחה + קניות − מלאי סגירה</strong>. לכן כל שקל של שינוי בערך מלאי הסגירה משנה את הרווח של אותה שנה בדיוק באותו סכום. מלאי סגירה גבוה יותר מגדיל את הרווח, ומלאי סגירה נמוך יותר מקטין אותו.</p>
+<div class="ye-example"><p class="ye-example__title">דוגמה להמחשה</p><p>עסק עם מכירות של 1,000,000 ₪, מלאי פתיחה של 200,000 ₪ וקניות של 600,000 ₪. הפער בספירה הוא 50,000 ₪:</p>
+{tbl(["", "מלאי סגירה<br>250,000 ₪", "מלאי סגירה<br>200,000 ₪"], [
+    ["עלות המכר", "550,000 ₪", "600,000 ₪"],
+    ["רווח גולמי", "450,000 ₪", "400,000 ₪"],
+    ["שיעור רווח גולמי", "45%", "40%"],
+], "ye-table--labels")}
+<p>הפרש של 50,000 ₪ בספירה משנה את הרווח ב־50,000 ₪ בדיוק, ואת שיעור הרווח הגולמי בחמש נקודות אחוז.</p></div>
+<h3 class="h6">שיעור הרווח הגולמי נבדק</h3>
+<p>רשות המסים משווה את שיעור הרווח הגולמי של העסק בין השנים ומול עסקים דומים בענף. שינוי חד בשיעור, כלפי מעלה או כלפי מטה, הוא לרוב הסיבה הראשונה לשאלות בבדיקה. ספירה מדויקת ומתועדת היא הדרך להסביר את המספרים.</p>
+{ye_note("חשוב לדעת", ye_bullets(["מלאי הסגירה של השנה הוא מלאי הפתיחה של השנה הבאה. טעות בספירה לא נעלמת: היא עוברת לשנה הבאה ומשפיעה גם על הרווח שלה.", "סופרים בפועל, פריט אחר פריט, ורושמים כמות ועלות. רשימות הספירה צריכות להיות חתומות ונשמרות כחלק מהפנקסים.", "כדאי לסמן בנפרד פריטים פגומים, מיושנים או שאינם ניתנים למכירה, וכן סחורה בדרך וסחורה של אחרים שנמצאת אצלכם."]))}
+{ye_todo("לקבוע מועד לספירה סמוך ככל האפשר ל־31 בדצמבר, להכין רשימות ספירה מסודרות, ולתאם עם רואה החשבון את אופן הספירה ואת אופן חישוב ערך המלאי.")}""",
     },
     {
         "title": "חובות אבודים: לבדוק לפני סוף השנה מה כבר לא ייגבה",
@@ -639,12 +665,6 @@ OAP_DESC = "קצבת אזרח ותיק מביטוח לאומי: זכאות וג�
 def S(ref):
     """A statute reference such as 244(א), kept in reading order inside RTL text."""
     return f'<bdi dir="ltr">{ref}</bdi>'
-
-
-def tbl(head, rows, cls=""):
-    th = "".join(f"<th>{h}</th>" for h in head)
-    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<div class="ye-table-wrap"><table class="ye-table{" " + cls if cls else ""}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
 def callout(title, body):
