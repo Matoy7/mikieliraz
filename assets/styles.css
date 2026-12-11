@@ -382,6 +382,10 @@ a.brand { color: inherit; text-decoration: none; }
 /* "in short" summary box at the top of a guide */
 .ye-tldr { padding: 20px 24px; background: var(--white); border: 2px solid var(--yellow); border-radius: var(--radius-md); color: var(--ink); }
 .ye-tldr__title { font-weight: 600; margin-bottom: 10px; }
+/* line icon in a yellow circle before note / summary titles */
+.ye-note__title, .ye-tldr__title { display: flex; align-items: center; gap: 10px; }
+.ico { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--ink); }
+.ico svg { width: 16px; height: 16px; }
 .ye-note__title, .ye-example__title, .ye-todo__title { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
 .ye-example { padding: 16px 20px; border: 1px solid var(--line); border-inline-start: 4px solid var(--yellow); border-radius: var(--radius-xs); }
 .ye-todo { padding: 16px 20px; background: var(--ink); color: var(--cream); border-radius: var(--radius-md); }

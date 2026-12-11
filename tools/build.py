@@ -498,8 +498,17 @@ def ye_bullets(items):
     return '<ul class="ye-list">' + "".join(f"<li><span>{i}</span></li>" for i in items) + "</ul>"
 
 
-def ye_note(title, body, icon="💡"):
-    mark = f'<span aria-hidden="true">{icon}</span> ' if icon else ""
+# Line icons in a yellow circle, used in note and summary titles (same style as the site's other icons)
+_ICO = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{}</svg></span>'
+ICONS = {
+    "bulb": _ICO.format('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>'),
+    "alert": _ICO.format('<path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/>'),
+    "sparkle": _ICO.format('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>'),
+}
+
+
+def ye_note(title, body, icon="bulb"):
+    mark = ICONS[icon] if icon else ""
     return f'<div class="ye-note"><p class="ye-note__title">{mark}{title}</p>{body}</div>'
 
 
@@ -827,7 +836,7 @@ OAP = [
     ["ממשיכה לעבוד ב־2027 עד שההכנסה השנתית עוברת את התקרה", "20%", "כ־3,308 ₪"],
     ["דחייה מקסימלית עד גיל 70 (12/2030)", "כ־35%", "כ־3,722 ₪"],
 ])}
-{ye_note("אזהרה", "<p>אם היא מפסיקה לעבוד בתחילת 2027, ההכנסה השנתית של 2027 תהיה מתחת לתקרה. היא תקבל קצבה לכל 2027, ושנת הגיל הרביעית תיעצר ב־8 חודשים, בלי תוספת.</p>", icon="⚠️")}
+{ye_note("אזהרה", "<p>אם היא מפסיקה לעבוד בתחילת 2027, ההכנסה השנתית של 2027 תהיה מתחת לתקרה. היא תקבל קצבה לכל 2027, ושנת הגיל הרביעית תיעצר ב־8 חודשים, בלי תוספת.</p>", icon="alert")}
 
 {h3("דוגמה 2: גבר בן 67, משכורת של 20,000 ₪, בת זוג מעל 70")}
 {tbl(["תקרה", "עודף", "הפחתה (60%)", "קצבה"], [
@@ -1062,7 +1071,7 @@ def osek_page():
   </section>
   <article class="article ye">
     <div class="article__inner">
-      <div class="ye-tldr fade-up"><p class="ye-tldr__title"><span aria-hidden="true">⚡</span> בקצרה</p>{OSEK_TLDR}</div>
+      <div class="ye-tldr fade-up"><p class="ye-tldr__title">{ICONS["sparkle"]}בקצרה</p>{OSEK_TLDR}</div>
       <div class="ye-stack">{sections}
       </div>
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת 2026.</p>
