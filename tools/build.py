@@ -118,11 +118,15 @@ def logo(p, cls="brand__logo"):
     return f'<picture><source srcset="{p}assets/img/logo.webp" type="image/webp"><img class="{cls}" src="{p}assets/img/logo.png" alt="" width="165" height="144"></picture>'
 
 
+def back_top(p):
+    return f'<a class="page-hero__back fade-up" href="{p}"><span aria-hidden="true">→</span> חזרה לדף הראשי</a>'
+
+
 def header(p):
     return f"""
 <header class="site-header">
   <div class="container site-header__inner">
-    <div class="brand">{logo(p)}<span class="brand__name">{FIRM}</span></div>
+    <a class="brand" href="{p or '#'}" aria-label="{FIRM} – לדף הראשי">{logo(p)}<span class="brand__name">{FIRM}</span></a>
     <a class="btn" href="{TEL}">יצירת קשר</a>
   </div>
 </header>"""
@@ -179,12 +183,14 @@ def status_widget(title, rows):
 
 
 OAP_SLUG = "old-age-pension"  # the National Insurance guide page
+OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
 
 HERO_LIST = [
     "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עסק זעיר", "עמותות", "הנהלת חשבונות",
     "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "מיסוי בינלאומי", "מס ערך מוסף",
     ("ביטוח לאומי", f"{OAP_SLUG}/"),
 ]
+HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
 
 SERVICES = [
     {
@@ -445,6 +451,7 @@ def guide_page(g):
 <main id="main">
   <section class="page-hero">
     <div class="container">
+      {back_top(p)}
       <p class="tags fade-up"><a href="{p}">דף הבית</a><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{g['title']}</h1>
     </div>
@@ -460,7 +467,7 @@ def guide_page(g):
       </div>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לעסק שלכם?</p>
-        <a class="btn btn--dark" href="{TEL}">יצירת קשר</a>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
       </div>
     </div>
   </article>
@@ -663,6 +670,7 @@ def year_end_page():
 <main id="main">
   <section class="page-hero">
     <div class="container">
+      {back_top(p)}
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
       {UPDATED}
@@ -676,7 +684,7 @@ def year_end_page():
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לכם לפני סוף השנה?</p>
-        <a class="btn btn--dark" href="{TEL}">יצירת קשר</a>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
       </div>
     </div>
   </article>
@@ -904,6 +912,7 @@ def oap_page():
 <main id="main">
   <section class="page-hero">
     <div class="container">
+      {back_top(p)}
       <p class="tags fade-up"><span>ביטוח לאומי</span><i></i><span>לפי סכומי 2026</span></p>
       <h1 class="h2 split">{OAP_TITLE}</h1>
       {UPDATED}
@@ -916,7 +925,7 @@ def oap_page():
       <p class="article__note fade-up">המידע כללי ואינו מהווה ייעוץ. החישוב המחייב נעשה בביטוח לאומי. הסכומים מתעדכנים בינואר 2027.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מגיע לכם מביטוח לאומי?</p>
-        <a class="btn btn--dark" href="{TEL}">יצירת קשר</a>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
       </div>
     </div>
   </article>
@@ -940,6 +949,131 @@ def not_found():
 """
 
 
+# ---------------------------------------------------------------------------
+# Exempt dealer (עוסק פטור) 2026 guide — linked from "עוסק פטור" in the hero list.
+# Text as supplied by the firm; layout matches the year-end page (stacked cards).
+# ---------------------------------------------------------------------------
+OSEK_TITLE = "עוסק פטור בשנת 2026: המדריך המלא"
+OSEK_DESC = "עוסק פטור בשנת 2026: תקרת המחזור, מי יכול להירשם, איך פותחים תיק, קבלות, הוצאות, מס הכנסה וביטוח לאומי, ומה עושים כשמתקרבים לתקרה."
+OSEK_UPDATED = UPDATED.replace('datetime="2026-12-10">10 בדצמבר 2026', 'datetime="2026-12-11">11 בדצמבר 2026')
+
+OSEK_TLDR = ye_bullets([
+    "<strong>תקרת מחזור לשנת 2026:</strong> 122,833 ₪, לפני הוצאות.",
+    "<strong>הפטור הוא רק ממע״מ.</strong> מס הכנסה וביטוח לאומי משלמים.",
+    "<strong>על כל תשלום מוציאים קבלה</strong>, כבר מהתשלום הראשון.",
+    "<strong>הצהרה שנתית למע״מ</strong> עד 31 בינואר.",
+    "<strong>ב־120,000 ₪ בערך</strong> מתחילים להיערך למעבר לעוסק מורשה.",
+])
+
+OSEK = [
+    {
+        "title": "ממה עוסק פטור פטור?",
+        "body": f"""
+<p>הפטור הוא ממע״מ. עוסק פטור לא גובה מע״מ מהלקוחות, לא מוציא חשבוניות מס, ולא יכול לקזז את המע״מ ששילם על הוצאות העסק. במקום דיווחים תקופתיים למע״מ, הוא מגיש הצהרה שנתית על המחזור. ניהול הספרים, הדיווח למס הכנסה והתשלום לביטוח לאומי נקבעים לפי הכללים שחלים על העסק.</p>
+<h3 class="h6">עוסק פטור מול עוסק מורשה במע״מ</h3>
+{tbl(["", "עוסק פטור", "עוסק מורשה"], [
+    ["גובה מע״מ מהלקוחות", "לא", "כן, 18%"],
+    ["מוציא חשבונית מס", "לא", "כן"],
+    ["מקזז מע״מ על הוצאות", "לא", "כן"],
+    ["דיווח למע״מ", "הצהרה שנתית", "דיווחים תקופתיים"],
+])}""",
+    },
+    {
+        "title": "מי יכול להירשם כעוסק פטור?",
+        "body": f"""
+{ye_bullets(["<strong>מחזור עסקאות שנתי עד 122,833 ₪.</strong> בודקים את המחזור <strong>לפני הוצאות</strong>. משכורת כשכיר לא נכללת במחזור.", "<strong>סוג עיסוק שמאפשר רישום כעוסק פטור.</strong> תקנה 13 לתקנות מע״מ מחייבת בעלי מקצוע מסוימים להירשם כעוסקים מורשים, גם כשהמחזור נמוך. בין היתר: עורכי דין, רואי חשבון, מהנדסים, אדריכלים, רופאים, רופאי שיניים, וטרינרים, מתווכי מקרקעין וסוחרי רכב."])}
+<div class="ye-example"><p class="ye-example__title">דוגמה</p><p>במחזור של 110,000 ₪ והוצאות של 30,000 ₪, הסכום שנבדק מול התקרה הוא <strong>110,000 ₪</strong>.</p></div>""",
+    },
+    {
+        "title": "מתי זה משתלם?",
+        "body": f"""
+{tbl(["מאפיין העסק", "מה כדאי להביא בחשבון"], [
+    ["רוב הלקוחות פרטיים", "הם משלמים את המחיר הסופי. הפטור ממע״מ יכול לתת לעסק יותר גמישות בקביעת המחיר."],
+    ["רוב הלקוחות עסקים שמקזזים מע״מ", "היתרון במחיר בדרך כלל קטן יותר, כי הלקוחות יכולים לקזז את המע״מ מחשבונית מס של עוסק מורשה, בכפוף לכללים."],
+    ["רכישות גדולות של ציוד, מלאי או שירותים", "המע״מ על הרכישות נשאר חלק מהעלות. כדאי להביא אותו בחשבון כבר בתקציב הפתיחה."],
+])}
+{ye_note("חשוב לדעת", "<p>אין תשובה אחת לכולם. כדאי לבדוק איתנו לפני הרישום.</p>")}""",
+    },
+    {
+        "title": "איך פותחים תיק?",
+        "body": """
+<ol class="ye-steps"><li><span><strong>מע״מ ומס הכנסה:</strong> בקשה מקוונת אחת פותחת את שני התיקים. מי שמעסיק עובדים, או שוכר נכס לצורך הפעילות, בודק אם צריך גם תיק ניכויים.</span></li><li><span><strong>ביטוח לאומי:</strong> אפשר להעביר את הפרטים כחלק מהפתיחה המקוונת. מוודאים שהרישום הושלם, ושההכנסה הצפויה והיקף העבודה תואמים את הפעילות בפועל.</span></li><li><span><strong>הפקת מסמכים:</strong> לפני התשלום הראשון מתארגנים עם תוכנה להפקת קבלות, או עם פנקס קבלות ידני.</span></li></ol>""",
+    },
+    {
+        "title": "מה שולחים ללקוח?",
+        "body": f"""
+{ye_bullets(["<strong>לפני התשלום:</strong> חשבון עסקה או דרישת תשלום.", "<strong>כשהתשלום מתקבל:</strong> קבלה. זה חל על כל אמצעי תשלום: העברה בנקאית, אשראי, ביט או שיק דחוי. אם הלקוח משלם בכמה תשלומים, מתעדים כל תשלום ביום שהוא מתקבל."])}""",
+    },
+    {
+        "title": "איך מטפלים בהוצאות?",
+        "body": f"""
+<p>שומרים לאורך השנה, בצורה מסודרת, את חשבוניות הספקים ואת אסמכתאות התשלום. לצורכי מס הכנסה, אופן חישוב ההוצאות תלוי במסלול הדיווח:</p>
+{ye_bullets(["<strong>המסלול הרגיל:</strong> ההוצאות המוכרות בפועל מקטינות את הרווח החייב במס.", "<strong>מסלול בעל עסק זעיר:</strong> מי שרשום במסלול ועומד בתנאיו, מנכה <strong>30% מהמחזור</strong> כהוצאות. הזכאות נבדקת בנפרד מהרישום כעוסק פטור במע״מ."])}
+<div class="ye-example"><p class="ye-example__title">דוגמה</p>
+{tbl(["מחזור", "ניכוי 30%", "הכנסה לאחר הניכוי"], [["100,000 ₪", "30,000 ₪", "<strong>70,000 ₪</strong>"]], "ye-table--labels")}
+<p>לפני ניכויים וזיכויים נוספים, ככל שחלים.</p></div>""",
+    },
+    {
+        "title": "איך מחשבים מס הכנסה וביטוח לאומי?",
+        "body": f"""
+{ye_bullets(["<strong>מס הכנסה:</strong> החישוב מביא בחשבון את ההכנסה החייבת מהעסק, יחד עם המשכורת והכנסות חייבות נוספות, אם יש. גובה המס תלוי גם בנקודות הזיכוי ובנתונים האישיים. בעסק עם רווח נמוך ייתכן שלא יהיה מס לתשלום.", "<strong>ביטוח לאומי:</strong> דמי הביטוח תלויים בהכנסה ובמעמד. במקרים מסוימים החישוב נעשה לפי הכנסה מזערית."])}
+{ye_note("חשוב לדעת", "<p>אם הרווח משתנה משמעותית, או שמתחילים או מפסיקים לעבוד כשכירים, כדאי לבדוק אם צריך לעדכן את המקדמות.</p>")}""",
+    },
+    {
+        "title": "רשימת בדיקה לאורך השנה",
+        "body": f"""
+{ye_checks(["להוציא קבלות במועד, ולנהל ספרים לפי סוג הפעילות.", "לשמור קבלות, חשבוניות ואסמכתאות. את מערכת החשבונות שומרים <strong>7 שנים מתום שנת המס, או 6 שנים מהגשת הדוח לאותה שנה, לפי המאוחר</strong>.", "לעקוב אחרי המחזור המצטבר, ולהגיש למע״מ הצהרה על מחזור השנה הקודמת, <strong>ככלל עד 31 בינואר</strong>.", "לשלם מקדמות למס הכנסה ולביטוח לאומי, לפי החיובים שנקבעו לעסק.", "להגיש דוח שנתי למס הכנסה, או דיווח מקוצר במסלול בעל עסק זעיר, לפי הזכאות וחובת הדיווח."])}""",
+    },
+    {
+        "title": "מה עושים כשהמחזור מתקרב לתקרה?",
+        "body": f"""
+<p>כשהמחזור מתקרב ל־<strong>120,000 ₪</strong>, כדאי לבדוק אילו עסקאות צפויות עד סוף השנה ולהיערך מראש. אם המחזור עובר את התקרה, פונים למע״מ כדי לעדכן את הסיווג לעוסק מורשה ולברר ממתי מתחיל החיוב. שיעור המע״מ הרגיל הוא <strong>18%</strong>.</p>
+<h3 class="h6">לפני המעבר</h3>
+{ye_bullets(["לעבור על הצעות המחיר וההסכמים שכבר נשלחו.", "לבדוק אם המחיר שסוכם כולל מע״מ, או שאפשר להוסיף אותו.", "לעדכן את תוכנת הנהלת החשבונות, כך שתפיק חשבוניות מס ממועד המעבר."])}
+{ye_todo_t("מתי כדאי לפנות אלינו?", "עדכנו אותנו כשמתקרבים לתקרת המחזור, כשההכנסות עולות משמעותית, כשמשנים תחום פעילות, או כשמתחילים או מפסיקים לעבוד כשכירים. נבדוק יחד אם צריך לעדכן את הרישום, את המקדמות או את המחירים שסוכמו עם הלקוחות.")}""",
+    },
+]
+
+
+def osek_page():
+    p = "../"
+    sections = "".join(
+        f"""
+      <section class="ye-section fade-up" style="--i:{k}" aria-labelledby="osek-{k + 1}">
+        <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+        <h2 class="h4" id="osek-{k + 1}">{s['title']}</h2>
+        <div class="ye-section__body">{s['body']}
+        </div>
+      </section>"""
+        for k, s in enumerate(OSEK))
+    return f"""{head(p, f"{OSEK_TITLE} | {FIRM_FULL}", OSEK_DESC, url=f"{SITE_URL}{OSEK_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>מדריך</span><i></i><span>2026</span></p>
+      <h1 class="h2 split">{OSEK_TITLE}</h1>
+      {OSEK_UPDATED}
+      <p class="page-hero__lead fade-up" style="--d:300ms">פותחים עסק, או מתחילים לעבוד כעצמאים לצד המשכורת? בשנת 2026 אפשר להירשם כעוסק פטור אם מחזור העסקאות השנתי לא עולה על 122,833 ₪, וסוג העיסוק מאפשר זאת. במדריך: מה כדאי לדעת לפני פתיחת התיק, מה עושים עם התשלום הראשון, ואיך מתכוננים כשהעסק גדל.</p>
+    </div>
+  </section>
+  <article class="article ye">
+    <div class="article__inner">
+      <div class="ye-tldr fade-up"><p class="ye-tldr__title"><span aria-hidden="true">⚡</span> בקצרה</p>{OSEK_TLDR}</div>
+      <div class="ye-stack">{sections}
+      </div>
+      <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת 2026.</p>
+      <div class="article__cta fade-up">
+        <p class="h5">פותחים עסק או מתלבטים בין פטור למורשה?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+      </div>
+    </div>
+  </article>
+</main>
+{footer(p)}"""
+
+
 def write(rel, html):
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -952,10 +1086,11 @@ for g in GUIDES:
     write(f"insights/{g['slug']}/index.html", guide_page(g))
 write(f"{YEAR_END_SLUG}/index.html", year_end_page())
 write(f"{OAP_SLUG}/index.html", oap_page())
+write(f"{OSEK_SLUG}/index.html", osek_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
