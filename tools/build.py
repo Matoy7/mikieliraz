@@ -81,6 +81,7 @@ def head(p, title, description, base="", url=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {base}<title>{title}</title>
   <meta name="description" content="{description}">
+  <meta name="google-site-verification" content="j_ru1DxMHJ20bXu9ieBSSu3coXs1A4H1btOGtjlzjT0" />
   <meta name="theme-color" content="#0a1c30">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">

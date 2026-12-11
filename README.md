@@ -46,7 +46,7 @@ Behavior: the video is muted, loops, plays inline and has no controls. It loads 
 Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. The site is served at https://eliraz.co.il/ (custom domain on GitHub Pages; the domain's mail and DNS stay at the Plesk host). Root-relative paths, such as those in `404.html`, assume the site is at the domain root. The workflow replaces `?v=dev` on CSS/JS links with the commit hash, so visitors always get the latest files.
 
 ## Search engines
-`tools/build.py` also writes `sitemap.xml` (every public page) and `robots.txt` (allows crawling and points to the sitemap). Add a new page to the `pages` list at the end of the build script.
+`tools/build.py` also writes `sitemap.xml` (every public page) and `robots.txt` (allows crawling and points to the sitemap). Add a new page to the `pages` list at the end of the build script. The `google-site-verification` meta tag in `head()` proves ownership in Google Search Console: keep it.
 
 ## Page-view statistics
 
