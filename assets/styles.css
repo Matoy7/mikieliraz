@@ -352,6 +352,14 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 /* Year-end page */
 .ye .article__inner { padding-top: 64px; display: flex; flex-direction: column; gap: 16px; }
 .ye-section { background: var(--white); border-radius: var(--radius-md); padding: 32px; }
+/* stacked topics: each card sticks once it has been read to its end, and the next one slides over it.
+   main.js sets --stick (tall cards stick with their bottom edge in view) and --sc / --dim on covered cards. */
+.ye-stack { --step: 12px; display: flex; flex-direction: column; gap: 16px; }
+.ye-stack .ye-section { position: sticky; top: var(--stick, calc(var(--header-h) + 24px + var(--i) * var(--step)));
+  box-shadow: 0 -10px 30px rgba(17, 17, 17, .08); scale: var(--sc, 1); transform-origin: 50% 0; }
+.ye-stack .ye-section::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink);
+  opacity: var(--dim, 0); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ye-stack .ye-section { position: static; scale: none; } .ye-stack .ye-section::after { content: none; } }
 .ye-section__num { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1; color: var(--yellow); -webkit-text-stroke: 1px var(--ink); }
 .ye-section .h4 { margin-top: 16px; }
 .ye-section__body { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; color: var(--grey); font-size: 16px; line-height: 1.6; }
@@ -372,6 +380,8 @@ bdi[dir="ltr"] { font-variant-numeric: lining-nums tabular-nums; }
 .ye-table--wide { min-width: 560px; }
 /* short labels and amounts: keep each cell on one line */
 .ye-table--labels th, .ye-table--labels td { white-space: nowrap; }
+/* label + amount tables: the amount column never wraps */
+.ye-table--amount td:last-child, .ye-table--amount th:last-child { white-space: nowrap; }
 .ye-table td { vertical-align: top; }
 .ye-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); color: var(--ink); }
 .ye-table th, .ye-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
@@ -431,6 +441,7 @@ html.lenis, html.lenis body { height: auto; }
   .ye-chip { grid-column: auto; justify-self: stretch; justify-content: space-between; }
   .seal { width: 56px; height: 56px; }
   .ye-section { padding: 24px 20px; }
+  .ye-stack { --step: 8px; }
   .ye-table--labels th, .ye-table--labels td { padding: 10px 6px; }
 
   .mission { position: relative; top: auto; }

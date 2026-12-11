@@ -100,6 +100,36 @@
     onScroll();
   }
 
+  /* Year-end topics: stacked cards. A card taller than the screen sticks only once its
+     bottom is in view, so nothing is hidden; covered cards shrink and dim a little. */
+  const stack = document.querySelector(".ye-stack");
+  if (stack && !reduce) {
+    const cards = [...stack.querySelectorAll(".ye-section")];
+    const place = () => {
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 57;
+      const step = parseFloat(getComputedStyle(stack).getPropertyValue("--step")) || 12;
+      cards.forEach((c, i) => {
+        const base = header + 24 + i * step;
+        c.style.setProperty("--stick", Math.min(base, window.innerHeight - c.offsetHeight - 16) + "px");
+      });
+      onScroll();
+    };
+    const onScroll = () => {
+      cards.forEach((c, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        const dist = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+        const p = Math.min(Math.max(1 - dist / (window.innerHeight * 0.8), 0), 1);
+        c.style.setProperty("--sc", (1 - 0.05 * p).toFixed(4));
+        c.style.setProperty("--dim", (0.18 * p).toFixed(3));
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", place);
+    if ("ResizeObserver" in window) new ResizeObserver(place).observe(stack);
+    place();
+  }
+
   /* FAQ accordion */
   document.querySelectorAll(".faq__item").forEach((item) => {
     const q = item.querySelector(".faq__q");
