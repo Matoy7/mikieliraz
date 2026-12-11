@@ -183,11 +183,12 @@ def status_widget(title, rows):
 
 
 OAP_SLUG = "old-age-pension"  # the National Insurance guide page
+CAR_SLUG = "car-benefit"  # company-car benefit guide, linked from "שווי רכב" in the hero list
 OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
 
 HERO_LIST = [
     "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עסק זעיר", "עמותות", "הנהלת חשבונות",
-    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "מיסוי בינלאומי", "מס ערך מוסף",
+    "משכורות", ("שווי רכב", f"{CAR_SLUG}/"), "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "מיסוי בינלאומי", "מס ערך מוסף",
     ("ביטוח לאומי", f"{OAP_SLUG}/"),
 ]
 HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
@@ -657,10 +658,19 @@ YEAR_END = [
 ]
 
 
-UPDATED = ('<p class="page-hero__updated fade-up" style="--d:200ms">'
-           '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" '
-           'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
-           '<span>עודכן: <time datetime="2026-12-10">10 בדצמבר 2026</time></span></p>')
+HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+
+
+def page_dates(published, updated):
+    """Dates under the title of every page with figures (ISO yyyy-mm-dd).
+    'published' never changes; bump 'updated' whenever the page's content changes."""
+    def he(d):
+        y, m, day = d.split("-")
+        return f'<time datetime="{d}">{int(day)} ב{HE_MONTHS[int(m) - 1]} {y}</time>'
+    return ('<p class="page-hero__updated fade-up" style="--d:200ms">'
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+            f'<span>פורסם באתר: {he(published)}</span><i aria-hidden="true">·</i><span>עודכן לאחרונה: {he(updated)}</span></p>')
 
 
 def year_end_page():
@@ -682,7 +692,7 @@ def year_end_page():
       {back_top(p)}
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
-      {UPDATED}
+      {page_dates("2026-12-10", "2026-12-11")}
       <p class="page-hero__lead fade-up" style="--d:300ms">כמה בדיקות לפני 31 בדצמבר יכולות לחסוך מס, להגדיל את החיסכון ולהיערך נכון לשנה הבאה. ריכזנו את הנושאים החשובים לעצמאים, לבעלי חברות, לשכירים ולגמלאים.</p>
     </div>
   </section>
@@ -924,7 +934,7 @@ def oap_page():
       {back_top(p)}
       <p class="tags fade-up"><span>ביטוח לאומי</span><i></i><span>לפי סכומי 2026</span></p>
       <h1 class="h2 split">{OAP_TITLE}</h1>
-      {UPDATED}
+      {page_dates("2026-12-10", "2026-12-10")}
       <p class="page-hero__lead fade-up" style="--d:300ms">ריכוז כללים, עקרונות, מקורות חוקיים ודוגמאות מספריות</p>
     </div>
   </section>
@@ -964,7 +974,6 @@ def not_found():
 # ---------------------------------------------------------------------------
 OSEK_TITLE = "עוסק פטור בשנת 2026: המדריך המלא"
 OSEK_DESC = "עוסק פטור בשנת 2026: תקרת המחזור, מי יכול להירשם, איך פותחים תיק, קבלות, הוצאות, מס הכנסה וביטוח לאומי, ומה עושים כשמתקרבים לתקרה."
-OSEK_UPDATED = UPDATED.replace('datetime="2026-12-10">10 בדצמבר 2026', 'datetime="2026-12-11">11 בדצמבר 2026')
 
 OSEK_TLDR = ye_bullets([
     "<strong>תקרת מחזור לשנת 2026:</strong> 122,833 ₪, לפני הוצאות.",
@@ -1065,7 +1074,7 @@ def osek_page():
       {back_top(p)}
       <p class="tags fade-up"><span>מדריך</span><i></i><span>2026</span></p>
       <h1 class="h2 split">{OSEK_TITLE}</h1>
-      {OSEK_UPDATED}
+      {page_dates("2026-12-11", "2026-12-11")}
       <p class="page-hero__lead fade-up" style="--d:300ms">פותחים עסק, או מתחילים לעבוד כעצמאים לצד המשכורת? בשנת 2026 אפשר להירשם כעוסק פטור אם מחזור העסקאות השנתי לא עולה על 122,833 ₪, וסוג העיסוק מאפשר זאת. במדריך: מה כדאי לדעת לפני פתיחת התיק, מה עושים עם התשלום הראשון, ואיך מתכוננים כשהעסק גדל.</p>
     </div>
   </section>
@@ -1077,6 +1086,92 @@ def osek_page():
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת 2026.</p>
       <div class="article__cta fade-up">
         <p class="h5">פותחים עסק או מתלבטים בין פטור למורשה?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+      </div>
+    </div>
+  </article>
+</main>
+{footer(p)}"""
+
+
+# ---------------------------------------------------------------------------
+# Company-car benefit (שווי שימוש) guide — linked from "שווי רכב" in the hero list.
+# Text and 2026 figures as supplied by the firm.
+# ---------------------------------------------------------------------------
+CAR_TITLE = "שווי שימוש ברכב צמוד: איך מחשבים"
+CAR_DESC = "שווי שימוש ברכב צמוד בשנת המס 2026: איך מחשבים, תקרת המחיר, הפחתות לרכב היברידי, פלאג־אין וחשמלי, וההשפעה על השכר."
+CAR_CALC = "https://www.gov.il/he/service/itc-mm_usecar10"
+
+CAR = [
+    {
+        "title": "מה זה שווי שימוש?",
+        "body": "\n<p>שווי השימוש הוא הסכום שנזקף בתלוש בגין הרכב הצמוד. הוא מתווסף לשכר לצורך חישוב המס ודמי הביטוח.</p>",
+    },
+    {
+        "title": "איך מחשבים?",
+        "body": f"""
+<p>לרכב שנרשם לראשונה מ־1 בינואר 2010, שווי השימוש החודשי מחושב לפי <strong>2.48% מהמחיר המתואם לצרכן</strong>, המבוסס על מחיר הרכב כשהיה חדש. לדוגמה, במחיר מתואם של 100,000 ₪, שווי השימוש החודשי הוא <strong>2,480 ₪</strong> לפני הפחתות. לרכב שנרשם לפני מועד זה חלות טבלאות לפי קבוצות מחיר. את השווי לדגם מסוים אפשר לבדוק לפי הפרטים ברישיון הרכב.</p>
+<p><a class="ye-link" href="{CAR_CALC}" target="_blank" rel="noopener">מחשבון שווי שימוש של רשות המסים ↗</a></p>""",
+    },
+    {
+        "title": "תקרת המחיר לשנת 2026",
+        "body": "\n<p>תקרת המחיר המתואם לצרכן היא <strong>596,860 ₪</strong>. ברכב שמחירו מעל התקרה, החישוב מוגבל לכ־<strong>14,802 ₪ לחודש</strong> לפני הפחתות.</p>",
+    },
+    {
+        "title": "הפחתות לפי סוג ההנעה",
+        "body": f"""
+{tbl(["סוג הרכב", "הפחתה חודשית משווי השימוש"], [
+    ["היברידי", "580 ₪"],
+    ["פלאג־אין היברידי", "1,150 ₪"],
+    ["חשמלי", "1,380 ₪"],
+    ["היברידי מתון (Mild Hybrid)", "ללא הפחתה"],
+], "ye-table--amount")}
+<p>ההפחתות נקבעו בהוראת שעה עד <strong>31 בדצמבר 2028</strong>. ברכב חשמלי, ההפחתה של 1,380 ₪ לחודש מקטינה את הסכום שנזקף לשכר החייב ב־<strong>16,560 ₪</strong> על פני 12 חודשים. החיסכון בפועל תלוי בשיעורי המס ודמי הביטוח של העובד.</p>""",
+    },
+    {
+        "title": "איך זה משפיע על השכר?",
+        "body": f"""
+{ye_bullets(["<strong>לעובד:</strong> שווי השימוש מגדיל את השכר החייב. ההשפעה על הנטו תלויה במדרגות המס ובדמי הביטוח החלים עליו.", "<strong>למעסיק:</strong> הזקיפה עשויה להגדיל את חלק המעסיק בדמי הביטוח הלאומי, בהתאם לכללי החיוב ולתקרה. ההכרה בהוצאות הרכב כפופה לכללי ניכוי הוצאות רכב."])}""",
+    },
+    {
+        "title": "שווי רכב בתלוש: זה לא המס",
+        "body": f"""
+<p>אם בתלוש מופיע שווי רכב של <strong>3,000 ₪</strong> ושיעור מס ההכנסה השולי שלכם הוא <strong>31%</strong>, תוספת מס ההכנסה תהיה <strong>930 ₪ בחודש</strong>, בהנחה שכל הסכום נמצא באותה מדרגת מס. על הנטו עשויים להשפיע גם דמי הביטוח הלאומי ודמי ביטוח הבריאות.</p>
+{ye_todo_t("לפני שבוחרים רכב צמוד", "בדקו במחשבון רשות המסים את שווי השימוש של הדגם ובקשו סימולציית תלוש כדי לראות את ההשפעה על הנטו. נשמח לעזור בחישוב.")}""",
+    },
+]
+
+
+def car_page():
+    p = "../"
+    sections = "".join(
+        f"""
+      <section class="ye-section fade-up" style="--i:{k}" aria-labelledby="car-{k + 1}">
+        <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+        <h2 class="h4" id="car-{k + 1}">{s['title']}</h2>
+        <div class="ye-section__body">{s['body']}
+        </div>
+      </section>"""
+        for k, s in enumerate(CAR))
+    return f"""{head(p, f"{CAR_TITLE} | {FIRM_FULL}", CAR_DESC, url=f"{SITE_URL}{CAR_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>מדריך</span><i></i><span>שנת המס 2026</span></p>
+      <h1 class="h2 split">{CAR_TITLE}</h1>
+      {page_dates("2026-12-11", "2026-12-11")}
+      <p class="page-hero__lead fade-up" style="--d:300ms">קיבלתם רכב צמוד מהעבודה? רכב שהמעסיק מעמיד לרשותכם נחשב להטבה בשכר. שווי ההטבה מתווסף לשכר החייב בתלוש, ועשוי להגדיל את מס ההכנסה, דמי הביטוח הלאומי ודמי ביטוח הבריאות.</p>
+    </div>
+  </section>
+  <article class="article ye">
+    <div class="article__inner">
+      <div class="ye-stack">{sections}
+      </div>
+      <p class="article__note fade-up">הנתונים לשנת המס 2026. המידע כללי ואינו מחליף ייעוץ מקצועי.</p>
+      <div class="article__cta fade-up">
+        <p class="h5">רוצים לבדוק כמה עולה לכם הרכב הצמוד?</p>
         <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
       </div>
     </div>
@@ -1098,10 +1193,11 @@ for g in GUIDES:
 write(f"{YEAR_END_SLUG}/index.html", year_end_page())
 write(f"{OAP_SLUG}/index.html", oap_page())
 write(f"{OSEK_SLUG}/index.html", osek_page())
+write(f"{CAR_SLUG}/index.html", car_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
