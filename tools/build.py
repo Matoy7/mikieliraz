@@ -189,6 +189,7 @@ OAP_SLUG = "old-age-pension"  # old-age pension guide, listed on the special-top
 CAR_SLUG = "car-benefit"  # company-car benefit guide, listed on the special-topics page
 OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
 ESEK_SLUG = "esek-zair"  # small-business (עסק זעיר) guide, linked from "עסק זעיר" in the hero list
+CALC_SLUG = "salary-calculator"  # net-salary calculator, listed on the special-topics page
 TOPICS_SLUG = "topics"  # special-topics index page, linked from "סוגיות מיוחדות" in the hero list
 RENT_SLUG = "rental-income-tax"  # rental-income tax guide, listed on the special-topics page
 
@@ -1438,11 +1439,117 @@ def esek_page():
 
 
 # ---------------------------------------------------------------------------
+# Net-salary calculator (wizard) — listed on the special-topics page. Logic in assets/calc.js.
+# ---------------------------------------------------------------------------
+CALC_TITLE = "מחשבון שכר נטו 2026"
+CALC_DESC = "מחשבון שכר נטו לשנת 2026: מס הכנסה עם נקודות זיכוי, ביטוח לאומי, מס בריאות, פנסיה וקרן השתלמות, וכמה חסכתם במס."
+
+
+def calc_choice(name, value, label, sub="", auto=True):
+    a = " data-auto" if auto else ""
+    sub = f'<small>{sub}</small>' if sub else ""
+    return f'<label class="calc__choice"><input type="radio" name="{name}" value="{value}" required{a}><span><strong>{label}</strong>{sub}</span></label>'
+
+
+def calc_field(name, label, value="", suffix="", required=True, step="any"):
+    req = " required" if required else ""
+    return (f'<label class="calc__field"><span>{label}</span><span class="calc__input">'
+            f'<input type="number" inputmode="decimal" min="0" step="{step}" name="{name}" value="{value}"{req}>'
+            f'{f"<em>{suffix}</em>" if suffix else ""}</span></label>')
+
+
+def calc_page():
+    p = "../"
+    steps = [
+        ("איך מחושב השכר שלכם?", "", f'<div class="calc__choices">{calc_choice("type", "monthly", "משכורת חודשית", "סכום קבוע בכל חודש")}{calc_choice("type", "hourly", "שכר לפי שעה", "לפי שעות עבודה")}</div>'),
+        ("כמה אתם מרוויחים?", "הסכום ברוטו, לפני ניכויים.",
+         f'<div data-show-if="type=monthly">{calc_field("monthly", "משכורת ברוטו לחודש", suffix="₪")}</div>'
+         f'<div class="calc__row" data-show-if="type=hourly">{calc_field("hourly", "שכר לשעה", suffix="₪")}{calc_field("hours", "שעות בחודש", "182", "שעות")}</div>'),
+        ("מגדר", "לצורך נקודות הזיכוי הבסיסיות: גבר 2.25, אישה 2.75.", f'<div class="calc__choices">{calc_choice("gender", "m", "גבר", "2.25 נקודות")}{calc_choice("gender", "f", "אישה", "2.75 נקודות")}</div>'),
+        ("נקודות זיכוי נוספות", "למשל בעד ילדים, תואר אקדמי, שירות צבאי, הורה יחיד או מגורים ביישוב מזכה. לא בטוחים? השאירו 0, ונשמח לבדוק איתכם.",
+         calc_field("extraPoints", "מספר נקודות נוספות", "0", "נקודות", required=False, step="0.25")),
+        ("מפרישים לפנסיה?", "", f'<div class="calc__choices">{calc_choice("pension", "yes", "כן", auto=False)}{calc_choice("pension", "no", "לא", auto=False)}</div>'
+         f'<div class="calc__row calc__row--3" data-show-if="pension=yes">{calc_field("pEmp", "הפרשת עובד", "6", "%")}{calc_field("pEr", "מעסיק: תגמולים", "6.5", "%")}{calc_field("pSev", "מעסיק: פיצויים", "6", "%")}</div>'),
+        ("יש לכם קרן השתלמות?", "", f'<div class="calc__choices">{calc_choice("kh", "yes", "כן", auto=False)}{calc_choice("kh", "no", "לא", auto=False)}</div>'
+         f'<div class="calc__row" data-show-if="kh=yes">{calc_field("kEmp", "הפרשת עובד", "2.5", "%")}{calc_field("kEr", "הפרשת מעסיק", "7.5", "%")}</div>'),
+        ("יש לכם רכב צמוד?", "", f'<div class="calc__choices">{calc_choice("car", "yes", "כן", auto=False)}{calc_choice("car", "no", "לא", auto=False)}</div>'
+         f'<div data-show-if="car=yes">{calc_field("carValue", "שווי שימוש חודשי (מופיע בתלוש)", suffix="₪")}<p class="calc__hint"><a href="{p}{CAR_SLUG}/">איך מחשבים שווי שימוש?</a></p></div>'),
+    ]
+    step_html = "".join(
+        f"""
+          <fieldset class="calc__step" hidden><legend class="h4">{q}</legend>{f'<p class="calc__help">{h}</p>' if h else ''}{body}<p class="calc__error">נא להשלים את השאלה כדי להמשיך.</p></fieldset>"""
+        for q, h, body in steps)
+    def line(key, label, cls=""):
+        return f'<div class="calc__line{" " + cls if cls else ""}" data-row="{key}"><span>{label}</span><b data-r="{key}"></b></div>'
+    legend = "".join(f'<li data-seg="{k}"><i></i>{t} <b></b></li>' for k, t in [("net", "נטו"), ("tax", "מס הכנסה"), ("ni", "ביטוח לאומי ובריאות"), ("pension", "פנסיה"), ("kh", "קרן השתלמות")])
+    segs = "".join(f'<span data-seg="{k}"></span>' for k in ["net", "tax", "ni", "pension", "kh"])
+    return f"""{head(p, f"{CALC_TITLE} | {FIRM_FULL}", CALC_DESC, url=f"{SITE_URL}{CALC_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>מחשבון</span><i></i><span>שנת המס 2026</span></p>
+      <h1 class="h2 split">{CALC_TITLE}</h1>
+      {page_dates("2026-12-12", "2026-12-12")}
+      <p class="page-hero__lead fade-up" style="--d:300ms">כמה באמת יישאר לכם מהמשכורת? עונים על כמה שאלות קצרות, ומקבלים את הנטו, את כל הניכויים, וכמה חסכתם במס בזכות נקודות הזיכוי, הפנסיה וקרן ההשתלמות.</p>
+    </div>
+  </section>
+  <article class="article ye">
+    <div class="article__inner">
+      <div class="calc" data-calc>
+        <div class="calc__start fade-up">
+          <span class="calc__badge">{ICONS["sparkle"]}7 שאלות · פחות מדקה</span>
+          <h2 class="h3">כמה יישאר לכם בנטו?</h2>
+          <p>המחשבון מחשב מס הכנסה לפי מדרגות 2026 ונקודות הזיכוי שלכם, ביטוח לאומי ומס בריאות, הפרשות לפנסיה ולקרן השתלמות, ומראה כמה חסכתם במס.</p>
+          <button type="button" class="btn btn--dark calc__go">התחל חישוב {ARROW}</button>
+        </div>
+        <form class="calc__wizard" hidden novalidate>
+          <div class="calc__top"><span class="calc__count"></span><span class="calc__progress"><span></span></span></div>{step_html}
+          <div class="calc__nav"><button type="button" class="btn btn--outline calc__back">חזרה</button><button type="submit" class="btn btn--dark calc__next">המשך</button></div>
+        </form>
+        <div class="calc__result" hidden aria-live="polite">
+          <div class="calc__net">
+            <p>נטו לתשלום</p>
+            <p class="calc__net-sum" data-r="net"></p>
+            <p class="calc__net-sub">מתוך ברוטו של <b data-r="gross"></b> · שיעור מס שולי <b data-r="marginal"></b></p>
+            <div class="calc__bar">{segs}</div>
+            <ul class="calc__legend">{legend}</ul>
+          </div>
+          <div class="calc__cols">
+            <div class="calc__card">
+              <h3 class="h5">פירוט הניכויים</h3>
+              {line("tax", "מס הכנסה")}{line("ni", "ביטוח לאומי")}{line("health", "מס בריאות")}{line("empPension", "פנסיה (חלק העובד)")}{line("empKh", "קרן השתלמות (חלק העובד)")}{line("car", "שווי רכב (נוסף לחישוב המס)", "calc__line--muted")}
+            </div>
+            <div class="calc__card calc__card--save">
+              <h3 class="h5">{ICONS["bulb"]}כמה חסכתם במס החודש</h3>
+              {line("sPoints", "נקודות זיכוי")}{line("sPension", "זיכוי על ההפקדה לפנסיה")}{line("sEmployer", "הפקדות המעסיק שפטורות ממס (משוער)")}{line("sTotal", "סך החיסכון במס", "calc__line--total")}
+              <p class="calc__note" data-row="saved">בנוסף, נחסכו עבורכם החודש <b data-r="saved"></b> בפנסיה ובקרן השתלמות.</p>
+              <p class="calc__note" data-row="khNote" hidden>הפקדת המעסיק לקרן ההשתלמות על השכר שמעל 15,712 ₪ (<b data-r="khTaxed"></b>) נזקפת כהכנסה וחייבת במס.</p>
+            </div>
+          </div>
+          <div class="calc__actions"><button type="button" class="btn btn--outline calc__edit">עריכת הנתונים</button><button type="button" class="btn btn--outline calc__restart">חישוב חדש</button></div>
+        </div>
+      </div>
+      <p class="article__note fade-up">החישוב להמחשה בלבד, לשכיר תושב ישראל, לפי מדרגות המס ונתוני רשות המסים לשנת 2026 ושיעורי ביטוח לאומי לשנת 2026. הוא אינו כולל הטבות אישיות נוספות, תיאום מס, זקיפות שווי אחרות או תקרות מיוחדות, ואינו מחליף ייעוץ מקצועי.</p>
+      <div class="article__cta fade-up">
+        <p class="h5">רוצים לבדוק את התלוש שלכם לעומק?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
+      </div>
+    </div>
+  </article>
+  <script src="{p}assets/calc.js?v=dev" defer></script>
+</main>
+{footer(p)}"""
+
+
+# ---------------------------------------------------------------------------
 # Special topics — index of guide pages, linked from "סוגיות מיוחדות" in the hero list.
 # ---------------------------------------------------------------------------
 TOPICS_TITLE = "סוגיות מיוחדות"
-TOPICS_DESC = "מדריכים בנושאים מיוחדים: עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
+TOPICS_DESC = "מדריכים בנושאים מיוחדים: מחשבון שכר נטו, עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
 TOPICS = [
+    (CALC_SLUG, "מחשבון שכר נטו 2026", "כמה יישאר לכם בנטו? מס הכנסה, ביטוח לאומי, מס בריאות, פנסיה וקרן השתלמות, וכמה חסכתם במס.", "2026-12-12"),
     (OSEK_SLUG, "עוסק פטור בשנת 2026", "מי יכול להירשם, תקרת המחזור, קבלות והוצאות, ומה עושים כשמתקרבים לתקרה.", "2026-12-11"),
     (ESEK_SLUG, "עסק זעיר", "ניכוי קבוע של 30% מהמחזור, בלי דוח שנתי ובלי מקדמות: למי זה מתאים ומתי זה לא משתלם.", "2026-12-12"),
     (OAP_SLUG, "קצבת אזרח ותיק", "גיל הזכאות, סכומי הקצבה, מבחן ההכנסות, תוספת דחייה ודוגמאות מספריות.", "2026-12-10"),
@@ -1505,11 +1612,12 @@ write(f"{OSEK_SLUG}/index.html", osek_page())
 write(f"{CAR_SLUG}/index.html", car_page())
 write(f"{RENT_SLUG}/index.html", rent_page())
 write(f"{ESEK_SLUG}/index.html", esek_page())
+write(f"{CALC_SLUG}/index.html", calc_page())
 write(f"{TOPICS_SLUG}/index.html", topics_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{TOPICS_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{CALC_SLUG}/", f"{TOPICS_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
