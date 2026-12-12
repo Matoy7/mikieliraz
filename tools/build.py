@@ -15,6 +15,9 @@ PHONE = "04-8732323"
 ADDRESS = "דרך עכו 80, קריית ביאליק"
 WAZE = f"https://waze.com/ul?q={quote(ADDRESS, safe='')}&navigate=yes"
 TEL = "tel:" + PHONE.replace("-", "")
+WHATSAPP = "https://wa.me/972505204016"  # the office mobile, 050-520-4016
+WA_BTN = (f'<a class="wa-btn" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">'
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.96 1.52 5.69L.55 23.6l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>')
 DESC = "ראיית חשבון, ייעוץ וליווי פיננסי לעוסקים מורשים, עוסקים פטורים, עסקים זעירים, חברות ועמותות."
 
 # Hero video: run tools/encode-hero-video.sh on the source clip, then set to True.
@@ -127,7 +130,7 @@ def header(p):
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href="{p or '#'}" aria-label="{FIRM} – לדף הראשי">{logo(p)}<span class="brand__name">{FIRM}</span></a>
-    <a class="btn" href="{TEL}">יצירת קשר</a>
+    <span class="contact-pair"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
   </div>
 </header>"""
 
@@ -185,6 +188,7 @@ def status_widget(title, rows):
 OAP_SLUG = "old-age-pension"  # old-age pension guide, listed on the special-topics page
 CAR_SLUG = "car-benefit"  # company-car benefit guide, listed on the special-topics page
 OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
+ESEK_SLUG = "esek-zair"  # small-business (עסק זעיר) guide, linked from "עסק זעיר" in the hero list
 TOPICS_SLUG = "topics"  # special-topics index page, linked from "סוגיות מיוחדות" in the hero list
 RENT_SLUG = "rental-income-tax"  # rental-income tax guide, listed on the special-topics page
 
@@ -195,6 +199,7 @@ HERO_LIST = [
     ("סוגיות מיוחדות", f"{TOPICS_SLUG}/"),
 ]
 HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
+HERO_LIST[HERO_LIST.index("עסק זעיר")] = ("עסק זעיר", f"{ESEK_SLUG}/")
 
 SERVICES = [
     {
@@ -341,7 +346,7 @@ def home():
         <p class="hero__exp fade-up" style="--d:400ms"><span>משרד רואה חשבון עם 40 שנות ניסיון</span>{SEAL}</p>
         <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
         <div class="hero__actions fade-up" style="--d:650ms">
-          <a class="btn" href="{TEL}">יצירת קשר</a>
+          <span class="contact-pair"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
           <a class="ye-chip" href="{YEAR_END_SLUG}/">
             <span class="ye-chip__tag">{ICONS["bulb"]}טיפים לחיסכון במס</span>
             <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
@@ -472,7 +477,7 @@ def guide_page(g):
       </div>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לעסק שלכם?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -707,7 +712,7 @@ def year_end_page():
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לכם לפני סוף השנה?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -948,7 +953,7 @@ def oap_page():
       <p class="article__note fade-up">המידע כללי ואינו מהווה ייעוץ. החישוב המחייב נעשה בביטוח לאומי. הסכומים מתעדכנים בינואר 2027.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מגיע לכם מביטוח לאומי?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -1090,7 +1095,7 @@ def osek_page():
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת 2026.</p>
       <div class="article__cta fade-up">
         <p class="h5">פותחים עסק או מתלבטים בין פטור למורשה?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -1176,7 +1181,7 @@ def car_page():
       <p class="article__note fade-up">הנתונים לשנת המס 2026. המידע כללי ואינו מחליף ייעוץ מקצועי.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק כמה עולה לכם הרכב הצמוד?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -1316,7 +1321,115 @@ def rent_page():
       <p class="article__note fade-up">הסכומים חושבו על ידי המשרד לשנת המס 2026, בלי ביטוח לאומי, והם להמחשה בלבד. המידע כללי ואינו מחליף ייעוץ מקצועי.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לדעת איזה מסלול משתלם לכם?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
+      </div>
+    </div>
+  </article>
+</main>
+{footer(p)}"""
+
+
+# ---------------------------------------------------------------------------
+# Small-business (בעל עסק זעיר) guide — linked from "עסק זעיר" in the hero list and the topics page.
+# Facts from the Israel Tax Authority page on בעל עסק זעיר; written in the firm's own words.
+# ---------------------------------------------------------------------------
+ESEK_TITLE = "עסק זעיר: פחות ניירת, פחות מס, יותר שקט"
+ESEK_DESC = "בעל עסק זעיר בשנת המס 2026: תקרת המחזור, ניכוי קבוע של 30%, פטור מדוח שנתי וממקדמות, מי יכול להצטרף ומתי המסלול לא משתלם."
+
+ESEK_TLDR = ye_bullets([
+    "<strong>מסלול במס הכנסה, לא במע״מ:</strong> מתאים לעוסק פטור, וגם לעוסק מורשה קטן.",
+    "<strong>תקרת מחזור:</strong> עד 122,833 ₪ בשנה, כמו תקרת עוסק פטור.",
+    "<strong>ניכוי קבוע של 30%</strong> מהמחזור, במקום הוצאות בפועל.",
+    "<strong>בדרך כלל:</strong> פטור מדוח שנתי ומתשלום מקדמות.",
+    "<strong>ההצטרפות וולונטרית</strong>, וצריך לבקש אותה מראש.",
+])
+
+ESEK = [
+    {
+        "title": "מה זה עסק זעיר?",
+        "body": "\n<p>\"בעל עסק זעיר\" הוא מעמד במס הכנסה, ולא סוג תיק במע״מ. עוסק פטור נשאר פטור ממע״מ, ועוסק מורשה ממשיך לגבות מע״מ. מה שמשתנה הוא רק אופן חישוב מס ההכנסה: במקום לחשב את הרווח לפי הוצאות בפועל, מנכים מהמחזור 30% קבועים.</p>",
+    },
+    {
+        "title": "מי יכול להצטרף?",
+        "body": f"""
+{ye_checks(["מחזור שנתי שלא עולה על 122,833 ₪.", "ההכנסה היא מיגיעה אישית, כלומר מעבודה של בעל העסק עצמו."])}
+<p><strong>מי לא יכול להצטרף:</strong> מי שמעסיק עובדים, ומי שלא מנהל ספרים כנדרש.</p>
+{ye_note("חשוב לדעת", "<p>מחזור שעובר את התקרה, אפילו באמצע השנה, מבטל את הזכאות לניכוי של 30% לאותה שנה.</p>")}""",
+    },
+    {
+        "title": "כמה זה חוסך?",
+        "body": f"""
+<p>עסק עם מחזור של 100,000 ₪ והוצאות בפועל של 10,000 ₪. בעסק זעיר מנכים 30% מהמחזור, ובמסלול הרגיל את ההוצאות בפועל:</p>
+{tbl(["", "מחזור", "ניכוי", "הכנסה חייבת"], [
+    ["עסק זעיר", "100,000 ₪", "30,000 ₪", "70,000 ₪"],
+    ["מסלול רגיל", "100,000 ₪", "10,000 ₪", "90,000 ₪"],
+], "ye-table--labels")}
+<p>בדוגמה הזו ההכנסה החייבת נמוכה ב־20,000 ₪, ולא היה צורך לאסוף אף קבלה.</p>""",
+    },
+    {
+        "title": "מה יוצא מזה בפועל?",
+        "body": f"""
+{ye_bullets([
+    "<strong>בלי דוח שנתי</strong>, ככלל: מגישים רק דיווח מקוצר על המחזור.",
+    "<strong>בלי מקדמות</strong>, ככלל. רשות המסים רשאית לדרוש מקדמות או הצהרת הון כשהיא רואה צורך.",
+    "<strong>בלי לאסוף קבלות על הוצאות</strong> לצורך מס הכנסה. את מסמכי ההכנסה ממשיכים להפיק ולשמור.",
+])}""",
+    },
+    {
+        "title": "מה צריך לעשות כדי לשמור על המעמד?",
+        "body": f"""
+{ye_checks([
+    "להגיש בקשה להצטרפות לפני תחילת השנה, או סמוך לפתיחת העסק.",
+    "לעשות <strong>תיאום מס</strong> במהלך השנה, אם יש גם משכורת.",
+    "להגיש <strong>דיווח מקוצר</strong> על המחזור עד 31 במרץ של השנה שאחרי.",
+    "לשלם את המס במועד. מי שלא משלם בזמן יחויב בדוח שנתי מלא.",
+])}""",
+    },
+    {
+        "title": "מתי זה לא משתלם?",
+        "body": f"""
+{ye_bullets([
+    "<strong>ההוצאות בפועל גבוהות מ־30% מהמחזור:</strong> למשל חומרי גלם, ציוד, שכירות או רכב. במקרה כזה המסלול הרגיל זול יותר.",
+    "<strong>יש הכנסות נוספות או מצב מס מורכב:</strong> הפטור מדוח שנתי עלול לגרום לפספס החזרי מס, זיכויים או קיזוזים.",
+    "<strong>אחרי שיוצאים מהמסלול</strong> אי אפשר לחזור אליו למשך כמה שנים, ולכן כדאי להחליט בזהירות.",
+])}
+{ye_todo_t("לפני שמצטרפים", "ההחלטה אם להצטרף לעסק זעיר תלויה בגובה ההוצאות, במשכורת ובהכנסות הנוספות שלכם. נבדוק בשבילכם בכמה דקות אם המסלול חוסך לכם כסף או עולה לכם כסף, ונדאג להגיש את הבקשה ואת הדיווחים בזמן.")}""",
+    },
+]
+
+
+def esek_page():
+    p = "../"
+    sections = "".join(
+        f"""
+      <section class="ye-section fade-up" style="--i:{k}" aria-labelledby="esek-{k + 1}">
+        <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+        <h2 class="h4" id="esek-{k + 1}">{s['title']}</h2>
+        <div class="ye-section__body">{s['body']}
+        </div>
+      </section>"""
+        for k, s in enumerate(ESEK))
+    return f"""{head(p, f"{ESEK_TITLE} | {FIRM_FULL}", ESEK_DESC, url=f"{SITE_URL}{ESEK_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>מדריך</span><i></i><span>שנת המס 2026</span></p>
+      <h1 class="h2 split">{ESEK_TITLE}</h1>
+      {page_dates("2026-12-12", "2026-12-12")}
+      <p class="page-hero__lead fade-up" style="--d:300ms">יש לכם עסק קטן, או הכנסה מהצד לצד המשכורת? המסלול "בעל עסק זעיר" במס הכנסה מאפשר לשלם מס רק על 70% מההכנסה, בלי לאסוף קבלות על הוצאות, ובמקרים רבים גם בלי דוח שנתי. אבל המסלול לא מתאים לכל אחד. כדאי לדעת מתי הוא משתלם, ומתי הוא דווקא עולה כסף.</p>
+    </div>
+  </section>
+  <article class="article ye">
+    <div class="article__inner">
+      <div class="ye-tldr fade-up"><p class="ye-tldr__title">{ICONS["sparkle"]}בקצרה</p>{ESEK_TLDR}</div>
+      <div class="ye-stack">{sections}
+      </div>
+      <p class="article__note fade-up">הנתונים לשנת המס 2026. המידע כללי ואינו מחליף ייעוץ מקצועי.</p>
+      <div class="article__cta fade-up">
+        <p class="h5">רוצים לדעת אם עסק זעיר משתלם לכם?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -1328,8 +1441,10 @@ def rent_page():
 # Special topics — index of guide pages, linked from "סוגיות מיוחדות" in the hero list.
 # ---------------------------------------------------------------------------
 TOPICS_TITLE = "סוגיות מיוחדות"
-TOPICS_DESC = "מדריכים בנושאים מיוחדים: קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
+TOPICS_DESC = "מדריכים בנושאים מיוחדים: עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
 TOPICS = [
+    (OSEK_SLUG, "עוסק פטור בשנת 2026", "מי יכול להירשם, תקרת המחזור, קבלות והוצאות, ומה עושים כשמתקרבים לתקרה.", "2026-12-11"),
+    (ESEK_SLUG, "עסק זעיר", "ניכוי קבוע של 30% מהמחזור, בלי דוח שנתי ובלי מקדמות: למי זה מתאים ומתי זה לא משתלם.", "2026-12-12"),
     (OAP_SLUG, "קצבת אזרח ותיק", "גיל הזכאות, סכומי הקצבה, מבחן ההכנסות, תוספת דחייה ודוגמאות מספריות.", "2026-12-10"),
     (CAR_SLUG, "שווי שימוש ברכב צמוד", "איך מחשבים שווי שימוש, תקרת המחיר, הפחתות לרכב ירוק וההשפעה על התלוש.", "2026-12-11"),
     (RENT_SLUG, "מיסוי הכנסות מדמי שכירות", "פטור, 10% או מס שולי: איך בוחרים מסלול לכל דירה, עם שש דוגמאות מחושבות.", "2026-12-12"),
@@ -1366,7 +1481,7 @@ def topics_page():
       </div>
       <div class="article__cta fade-up">
         <p class="h5">יש לכם שאלה בנושא אחר?</p>
-        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a></div>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
@@ -1389,11 +1504,12 @@ write(f"{OAP_SLUG}/index.html", oap_page())
 write(f"{OSEK_SLUG}/index.html", osek_page())
 write(f"{CAR_SLUG}/index.html", car_page())
 write(f"{RENT_SLUG}/index.html", rent_page())
+write(f"{ESEK_SLUG}/index.html", esek_page())
 write(f"{TOPICS_SLUG}/index.html", topics_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{TOPICS_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{TOPICS_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
