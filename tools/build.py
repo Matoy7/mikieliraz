@@ -188,6 +188,7 @@ def status_widget(title, rows):
 OAP_SLUG = "old-age-pension"  # old-age pension guide, listed on the special-topics page
 CAR_SLUG = "car-benefit"  # company-car benefit guide, listed on the special-topics page
 OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
+REFUND_SLUG = "tax-refund"  # tax-refund guide, linked from "האם מגיע לי החזר מס?" in the hero list
 ESEK_SLUG = "esek-zair"  # small-business (עסק זעיר) guide, linked from "עסק זעיר" in the hero list
 CALC_SLUG = "salary-calculator"  # net-salary calculator, listed on the special-topics page
 TOPICS_SLUG = "topics"  # special-topics index page, linked from "סוגיות מיוחדות" in the hero list
@@ -195,7 +196,7 @@ RENT_SLUG = "rental-income-tax"  # rental-income tax guide, listed on the specia
 
 HERO_LIST = [
     "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עסק זעיר", "עמותות", "הנהלת חשבונות",
-    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "בדיקת שומות מס שבח", "מיסוי בינלאומי", "מס ערך מוסף",
+    "משכורות", ("האם מגיע לי החזר מס?", f"{REFUND_SLUG}/"), "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "בדיקת שומות מס שבח", "מיסוי בינלאומי", "מס ערך מוסף",
     "ביטוח לאומי",
     ("מחשבון שכר: כמה נשאר לי נטו?", f"{CALC_SLUG}/"),
     ("סוגיות מיוחדות", f"{TOPICS_SLUG}/"),
@@ -1440,6 +1441,71 @@ def esek_page():
 
 
 # ---------------------------------------------------------------------------
+# Tax-refund guide — linked from "האם מגיע לי החזר מס?" in the hero list and the special-topics page.
+# ---------------------------------------------------------------------------
+REFUND_TITLE = "האם מגיע לי החזר מס?"
+REFUND_DESC = "החזר מס לשכירים: באילו מקרים כדאי לבדוק זכאות, עד כמה שנים אחורה אפשר לבקש, האם ההחזר כולל ריבית ואיך בודקים."
+
+REFUND = [
+    {"title": "למה נוצר החזר?", "body": "<p>מס הכנסה מחושב על בסיס שנתי, בעוד שניכוי המס מהמשכורת מתבצע מדי חודש. כתוצאה מכך, שינויים במהלך השנה עשויים ליצור זכאות להחזר מס.</p>"},
+    {"title": "באילו מקרים כדאי לבדוק זכאות להחזר מס?", "body": ye_bullets([
+        "החלפת מקום עבודה במהלך השנה.",
+        "תקופות אבטלה או הפסקת עבודה.",
+        "עבודה אצל מספר מעסיקים.",
+        "יציאה לחופשת לידה.",
+        "תרומות למוסדות מוכרים לפי סעיף 46.",
+        "סיום לימודים אקדמיים או מקצועיים המזכים בהטבת מס.",
+        "הפקדות עצמאיות לקופות גמל ולביטוח חיים.",
+        "זכאות לנקודות זיכוי שלא נוצלו.",
+        "הפסדים בשוק ההון הניתנים לקיזוז.",
+    ])},
+    {"title": "עד כמה שנים אחורה ניתן לקבל החזר?", "body": "<p>ניתן להגיש בקשה להחזר מס עד שש שנים מתום שנת המס. בשנת 2026 ניתן לבקש החזר עבור השנים <strong dir='ltr'>2020–2025</strong>.</p>"},
+    {"title": "האם ההחזר כולל ריבית?", "body": "<p>ככלל, החזר המס משולם בתוספת הפרשי הצמדה וריבית שנתית בשיעור של <strong>4%</strong>, בהתאם להוראות החוק.</p>"},
+    {"title": "איך בודקים אם מגיע לכם החזר?", "body": "<p>באמצעות בדיקת טופסי 106, אישורי הכנסות, הפקדות וזכויות המס האישיות שלכם.</p>"
+        + ye_note("חשוב לדעת", "<p>מומלץ לבצע חישוב מקדים לפני הגשת הבקשה, שכן הבדיקה עשויה לגלות גם חבות מס נוספת.</p>")
+        + ye_todo_t("ייתכן שמגיע לכם כסף ממס הכנסה ואתם כלל לא יודעים על כך.", "משרדנו עומד לרשותכם לבדיקת זכאות להחזר מס ולהגשת הבקשה לרשות המסים.")},
+]
+
+
+def refund_page():
+    p = "../"
+    sections = "".join(
+        f"""
+      <section class="ye-section fade-up" style="--i:{k}" aria-labelledby="refund-{k + 1}">
+        <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+        <h2 class="h4" id="refund-{k + 1}">{s['title']}</h2>
+        <div class="ye-section__body">{s['body']}
+        </div>
+      </section>"""
+        for k, s in enumerate(REFUND))
+    return f"""{head(p, f"{REFUND_TITLE} | {FIRM_FULL}", REFUND_DESC, url=f"{SITE_URL}{REFUND_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>מדריך</span><i></i><span>שכירים</span></p>
+      <h1 class="h2 split">{REFUND_TITLE}</h1>
+      {page_dates("2026-12-12", "2026-12-12")}
+      <p class="page-hero__lead fade-up" style="--d:300ms">שכירים רבים משלמים מס הכנסה גבוה מכפי שהם חייבים בפועל, ואינם מודעים לכך שמגיע להם החזר כספי.</p>
+    </div>
+  </section>
+  <article class="article ye">
+    <div class="article__inner">
+      <div class="ye-stack">{sections}
+      </div>
+      <p class="article__note fade-up">המידע כללי ואינו מחליף ייעוץ מקצועי.</p>
+      <div class="article__cta fade-up">
+        <p class="h5">רוצים לבדוק אם מגיע לכם החזר מס?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
+      </div>
+    </div>
+  </article>
+</main>
+{footer(p)}"""
+
+
+# ---------------------------------------------------------------------------
 # Net-salary calculator (wizard) — listed on the special-topics page. Logic in assets/calc.js.
 # ---------------------------------------------------------------------------
 CALC_TITLE = "מחשבון שכר נטו 2026"
@@ -1618,6 +1684,7 @@ TOPICS_TITLE = "סוגיות מיוחדות"
 TOPICS_DESC = "מדריכים בנושאים מיוחדים: מחשבון שכר נטו, עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
 TOPICS = [
     (CALC_SLUG, "מחשבון שכר נטו 2026", "כמה יישאר לכם בנטו? תלוש שכר לדוגמה עם מס הכנסה, נקודות זיכוי, ביטוח לאומי, פנסיה, קרן השתלמות ושווי רכב.", "2026-12-12"),
+    (REFUND_SLUG, "האם מגיע לי החזר מס?", "באילו מקרים כדאי לבדוק זכאות, עד כמה שנים אחורה אפשר לבקש והאם ההחזר כולל ריבית.", "2026-12-12"),
     (OSEK_SLUG, "עוסק פטור בשנת 2026", "מי יכול להירשם, תקרת המחזור, קבלות והוצאות, ומה עושים כשמתקרבים לתקרה.", "2026-12-11"),
     (ESEK_SLUG, "עסק זעיר", "ניכוי קבוע של 30% מהמחזור, בלי דוח שנתי ובלי מקדמות: למי זה מתאים ומתי זה לא משתלם.", "2026-12-12"),
     (OAP_SLUG, "קצבת אזרח ותיק", "גיל הזכאות, סכומי הקצבה, מבחן ההכנסות, תוספת דחייה ודוגמאות מספריות.", "2026-12-10"),
@@ -1680,12 +1747,13 @@ write(f"{OSEK_SLUG}/index.html", osek_page())
 write(f"{CAR_SLUG}/index.html", car_page())
 write(f"{RENT_SLUG}/index.html", rent_page())
 write(f"{ESEK_SLUG}/index.html", esek_page())
+write(f"{REFUND_SLUG}/index.html", refund_page())
 write(f"{CALC_SLUG}/index.html", calc_page())
 write(f"{TOPICS_SLUG}/index.html", topics_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{CALC_SLUG}/", f"{TOPICS_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{REFUND_SLUG}/", f"{CALC_SLUG}/", f"{TOPICS_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
