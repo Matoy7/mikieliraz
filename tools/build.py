@@ -295,7 +295,7 @@ def home():
     else:
         media = picture(p, "hero-photo", "", "100vw", eager=True)
 
-    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}">{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
+    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}"{NEW_TAB}>{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
     ticks = "".join("<i></i>" for _ in range(32))
     marquee_items = ["עוסקים מורשים", "עוסקים פטורים", "עסקים זעירים", "חברות בע״מ", "עמותות", "עצמאים", "יזמים", "בעלי מקצועות חופשיים"]
     marquee = "".join(f"<span>{m}</span>" for m in marquee_items * 2)
@@ -348,7 +348,7 @@ def home():
         <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
         <div class="hero__actions fade-up" style="--d:650ms">
           <span class="contact-pair"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
-          <a class="ye-chip" href="{YEAR_END_SLUG}/">
+          <a class="ye-chip" href="{YEAR_END_SLUG}/"{NEW_TAB}>
             <span class="ye-chip__tag">{ICONS["bulb"]}טיפים לחיסכון במס</span>
             <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
             {ARROW}
@@ -455,7 +455,7 @@ def home():
 def guide_page(g):
     p = "../../"
     others = "".join(
-        f"""<a class="guide" href="{p}insights/{o['slug']}/"><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
+        f"""<a class="guide" href="{p}insights/{o['slug']}/"{NEW_TAB}><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
         for o in GUIDES if o is not g)
     return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'], url=f"{SITE_URL}insights/{g['slug']}/")}
 {header(p)}
@@ -1445,6 +1445,9 @@ CALC_TITLE = "מחשבון שכר נטו 2026"
 CALC_DESC = "מחשבון שכר נטו לשנת 2026: מס הכנסה עם נקודות זיכוי, ביטוח לאומי, מס בריאות, פנסיה וקרן השתלמות, וכמה חסכתם במס."
 
 
+NEW_TAB = ' target="_blank" rel="noopener"'  # links to other pages open in a new tab; back-to-home links do not
+
+
 def calc_choice(name, value, label, sub="", auto=True):
     a = " data-auto" if auto else ""
     sub = f'<small>{sub}</small>' if sub else ""
@@ -1458,31 +1461,70 @@ def calc_field(name, label, value="", suffix="", required=True, step="any"):
             f'{f"<em>{suffix}</em>" if suffix else ""}</span></label>')
 
 
+def calc_check(name, label, sub="", follow=""):
+    sub = f'<small>{sub}</small>' if sub else ""
+    f = f'<div class="calc__follow" data-show-if="{name}">{follow}</div>' if follow else ""
+    return f'<div class="calc__checkwrap"><label class="calc__check"><input type="checkbox" name="{name}"><span><strong>{label}</strong>{sub}</span></label>{f}</div>'
+
+
 def calc_page():
     p = "../"
+    kids = "".join(calc_field(n, l, "0", "ילדים", required=False, step="1") for n, l in
+                   [("k0", "נולדו ב-2026"), ("k12", "גיל 1–2"), ("k3", "גיל 3"), ("k45", "גיל 4–5"), ("k617", "גיל 6–17"), ("k18", "גיל 18")])
+    radio = lambda n, v, l, sub="": calc_choice(n, v, l, sub, auto=False)
+    details = "".join([
+        calc_check("xSoldier", "חייל משוחרר או שירות לאומי", "ב-36 החודשים שאחרי השחרור",
+                   f'<div class="calc__choices">{radio("soldierType", "full", "שירות מלא", "2 נקודות")}{radio("soldierType", "partial", "שירות קצר יותר", "נקודה אחת")}</div>'),
+        calc_check("xDegree", "סיימתם תואר אקדמי", "בשנה שאחרי סיום הלימודים",
+                   f'<div class="calc__choices">{radio("degreeType", "ba", "תואר ראשון", "נקודה אחת")}{radio("degreeType", "ma", "תואר שני", "חצי נקודה")}</div>'),
+        calc_check("xReserve", "לוחמי מילואים", "לפי ימי השירות כלוחם ב-2025",
+                   calc_field("reserveDays", "ימי מילואים כלוחם ב-2025", suffix="ימים", step="1")),
+        calc_check("xDisabled", "ילד עם מוגבלות", "2 נקודות לכל ילד שעומד בתנאים",
+                   calc_field("disabledKids", "מספר ילדים", suffix="ילדים", step="1")),
+        calc_check("xOther", "נקודות זיכוי נוספות", "עולה חדש, הורה יחיד, מזונות ועוד, לפי טופס 101",
+                   calc_field("otherPoints", "מספר נקודות", suffix="נקודות", step="0.25")),
+        calc_check("xBonus", "בונוס או מענק החודש", "נראה כמה ממנו נשאר לכם נטו",
+                   calc_field("bonus", "סכום הבונוס ברוטו", suffix="₪")),
+        calc_check("xPhone", "טלפון נייד מהעבודה", "שווי של 115 ₪ נוסף לשכר"),
+        calc_check("xDonation", "תרומות למוסד מוכר", "זיכוי של 35% מסכום התרומה",
+                   calc_field("donation", "תרומה חודשית", suffix="₪")),
+        calc_check("xSecond", "יש לכם עבודה נוספת", "חשוב לבדוק תיאום מס"),
+    ])
+    car_types = "".join(radio("carType", v, l, sub) for v, l, sub in
+                        [("regular", "בנזין או דיזל", ""), ("hybrid", "היברידי", "הפחתה של 580 ₪"), ("plugin", "פלאג-אין", "הפחתה של 1,150 ₪"), ("electric", "חשמלי", "הפחתה של 1,380 ₪")])
     steps = [
-        ("איך מחושב השכר שלכם?", "", f'<div class="calc__choices">{calc_choice("type", "monthly", "משכורת חודשית", "סכום קבוע בכל חודש")}{calc_choice("type", "hourly", "שכר לפי שעה", "לפי שעות עבודה")}</div>'),
-        ("כמה אתם מרוויחים?", "הסכום ברוטו, לפני ניכויים.",
+        ("", "איך מחושב השכר שלכם?", "", f'<div class="calc__choices">{calc_choice("type", "monthly", "משכורת חודשית", "סכום קבוע בכל חודש")}{calc_choice("type", "hourly", "שכר לפי שעה", "לפי שעות עבודה")}</div>'),
+        ("", "כמה אתם מרוויחים?", "הסכום ברוטו, לפני ניכויים.",
          f'<div data-show-if="type=monthly">{calc_field("monthly", "משכורת ברוטו לחודש", suffix="₪")}</div>'
          f'<div class="calc__row" data-show-if="type=hourly">{calc_field("hourly", "שכר לשעה", suffix="₪")}{calc_field("hours", "שעות בחודש", "182", "שעות")}</div>'),
-        ("מגדר", "לצורך נקודות הזיכוי הבסיסיות: גבר 2.25, אישה 2.75.", f'<div class="calc__choices">{calc_choice("gender", "m", "גבר", "2.25 נקודות")}{calc_choice("gender", "f", "אישה", "2.75 נקודות")}</div>'),
-        ("נקודות זיכוי נוספות", "למשל בעד ילדים, תואר אקדמי, שירות צבאי, הורה יחיד או מגורים ביישוב מזכה. לא בטוחים? השאירו 0, ונשמח לבדוק איתכם.",
-         calc_field("extraPoints", "מספר נקודות נוספות", "0", "נקודות", required=False, step="0.25")),
-        ("מפרישים לפנסיה?", "", f'<div class="calc__choices">{calc_choice("pension", "yes", "כן", auto=False)}{calc_choice("pension", "no", "לא", auto=False)}</div>'
+        ("", "מגדר", "לצורך נקודות הזיכוי הבסיסיות: גבר 2.25, אישה 2.75.", f'<div class="calc__choices">{calc_choice("gender", "m", "גבר", "2.25 נקודות")}{calc_choice("gender", "f", "אישה", "2.75 נקודות")}</div>'),
+        ("", "יש לכם ילדים?", "כמה ילדים בכל גיל, לפי הגיל שהם מגיעים אליו ב-2026. אין ילדים? השאירו 0.",
+         f'<div class="calc__row calc__row--3 calc__row--kids">{kids}</div>'),
+        ("", "איפה אתם גרים?", "תושבי יישוב מוטב (ספר ופריפריה) מקבלים הנחה במס. התחילו להקליד ובחרו מהרשימה, או השאירו ריק.",
+         '<label class="calc__field"><span>יישוב מגורים</span><span class="calc__input calc__input--text"><input type="text" name="city" list="calc-cities" autocomplete="off" placeholder="לדוגמה: שדרות"></span></label><datalist id="calc-cities"></datalist>'
+         '<p class="calc__hint">הרשימה כוללת רק יישובים מוטבים, לפי רשות המסים לשנת 2026. היישוב שלכם לא ברשימה? השאירו ריק.</p>'),
+        ("", "מפרישים לפנסיה?", "", f'<div class="calc__choices">{radio("pension", "yes", "כן")}{radio("pension", "no", "לא")}</div>'
          f'<div class="calc__row calc__row--3" data-show-if="pension=yes">{calc_field("pEmp", "הפרשת עובד", "6", "%")}{calc_field("pEr", "מעסיק: תגמולים", "6.5", "%")}{calc_field("pSev", "מעסיק: פיצויים", "6", "%")}</div>'),
-        ("יש לכם קרן השתלמות?", "", f'<div class="calc__choices">{calc_choice("kh", "yes", "כן", auto=False)}{calc_choice("kh", "no", "לא", auto=False)}</div>'
+        ("", "יש לכם קרן השתלמות?", "", f'<div class="calc__choices">{radio("kh", "yes", "כן")}{radio("kh", "no", "לא")}</div>'
          f'<div class="calc__row" data-show-if="kh=yes">{calc_field("kEmp", "הפרשת עובד", "2.5", "%")}{calc_field("kEr", "הפרשת מעסיק", "7.5", "%")}</div>'),
-        ("יש לכם רכב צמוד?", "", f'<div class="calc__choices">{calc_choice("car", "yes", "כן", auto=False)}{calc_choice("car", "no", "לא", auto=False)}</div>'
-         f'<div data-show-if="car=yes">{calc_field("carValue", "שווי שימוש חודשי (מופיע בתלוש)", suffix="₪")}<p class="calc__hint"><a href="{p}{CAR_SLUG}/">איך מחשבים שווי שימוש?</a></p></div>'),
+        ("", "יש לכם רכב צמוד?", "",
+         f'<div class="calc__choices calc__choices--3">{radio("car", "no", "לא")}{radio("car", "known", "כן, אני יודע את השווי", "מופיע בתלוש")}{radio("car", "estimate", "כן, חשבו לי שווי משוער", "לפי מחיר הרכב החדש")}</div>'
+         f'<div data-show-if="car=known">{calc_field("carValue", "שווי שימוש חודשי (מופיע בתלוש)", suffix="₪")}</div>'
+         f'<div class="calc__group" data-show-if="car=estimate">{calc_field("carPrice", "מחיר הרכב החדש (מחירון)", suffix="₪")}<p class="calc__label">סוג הרכב</p><div class="calc__choices calc__choices--4">{car_types}</div>'
+         f'<p class="calc__hint">השווי משוער: 2.48% ממחיר הרכב, פחות ההפחתה לרכב ירוק. <a href="{p}{CAR_SLUG}/"{NEW_TAB}>איך מחשבים שווי שימוש?</a></p></div>'),
+        ("", "חישוב מהיר או מדויק?", "אפשר לקבל תוצאה עכשיו, או להוסיף כמה פרטים שמשפיעים על המס.",
+         f'<div class="calc__choices">{calc_choice("mode", "quick", "לתוצאה עכשיו", "חישוב מהיר")}{calc_choice("mode", "detailed", "להוסיף פרטים", "חייל משוחרר, תואר, מילואים, בונוס ועוד")}</div>'),
+        ("mode=detailed", "מה מתאים לכם?", "סמנו את כל מה שרלוונטי, והשלימו את הפרטים.", f'<div class="calc__checks">{details}</div>'),
     ]
     step_html = "".join(
         f"""
-          <fieldset class="calc__step" hidden><legend class="h4">{q}</legend>{f'<p class="calc__help">{h}</p>' if h else ''}{body}<p class="calc__error">נא להשלים את השאלה כדי להמשיך.</p></fieldset>"""
-        for q, h, body in steps)
+          <fieldset class="calc__step"{f' data-step-if="{cond}"' if cond else ''} hidden><legend class="h4">{q}</legend>{f'<p class="calc__help">{h}</p>' if h else ''}{body}<p class="calc__error">נא להשלים את השאלה כדי להמשיך.</p></fieldset>"""
+        for cond, q, h, body in steps)
     def line(key, label, cls=""):
         return f'<div class="calc__line{" " + cls if cls else ""}" data-row="{key}"><span>{label}</span><b data-r="{key}"></b></div>'
     legend = "".join(f'<li data-seg="{k}"><i></i>{t} <b></b></li>' for k, t in [("net", "נטו"), ("tax", "מס הכנסה"), ("ni", "ביטוח לאומי ובריאות"), ("pension", "פנסיה"), ("kh", "קרן השתלמות")])
     segs = "".join(f'<span data-seg="{k}"></span>' for k in ["net", "tax", "ni", "pension", "kh"])
+    disclaimer = "החישוב לניסיון בלבד. החישוב הסופי נעשה על ידי המעסיק, לפי החוק ולפי טופס 101 שמילאתם."
     return f"""{head(p, f"{CALC_TITLE} | {FIRM_FULL}", CALC_DESC, url=f"{SITE_URL}{CALC_SLUG}/")}
 {header(p)}
 <main id="main">
@@ -1492,16 +1534,17 @@ def calc_page():
       <p class="tags fade-up"><span>מחשבון</span><i></i><span>שנת המס 2026</span></p>
       <h1 class="h2 split">{CALC_TITLE}</h1>
       {page_dates("2026-12-12", "2026-12-12")}
-      <p class="page-hero__lead fade-up" style="--d:300ms">כמה באמת יישאר לכם מהמשכורת? עונים על כמה שאלות קצרות, ומקבלים את הנטו, את כל הניכויים, וכמה חסכתם במס בזכות נקודות הזיכוי, הפנסיה וקרן ההשתלמות.</p>
+      <p class="page-hero__lead fade-up" style="--d:300ms">כמה באמת יישאר לכם מהמשכורת? עונים על כמה שאלות קצרות, ומקבלים תלוש שכר לדוגמה עם הנטו, כל הניכויים, וכמה חסכתם במס.</p>
     </div>
   </section>
   <article class="article ye">
     <div class="article__inner">
       <div class="calc" data-calc>
         <div class="calc__start fade-up">
-          <span class="calc__badge">{ICONS["sparkle"]}7 שאלות · פחות מדקה</span>
+          <span class="calc__badge">{ICONS["sparkle"]}חישוב מהיר · או מדויק יותר</span>
           <h2 class="h3">כמה יישאר לכם בנטו?</h2>
-          <p>המחשבון מחשב מס הכנסה לפי מדרגות 2026 ונקודות הזיכוי שלכם, ביטוח לאומי ומס בריאות, הפרשות לפנסיה ולקרן השתלמות, ומראה כמה חסכתם במס.</p>
+          <p>המחשבון מחשב מס הכנסה לפי מדרגות 2026 ונקודות הזיכוי שלכם (ילדים, יישוב מוטב, שירות צבאי, תואר ועוד), ביטוח לאומי ומס בריאות, הפרשות לפנסיה ולקרן השתלמות ושווי רכב, ומציג תלוש שכר לדוגמה.</p>
+          <p class="calc__start-note">{ICONS["alert"]}{disclaimer}</p>
           <button type="button" class="btn btn--dark calc__go">התחל חישוב {ARROW}</button>
         </div>
         <form class="calc__wizard" hidden novalidate>
@@ -1509,6 +1552,7 @@ def calc_page():
           <div class="calc__nav"><button type="button" class="btn btn--outline calc__back">חזרה</button><button type="submit" class="btn btn--dark calc__next">המשך</button></div>
         </form>
         <div class="calc__result" hidden aria-live="polite">
+          <p class="calc__disclaimer">{ICONS["alert"]}<span><b>חישוב לניסיון בלבד.</b> החישוב הסופי נעשה על ידי המעסיק, לפי החוק ולפי טופס 101 שמילאתם.</span></p>
           <div class="calc__net">
             <p>נטו לתשלום</p>
             <p class="calc__net-sum" data-r="net"></p>
@@ -1516,28 +1560,51 @@ def calc_page():
             <div class="calc__bar">{segs}</div>
             <ul class="calc__legend">{legend}</ul>
           </div>
-          <div class="calc__cols">
-            <div class="calc__card">
-              <h3 class="h5">פירוט הניכויים</h3>
-              {line("tax", "מס הכנסה")}{line("ni", "ביטוח לאומי")}{line("health", "מס בריאות")}{line("empPension", "פנסיה (חלק העובד)")}{line("empKh", "קרן השתלמות (חלק העובד)")}{line("car", "שווי רכב (נוסף לחישוב המס)", "calc__line--muted")}
+          <div class="slip">
+            <span class="slip__stamp" aria-hidden="true">לדוגמה בלבד</span>
+            <div class="slip__head">
+              <div class="slip__firm"><b>מעסיק לדוגמה בע״מ</b><span>רחוב הדוגמה 1, עיר לדוגמה</span></div>
+              <div class="slip__title"><b>תלוש שכר לחודש 12/2026</b><span>תלוש לדוגמה</span></div>
             </div>
-            <div class="calc__card calc__card--save">
-              <h3 class="h5">{ICONS["bulb"]}כמה חסכתם במס החודש</h3>
-              {line("sPoints", "נקודות זיכוי")}{line("sPension", "זיכוי על ההפקדה לפנסיה")}{line("sEmployer", "הפקדות המעסיק שפטורות ממס (משוער)")}{line("sTotal", "סך החיסכון במס", "calc__line--total")}
-              <p class="calc__note" data-row="saved">בנוסף, נחסכו עבורכם החודש <b data-r="saved"></b> בפנסיה ובקרן השתלמות.</p>
-              <p class="calc__note" data-row="khNote" hidden>הפקדת המעסיק לקרן ההשתלמות על השכר שמעל 15,712 ₪ (<b data-r="khTaxed"></b>) נזקפת כהכנסה וחייבת במס.</p>
+            <div class="slip__emp"><span>שם העובד: <b>ישראל ישראלי</b></span><span>ת.ז.: <b>123456789</b></span><span>כתובת: <b>רחוב התלוש 10, עיר לדוגמה</b></span></div>
+            <div class="slip__cols">
+              <div class="slip__col"><p class="slip__h">תשלומים</p><div class="slip__pay"></div></div>
+              <div class="slip__col"><p class="slip__h">ניכויים</p><div class="slip__ded"></div>
+                <div class="slip__net"><span>נטו לתשלום</span><b data-r="slipNet"></b></div></div>
             </div>
+            <div class="slip__foot">
+              <p><span class="slip__k">הפרשות המעסיק:</span> <span class="slip__er"></span></p>
+              <p><span>נקודות זיכוי: <b data-r="points"></b></span><span>שיעור מס שולי: <b data-r="marginal"></b></span><span>הכנסה חייבת: <b data-r="slipTaxable"></b></span></p>
+            </div>
+          </div>
+          <div class="calc__card calc__card--car" data-row="carBox" hidden>
+            <h3 class="h5">כמה עולה לכם הרכב הצמוד</h3>
+            {line("carValue", "שווי שימוש חודשי")}{line("carTax", "מס הכנסה על השווי")}{line("carNi", "ביטוח לאומי ומס בריאות על השווי")}{line("carCost", "העלות שלכם בחודש", "calc__line--total")}{line("carYear", "ובשנה")}
+            <p class="calc__note" data-row="carStar">* השווי משוער: 2.48% ממחיר הרכב החדש, עד התקרה, פחות ההפחתה לרכב ירוק. השווי המדויק לפי הדגם נקבע במחשבון רשות המסים.</p>
+          </div>
+          <div class="calc__card" data-row="bonusBox" hidden>
+            <h3 class="h5">הבונוס שלכם</h3>
+            {line("bonus", "בונוס ברוטו")}{line("bonusNet", "נשאר לכם נטו מהבונוס", "calc__line--total")}
+            <p class="calc__note">הבונוס מצטרף להכנסה של החודש, ולכן חלקו עשוי להיות במדרגת מס גבוהה יותר.</p>
+          </div>
+          <p class="calc__warn" data-row="secondJob" hidden>{ICONS["alert"]}<span><b>עבודה נוספת:</b> בלי תיאום מס, המעסיק השני מנכה בדרך כלל מס בשיעור מרבי. כדאי לעשות תיאום מס, ונשמח לעזור.</span></p>
+          <div class="calc__card calc__card--save">
+            <h3 class="h5">{ICONS["bulb"]}כמה חסכתם במס החודש</h3>
+            {line("sPoints", "נקודות זיכוי")}{line("sSettle", "הנחה ליישוב מוטב")}{line("sPension", "זיכוי על ההפקדה לפנסיה")}{line("sDonation", "זיכוי על תרומות")}{line("sEmployer", "הפקדות המעסיק שפטורות ממס (משוער)")}{line("sTotal", "סך החיסכון במס", "calc__line--total")}
+            <p class="calc__note" data-row="saved">בנוסף, נחסכו עבורכם החודש <b data-r="saved"></b> בפנסיה ובקרן השתלמות.</p>
+            <p class="calc__note" data-row="khNote" hidden>הפקדת המעסיק לקרן ההשתלמות על השכר שמעל 15,712 ₪ (<b data-r="khTaxed"></b>) נזקפת כהכנסה וחייבת במס.</p>
           </div>
           <div class="calc__actions"><button type="button" class="btn btn--outline calc__edit">עריכת הנתונים</button><button type="button" class="btn btn--outline calc__restart">חישוב חדש</button></div>
         </div>
       </div>
-      <p class="article__note fade-up">החישוב להמחשה בלבד, לשכיר תושב ישראל, לפי מדרגות המס ונתוני רשות המסים לשנת 2026 ושיעורי ביטוח לאומי לשנת 2026. הוא אינו כולל הטבות אישיות נוספות, תיאום מס, זקיפות שווי אחרות או תקרות מיוחדות, ואינו מחליף ייעוץ מקצועי.</p>
+      <p class="article__note fade-up">{disclaimer} החישוב הוא לשכיר תושב ישראל, לפי מדרגות המס ונתוני רשות המסים לשנת 2026 ושיעורי ביטוח לאומי לשנת 2026. הוא אינו כולל תיאום מס, זקיפות שווי אחרות, תקרות מיוחדות או הטבות שלא נשאלו עליהן, ואינו מחליף ייעוץ מקצועי.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק את התלוש שלכם לעומק?</p>
         <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
   </article>
+  <script src="{p}assets/settlements-2026.js?v=dev" defer></script>
   <script src="{p}assets/calc.js?v=dev" defer></script>
 </main>
 {footer(p)}"""
@@ -1549,7 +1616,7 @@ def calc_page():
 TOPICS_TITLE = "סוגיות מיוחדות"
 TOPICS_DESC = "מדריכים בנושאים מיוחדים: מחשבון שכר נטו, עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
 TOPICS = [
-    (CALC_SLUG, "מחשבון שכר נטו 2026", "כמה יישאר לכם בנטו? מס הכנסה, ביטוח לאומי, מס בריאות, פנסיה וקרן השתלמות, וכמה חסכתם במס.", "2026-12-12"),
+    (CALC_SLUG, "מחשבון שכר נטו 2026", "כמה יישאר לכם בנטו? תלוש שכר לדוגמה עם מס הכנסה, נקודות זיכוי, ביטוח לאומי, פנסיה, קרן השתלמות ושווי רכב.", "2026-12-12"),
     (OSEK_SLUG, "עוסק פטור בשנת 2026", "מי יכול להירשם, תקרת המחזור, קבלות והוצאות, ומה עושים כשמתקרבים לתקרה.", "2026-12-11"),
     (ESEK_SLUG, "עסק זעיר", "ניכוי קבוע של 30% מהמחזור, בלי דוח שנתי ובלי מקדמות: למי זה מתאים ומתי זה לא משתלם.", "2026-12-12"),
     (OAP_SLUG, "קצבת אזרח ותיק", "גיל הזכאות, סכומי הקצבה, מבחן ההכנסות, תוספת דחייה ודוגמאות מספריות.", "2026-12-10"),
@@ -1565,7 +1632,7 @@ def topics_page():
         return f'<time datetime="{d}">{int(day)} ב{HE_MONTHS[int(m) - 1]} {y}</time>'
     cards = "".join(
         f"""
-        <a class="topic-card fade-up" href="{p}{slug}/">
+        <a class="topic-card fade-up" href="{p}{slug}/"{NEW_TAB}>
           <h2 class="h5">{title}</h2>
           <p>{text}</p>
           <span class="topic-card__foot"><span>עודכן: {he(upd)}</span><span class="topic-card__more">לקריאה {ARROW}</span></span>
