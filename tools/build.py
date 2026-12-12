@@ -188,18 +188,36 @@ def status_widget(title, rows):
 OAP_SLUG = "old-age-pension"  # old-age pension guide, listed on the special-topics page
 CAR_SLUG = "car-benefit"  # company-car benefit guide, listed on the special-topics page
 OSEK_SLUG = "osek-patur-2026"  # the exempt-dealer guide, linked from "עוסק פטור" in the hero list
-REFUND_SLUG = "tax-refund"  # tax-refund guide, linked from "האם מגיע לי החזר מס?" in the hero list
+REFUND_SLUG = "tax-refund"  # tax-refund guide, linked from the hero tools panel
 ESEK_SLUG = "esek-zair"  # small-business (עסק זעיר) guide, linked from "עסק זעיר" in the hero list
 CALC_SLUG = "salary-calculator"  # net-salary calculator, listed on the special-topics page
-TOPICS_SLUG = "topics"  # special-topics index page, linked from "סוגיות מיוחדות" in the hero list
+TOPICS_SLUG = "topics"  # topics index page, linked from "סוגיות שונות" in the hero tools panel
 RENT_SLUG = "rental-income-tax"  # rental-income tax guide, listed on the special-topics page
 
 HERO_LIST = [
     "ראיית חשבון", "חברות", "עצמאים", "עוסק פטור", "עסק זעיר", "עמותות", "הנהלת חשבונות",
-    "משכורות", ("האם מגיע לי החזר מס?", f"{REFUND_SLUG}/"), "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "בדיקת שומות מס שבח", "מיסוי בינלאומי", "מס ערך מוסף",
+    "משכורות", "החזרי מס", "דוחות לרשויות", "ייעוץ וליווי פיננסי", "ליווי בהשגת הלוואות", "ייצוג מול רשויות המס", "בדיקת שומות מס שבח", "מיסוי בינלאומי", "מס ערך מוסף",
     "ביטוח לאומי",
-    ("מחשבון שכר: כמה נשאר לי נטו?", f"{CALC_SLUG}/"),
-    ("סוגיות מיוחדות", f"{TOPICS_SLUG}/"),
+]
+
+# "כלים לשימושך" — visitor tools panel in the hero, kept apart from the firm's services list.
+TOOL_ICONS = {
+    "calc": '<rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
+    "refund": '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5v9M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9s1 1.6 2.5 1.9 2.5.8 2.5 1.9-1.1 1.9-2.5 1.9c-1.1 0-2-.4-2.5-1.2"/>',
+    "grid": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    "tool": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2-2z"/>',
+}
+
+
+def tool_svg(key, size=18):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TOOL_ICONS[key]}</svg>')
+
+
+TOOLS = [
+    ("calc", "מחשבון שכר", "כמה נשאר לי נטו?", f"{CALC_SLUG}/"),
+    ("refund", "האם מגיע לי החזר מס?", "בדיקה מהירה של הזכאות", f"{REFUND_SLUG}/"),
+    ("grid", "סוגיות שונות", "שווי רכב, דמי שכירות, אזרח ותיק ועוד", f"{TOPICS_SLUG}/"),
 ]
 HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
 HERO_LIST[HERO_LIST.index("עסק זעיר")] = ("עסק זעיר", f"{ESEK_SLUG}/")
@@ -297,6 +315,9 @@ def home():
     else:
         media = picture(p, "hero-photo", "", "100vw", eager=True)
 
+    tools_list = "".join(f'<li><a href="{u}"{NEW_TAB}><span class="tools-panel__ico">{tool_svg(k)}</span>'
+                         f'<span class="tools-panel__txt"><b>{t}</b><small>{d}</small></span><span class="tools-panel__arrow" aria-hidden="true">←</span></a></li>'
+                         for k, t, d, u in TOOLS)
     hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}"{NEW_TAB}>{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
     ticks = "".join("<i></i>" for _ in range(32))
     marquee_items = ["עוסקים מורשים", "עוסקים פטורים", "עסקים זעירים", "חברות בע״מ", "עמותות", "עצמאים", "יזמים", "בעלי מקצועות חופשיים"]
@@ -348,6 +369,10 @@ def home():
         <h1 class="h1 hero__title split" style="--d:100ms">{FIRM}</h1>
         <p class="hero__exp fade-up" style="--d:400ms"><span>משרד רואה חשבון עם 40 שנות ניסיון</span>{SEAL}</p>
         <ul class="hero__list fade-up" style="--d:500ms">{hero_list}</ul>
+        <aside class="tools-panel fade-up" style="--d:600ms" aria-label="כלים לשימושך">
+          <p class="tools-panel__title"><span class="ico">{tool_svg("tool", 16)}</span>כלים לשימושך</p>
+          <ul>{tools_list}</ul>
+        </aside>
         <div class="hero__actions fade-up" style="--d:650ms">
           <span class="contact-pair"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
           <a class="ye-chip" href="{YEAR_END_SLUG}/"{NEW_TAB}>
@@ -1678,10 +1703,10 @@ def calc_page():
 
 
 # ---------------------------------------------------------------------------
-# Special topics — index of guide pages, linked from "סוגיות מיוחדות" in the hero list.
+# Topics — index of guide pages, linked from "סוגיות שונות" in the hero tools panel.
 # ---------------------------------------------------------------------------
-TOPICS_TITLE = "סוגיות מיוחדות"
-TOPICS_DESC = "מדריכים בנושאים מיוחדים: מחשבון שכר נטו, עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
+TOPICS_TITLE = "סוגיות שונות"
+TOPICS_DESC = "מדריכים בנושאים שונים: מחשבון שכר נטו, עוסק פטור, עסק זעיר, קצבת אזרח ותיק, שווי שימוש ברכב צמוד ומיסוי הכנסות מדמי שכירות."
 TOPICS = [
     (CALC_SLUG, "מחשבון שכר נטו 2026", "כמה יישאר לכם בנטו? תלוש שכר לדוגמה עם מס הכנסה, נקודות זיכוי, ביטוח לאומי, פנסיה, קרן השתלמות ושווי רכב.", "2026-12-12"),
     (REFUND_SLUG, "האם מגיע לי החזר מס?", "באילו מקרים כדאי לבדוק זכאות, עד כמה שנים אחורה אפשר לבקש והאם ההחזר כולל ריבית.", "2026-12-12"),
