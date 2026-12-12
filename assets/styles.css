@@ -161,6 +161,13 @@ a.brand { color: inherit; text-decoration: none; }
 .ye-chip__main { font-size: 20px; font-weight: 600; line-height: 1.2; }
 .ye-chip .btn__arrow { width: 20px; height: 20px; flex: none; transition: transform .3s var(--ease); }
 .ye-chip:hover .btn__arrow { transform: translateX(-4px); }
+/* Yellow sticker on the year-end button */
+.ye-chip { position: relative; }
+.ye-chip__tag { position: absolute; top: -16px; left: -10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px;
+  border-radius: 30px; background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.2;
+  transform: rotate(-6deg); box-shadow: 0 4px 12px rgba(0, 0, 0, .3); pointer-events: none; }
+.ye-chip__tag .ico { width: auto; height: auto; background: none; }
+.ye-chip__tag .ico svg { width: 16px; height: 16px; }
 /* "Founded 1986" seal */
 .seal { flex: none; width: 64px; height: 64px; color: var(--yellow); }
 .seal text { fill: currentColor; font-family: var(--font-text); }

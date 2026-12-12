@@ -341,6 +341,7 @@ def home():
         <div class="hero__actions fade-up" style="--d:650ms">
           <a class="btn" href="{TEL}">יצירת קשר</a>
           <a class="ye-chip" href="{YEAR_END_SLUG}/">
+            <span class="ye-chip__tag">{ICONS["bulb"]}טיפים לחיסכון במס</span>
             <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
             {ARROW}
           </a>
