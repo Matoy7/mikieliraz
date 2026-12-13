@@ -580,7 +580,6 @@ html.lenis, html.lenis body { height: auto; }
   transition: transform .35s var(--ease), filter .35s var(--ease); }
 .wa-btn:hover { filter: brightness(1.08); transform: scale(1.05); }
 .wa-btn svg { width: 22px; height: 22px; }
-@media (max-width: 809px) { .site-header .wa-btn { display: none; } }
 
 /* =========================================================================
    Net-salary calculator (wizard)
@@ -705,3 +704,15 @@ html.lenis, html.lenis body { height: auto; }
   .calc__nav .btn, .calc__actions .btn { flex: 1; }
 }
 .ye-chip.fade-up { transition: opacity .8s var(--ease) var(--d, 0ms), transform .8s var(--ease) var(--d, 0ms), background-color .3s var(--ease); }
+/* header phone icon: shown instead of the text on mobile */
+.header-call__ico { display: none; width: 18px; height: 18px; }
+/* mobile header: logo, round phone and WhatsApp buttons on one row */
+@media (max-width: 809px) {
+  .site-header__inner { gap: 10px; }
+  .site-header .contact-pair { gap: 8px; }
+  .site-header .header-call { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+  .site-header .header-call__txt { display: none; }
+  .site-header .header-call__ico { display: block; }
+  .site-header .wa-btn { width: 36px; height: 36px; }
+  .site-header .wa-btn svg { width: 20px; height: 20px; }
+}
