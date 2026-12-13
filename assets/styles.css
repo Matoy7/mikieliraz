@@ -489,6 +489,13 @@ html.lenis, html.lenis body { height: auto; }
   .hero__list { columns: 2; }
   .hero__actions { grid-template-columns: 1fr; row-gap: 20px; }
   .ye-chip { grid-column: auto; justify-self: stretch; justify-content: space-between; }
+  /* Mobile order: services list → year-end tips → tools panel → contact */
+  .hero__content { display: flex; flex-direction: column; }
+  .hero__content > * { order: 0; }
+  .hero__actions { display: contents; }
+  .hero__actions .ye-chip { order: 1; margin-top: 24px; }
+  .hero__content .tools-panel { order: 2; }
+  .hero__actions .contact-pair { order: 3; align-self: flex-start; margin-top: 22px; }
   .seal { width: 56px; height: 56px; }
   .ye-section { padding: 24px 20px; }
   .ye-stack { --step: 8px; }
