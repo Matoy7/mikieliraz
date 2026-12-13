@@ -1655,10 +1655,10 @@ def calc_page():
           <div class="slip">
             <span class="slip__stamp" aria-hidden="true">לדוגמה בלבד</span>
             <div class="slip__head">
-              <div class="slip__firm"><b>מעסיק לדוגמה בע״מ</b><span>רחוב הדוגמה 1, עיר לדוגמה</span></div>
+              <div class="slip__firm"><b>שפע והצלחה בע״מ</b><span>עתיד ורוד 7, קריית שפע</span></div>
               <div class="slip__title"><b>תלוש שכר לחודש 12/2026</b><span>תלוש לדוגמה</span></div>
             </div>
-            <div class="slip__emp"><span>שם העובד: <b>ישראל ישראלי</b></span><span>ת.ז.: <b>123456789</b></span><span>כתובת: <b>רחוב התלוש 10, עיר לדוגמה</b></span></div>
+            <div class="slip__emp"><span>שם העובד: <b>חיים ברווחה</b></span><span>ת.ז.: <b>123456789</b></span><span>כתובת: <b>שדרות השגשוג 12, קריית שפע</b></span></div>
             <div class="slip__cols">
               <div class="slip__col"><p class="slip__h">תשלומים</p><div class="slip__pay"></div></div>
               <div class="slip__col"><p class="slip__h">ניכויים</p><div class="slip__ded"></div>
