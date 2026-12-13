@@ -687,3 +687,4 @@ html.lenis, html.lenis body { height: auto; }
   .calc__net-sum { font-size: 48px; }
   .calc__nav .btn, .calc__actions .btn { flex: 1; }
 }
+.ye-chip.fade-up { transition: opacity .8s var(--ease) var(--d, 0ms), transform .8s var(--ease) var(--d, 0ms), background-color .3s var(--ease); }

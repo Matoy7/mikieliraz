@@ -373,9 +373,9 @@ def home():
           <p class="tools-panel__title"><span class="ico">{tool_svg("tool", 16)}</span>כלים לשימושך</p>
           <ul>{tools_list}</ul>
         </aside>
-        <div class="hero__actions fade-up" style="--d:650ms">
-          <span class="contact-pair"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
-          <a class="ye-chip" href="{YEAR_END_SLUG}/"{NEW_TAB}>
+        <div class="hero__actions">
+          <span class="contact-pair fade-up" style="--d:650ms"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
+          <a class="ye-chip fade-up" style="--d:650ms" href="{YEAR_END_SLUG}/"{NEW_TAB}>
             <span class="ye-chip__tag">{ICONS["bulb"]}טיפים לחיסכון במס</span>
             <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
             {ARROW}
