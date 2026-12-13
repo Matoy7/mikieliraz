@@ -401,9 +401,11 @@ a.brand { color: inherit; text-decoration: none; }
 .ye .article__inner { padding-top: 64px; display: flex; flex-direction: column; gap: 16px; }
 .ye-section { background: var(--white); border-radius: var(--radius-md); padding: 32px; }
 /* stacked topics: each card sticks once it has been read to its end, and the next one slides over it.
-   main.js sets --stick (tall cards stick with their bottom edge in view) and --sc / --dim on covered cards. */
+   main.js sets --h (each card's height; tall cards stick with their bottom edge inside the smallest screen height) and --sc / --dim on covered cards. */
 .ye-stack { --step: 12px; display: flex; flex-direction: column; gap: 16px; }
-.ye-stack .ye-section { position: sticky; top: var(--stick, calc(var(--header-h) + 24px + var(--i) * var(--step)));
+.ye-stack .ye-section { position: sticky;
+  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100vh - var(--h, 0px) - 16px));
+  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100svh - var(--h, 0px) - 16px));
   box-shadow: 0 -10px 30px rgba(17, 17, 17, .08); scale: var(--sc, 1); transform-origin: 50% 0; }
 .ye-stack .ye-section::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink);
   opacity: var(--dim, 0); pointer-events: none; }

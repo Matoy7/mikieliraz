@@ -101,17 +101,15 @@
   }
 
   /* Year-end topics: stacked cards. A card taller than the screen sticks only once its
-     bottom is in view, so nothing is hidden; covered cards shrink and dim a little. */
+     bottom is in view, so nothing is hidden; covered cards shrink and dim a little.
+     main.js only measures each card's height (--h); styles.css works out where it sticks. */
   const stack = document.querySelector(".ye-stack");
   if (stack && !reduce) {
     const cards = [...stack.querySelectorAll(".ye-section")];
     const place = () => {
-      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 57;
-      const step = parseFloat(getComputedStyle(stack).getPropertyValue("--step")) || 12;
-      cards.forEach((c, i) => {
-        const base = header + 24 + i * step;
-        c.style.setProperty("--stick", Math.min(base, window.innerHeight - c.offsetHeight - 16) + "px");
-      });
+      /* the sticky offset itself is computed in CSS against 100svh (the screen height with the
+         browser's toolbars showing), so a card's end stays reachable when the toolbars come back */
+      cards.forEach((c) => c.style.setProperty("--h", c.offsetHeight + "px"));
       onScroll();
     };
     const onScroll = () => {
