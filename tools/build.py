@@ -316,10 +316,10 @@ def home():
     else:
         media = picture(p, "hero-photo", "", "100vw", eager=True)
 
-    tools_list = "".join(f'<li><a href="{u}"{NEW_TAB}><span class="tools-panel__ico">{tool_svg(k)}</span>'
+    tools_list = "".join(f'<li><a href="{u}"><span class="tools-panel__ico">{tool_svg(k)}</span>'
                          f'<span class="tools-panel__txt"><b>{t}</b><small>{d}</small></span><span class="tools-panel__arrow" aria-hidden="true">←</span></a></li>'
                          for k, t, d, u in TOOLS)
-    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}"{NEW_TAB}>{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
+    hero_list = "".join(f'<li><a class="hero__list-link" href="{t[1]}">{t[0]}</a></li>' if isinstance(t, tuple) else f"<li>{t}</li>" for t in HERO_LIST)
     ticks = "".join("<i></i>" for _ in range(32))
     marquee_items = ["עוסקים מורשים", "עוסקים פטורים", "עסקים זעירים", "חברות בע״מ", "עמותות", "עצמאים", "יזמים", "בעלי מקצועות חופשיים"]
     marquee = "".join(f"<span>{m}</span>" for m in marquee_items * 2)
@@ -376,7 +376,7 @@ def home():
         </aside>
         <div class="hero__actions">
           <span class="contact-pair fade-up" style="--d:650ms"><a class="btn" href="{TEL}">יצירת קשר</a>{WA_BTN}</span>
-          <a class="ye-chip fade-up" style="--d:650ms" href="{YEAR_END_SLUG}/"{NEW_TAB}>
+          <a class="ye-chip fade-up" style="--d:650ms" href="{YEAR_END_SLUG}/">
             <span class="ye-chip__tag">{ICONS["bulb"]}טיפים לחיסכון במס</span>
             <span class="ye-chip__text"><span class="ye-chip__top"><span class="ye-chip__pill">חדש</span>סוף שנת 2026</span><span class="ye-chip__main">המלצות סוף שנה</span></span>
             {ARROW}
@@ -483,7 +483,7 @@ def home():
 def guide_page(g):
     p = "../../"
     others = "".join(
-        f"""<a class="guide" href="{p}insights/{o['slug']}/"{NEW_TAB}><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
+        f"""<a class="guide" href="{p}insights/{o['slug']}/"><span class="tags"><span>ידע מקצועי</span></span><span class="h5">{o['title']}</span><span class="text-grey">{o['excerpt']}</span><span class="more">לקריאה ←</span></a>"""
         for o in GUIDES if o is not g)
     return f"""{head(p, f"{g['title']} | {FIRM_FULL}", g['excerpt'], url=f"{SITE_URL}insights/{g['slug']}/")}
 {header(p)}
@@ -725,7 +725,7 @@ YEAR_END = [
 <p>תקרת העוסק הפטור לשנת 2026 היא <strong>122,833 ₪</strong>. היא נבדקת לפי סך ההכנסות מהעסק לפני הוצאות, ומשכורת כשכיר לא נכללת בה. השנה מסתיימת בעוד כמה שבועות, וזה הזמן לבדוק את המספרים.</p>
 <ol class="ye-steps"><li><strong>מה המחזור עד היום?</strong> סכמו את כל הקבלות שהוצאתם השנה.</li><li><strong>מה עוד צפוי להיכנס?</strong> עבודות שהסתיימו ותשלומים שמגיעים עד סוף דצמבר.</li><li><strong>כמה נשאר עד התקרה?</strong> אם אתם קרובים, תכננו מראש ולא אחרי שהתקרה כבר נחצתה.</li></ol>
 {ye_note("עברתם את התקרה?", "<p>מאותו שלב צריך להירשם כעוסק מורשה ולהוסיף מע״מ לחשבוניות. כשמטפלים בזה בזמן, אפשר לעדכן מחירים ולהודיע ללקוחות מראש. כשלא, המע״מ עלול לצאת מהכיס שלכם.</p>", "alert")}
-<p><a class="ye-link" href="../{OSEK_SLUG}/" target="_blank" rel="noopener">עוסק פטור בשנת 2026: המדריך המלא</a></p>
+<p><a class="ye-link" href="../{OSEK_SLUG}/">עוסק פטור בשנת 2026: המדריך המלא</a></p>
 {ye_todo_t("לא בטוחים איפה אתם עומדים?", "שלחו לנו את סיכום ההכנסות של 2026, ונבדוק יחד אם להישאר עוסק פטור או להתכונן למעבר.")}""",
     },
     {
@@ -739,7 +739,7 @@ YEAR_END = [
     ["50 ומעלה", "1", "0.75 ועוד תוספת"],
 ])}
 {ye_bullets(["<strong>התוספת:</strong> רבע נקודה על כל 5 ימים נוספים. ב־2026–2027 מעבר ל־50 ימים, ומ־2028 מעבר ל־20 ימים.", "<strong>תקרה:</strong> עד 4 נקודות זיכוי, בכל השנים."])}
-<p><a class="ye-link" href="../{CALC_SLUG}/" target="_blank" rel="noopener">בדקו במחשבון השכר כמה זה שווה לכם בתלוש</a></p>
+<p><a class="ye-link" href="../{CALC_SLUG}/">בדקו במחשבון השכר כמה זה שווה לכם בתלוש</a></p>
 {ye_todo("לבקש מצה״ל אישור זכאות ולהגיש אותו למעסיק עם טופס 101 מעודכן. אם ההטבה לא הופיעה בתלוש, אפשר לקבל אותה בדוח השנתי.")}""",
     },
     {
@@ -750,7 +750,7 @@ YEAR_END = [
     ["ראשון (למי שסיים מ־2023)", "1", "עד 3 שנות מס"],
     ["שני", "0.5", "עד 2 שנות מס"],
 ])}
-<p><a class="ye-link" href="../{CALC_SLUG}/" target="_blank" rel="noopener">בדקו במחשבון השכר כמה זה שווה לכם בתלוש</a></p>
+<p><a class="ye-link" href="../{CALC_SLUG}/">בדקו במחשבון השכר כמה זה שווה לכם בתלוש</a></p>
 {ye_todo("לצרף אישור זכאות לתואר לטופס 101, ולבדוק שהזיכוי מופיע בתלוש.")}""",
     },
     {
@@ -786,14 +786,22 @@ YEAR_END = [
     ["מס ששולם בחו״ל", "לא מקוזז", "מקוזז כזיכוי"],
 ])}
 <p>כשיש הוצאות גבוהות, כמו ריבית משכנתא, תיקונים ודמי ניהול, או כששילמתם מס משמעותי במדינה שבה נמצא הנכס, כדאי לחשב גם את המסלול השני.</p>
-<p><a class="ye-link" href="../{RENT_SLUG}/" target="_blank" rel="noopener">מיסוי הכנסות מדמי שכירות: המדריך המלא</a></p>
+<p><a class="ye-link" href="../{RENT_SLUG}/">מיסוי הכנסות מדמי שכירות: המדריך המלא</a></p>
 {ye_todo("לאסוף את ההכנסות וההוצאות של הנכס לשנת 2026 ואת אישורי המס ששולם בחו״ל. נחשב יחד את שני המסלולים.")}""",
+    },
+    {
+        "title": "תביעות משפטיות: לעדכן אותנו לפני סגירת הדוחות",
+        "body": f"""
+<p>הוגשה נגדכם תביעה משפטית? גם אם היא עוד לא הסתיימה, היא עשויה להשפיע על הדוחות. כדי שנוכל להציג אותה נכון, העבירו אלינו:</p>
+{ye_checks(["<strong>פרטי התביעה:</strong> מי תובע, על מה, ובאיזה שלב נמצא ההליך.", "<strong>חוות דעת של עורך הדין</strong> על סיכויי התביעה.", "<strong>הסכום הנתבע</strong>, והערכה של עורך הדין לסכום שעשוי להשתלם."])}
+{ye_todo("לבקש מעורך הדין חוות דעת מעודכנת לסוף 2026 ולשלוח לנו אותה יחד עם פרטי התביעה.")}""",
     },
 ]
 
 
 # Year-end topics grouped by audience; the page shows them in this order, with a table of contents.
 YE_GROUPS = [
+    ("לכל הלקוחות", ["תביעות משפטיות: לעדכן אותנו לפני סגירת הדוחות"]),
     ("עצמאים ועסקים", ["פנסיה וקרן השתלמות: להשלים הפקדות לפני 31 בדצמבר", "עוסקים פטורים: איפה אתם עומדים מול התקרה?", "דחיית הכנסות והקדמת הוצאות: לתזמן נכון את סוף השנה", "ספירת מלאי", "האם רכישת רכב תפחית לי את המס השנה?", "חובות אבודים: לבדוק לפני סוף השנה מה כבר לא ייגבה"]),
     ("חברות ובעלי שליטה", ["רווחים כלואים: לבדוק את יחס הרווח למחזור"]),
     ("שכירים ונקודות זיכוי", ["שכירים: לנצל את הטבות המס בפנסיה", "משרתי מילואים: נקודות זיכוי על ימי השירות", "סיימתם תואר? יש לכם נקודות זיכוי", "קרוב נטול יכולת וילד עם מוגבלות", "תרומות: 35% חוזרים אליכם"]),
@@ -1440,6 +1448,7 @@ RENT = [
     "<strong>מס יסף:</strong> בהכנסות גבוהות, בודקים את התוספת על דמי השכירות.",
     "<strong>דיווח ותשלום:</strong> במסלול 10% משלמים עד 30 בינואר של השנה הבאה, דרך המערכת המקוונת של רשות המסים. במסלול הרגיל מגישים דוח שנתי עם נספח ב׳ (טופס 1321) וחוזה השכירות.",
 ])}
+{ye_note("אילו מסמכים לשלוח לנו", ye_bullets(["<strong>חוזה השכירות של כל נכס.</strong> אם החוזה הוארך, שלחו גם את החוזה המקורי וגם את ההארכה.", "<strong>קבלות על דמי השכירות</strong>, אם הוצאתם קבלות לשוכרים.", "<strong>אישורים על מס ששולם בחו״ל</strong>, אם יש לכם נכס מחוץ לישראל."]))}
 {ye_todo_t("לפני שבוחרים מסלול", "בחירת המסלול משפיעה על המס של כל הדירות יחד. נשמח לחשב בשבילכם את השילוב המשתלם, לפי הדירות, הגיל וההכנסות האחרות שלכם.")}""",
     },
 ]
@@ -1664,7 +1673,6 @@ CALC_TITLE = "מחשבון שכר נטו 2026"
 CALC_DESC = "מחשבון שכר נטו לשנת 2026: מס הכנסה עם נקודות זיכוי, ביטוח לאומי, מס בריאות, פנסיה וקרן השתלמות, וכמה חסכתם במס."
 
 
-NEW_TAB = ' target="_blank" rel="noopener"'  # links to other pages open in a new tab; back-to-home links do not
 
 
 def calc_choice(name, value, label, sub="", auto=True):
@@ -1730,7 +1738,7 @@ def calc_page():
          f'<div class="calc__choices calc__choices--3">{radio("car", "no", "לא")}{radio("car", "known", "כן, אני יודע את השווי", "מופיע בתלוש")}{radio("car", "estimate", "כן, חשבו לי שווי משוער", "לפי מחיר הרכב החדש")}</div>'
          f'<div data-show-if="car=known">{calc_field("carValue", "שווי שימוש חודשי (מופיע בתלוש)", suffix="₪")}</div>'
          f'<div class="calc__group" data-show-if="car=estimate">{calc_field("carPrice", "מחיר הרכב החדש (מחירון)", suffix="₪")}<p class="calc__label">סוג הרכב</p><div class="calc__choices calc__choices--4">{car_types}</div>'
-         f'<p class="calc__hint">השווי משוער: 2.48% ממחיר הרכב, פחות ההפחתה לרכב ירוק. <a href="{p}{CAR_SLUG}/"{NEW_TAB}>איך מחשבים שווי שימוש?</a></p></div>'),
+         f'<p class="calc__hint">השווי משוער: 2.48% ממחיר הרכב, פחות ההפחתה לרכב ירוק. <a href="{p}{CAR_SLUG}/">איך מחשבים שווי שימוש?</a></p></div>'),
         ("", "חישוב מהיר או מדויק?", "אפשר לקבל תוצאה עכשיו, או להוסיף כמה פרטים שמשפיעים על המס.",
          f'<div class="calc__choices">{calc_choice("mode", "quick", "לתוצאה עכשיו", "חישוב מהיר")}{calc_choice("mode", "detailed", "להוסיף פרטים", "חייל משוחרר, תואר, מילואים, בונוס ועוד")}</div>'),
         ("mode=detailed", "מה מתאים לכם?", "סמנו את כל מה שרלוונטי, והשלימו את הפרטים.", f'<div class="calc__checks">{details}</div>'),
@@ -1852,7 +1860,7 @@ def topics_page():
         return f'<time datetime="{d}">{int(day)} ב{HE_MONTHS[int(m) - 1]} {y}</time>'
     cards = "".join(
         f"""
-        <a class="topic-card fade-up" href="{p}{slug}/"{NEW_TAB}>
+        <a class="topic-card fade-up" href="{p}{slug}/">
           <h2 class="h5">{title}</h2>
           <p>{text}</p>
           <span class="topic-card__foot"><span>עודכן: {he(upd)}</span><span class="topic-card__more">לקריאה {ARROW}</span></span>
