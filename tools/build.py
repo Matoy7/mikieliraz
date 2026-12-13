@@ -862,7 +862,7 @@ def year_end_page():
 {header(p)}
 <main id="main">
   <section class="page-hero page-hero--photo">
-    <div class="page-hero__media" aria-hidden="true">{picture(p, "about-office", "", "100vw", eager=True)}</div>
+    <div class="page-hero__media" aria-hidden="true">{picture(p, "hero-photo", "", "100vw", eager=True)}</div>
     <div class="container">
       {back_top(p)}
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
