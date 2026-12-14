@@ -528,6 +528,8 @@ def guide_page(g):
 # ---------------------------------------------------------------------------
 YEAR_END_SLUG = "year-end-2026"
 YEAR_END_TITLE = "סוף שנת 2026: מה כדאי לבדוק לפני שהשנה נגמרת"
+YEAR_END_PUBLISHED, YEAR_END_UPDATED = "2026-12-10", "2026-12-14"  # bump UPDATED when the topics change
+YEAR_END_PDF = "assets/files/year-end-2026.pdf"  # made by tools/make-year-end-pdf.js from tools/print/year-end-2026.html
 YEAR_END_DESC = "פנסיה, קרן השתלמות, תזמון הכנסות והוצאות, ספירת מלאי, רכישת רכב, חובות אבודים, רווחים כלואים ועוד: הבדיקות שכדאי לעשות לפני 31 בדצמבר 2026."
 
 
@@ -915,7 +917,8 @@ def year_end_page():
       {back_top(p)}
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
-      {page_dates("2026-12-10", "2026-12-14")}
+      {page_dates(YEAR_END_PUBLISHED, YEAR_END_UPDATED)}
+      <a class="btn ye-pdf fade-up" style="--d:300ms" href="{p}{YEAR_END_PDF}" download="המלצות-סוף-שנת-2026-אלירז.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדת כל ההמלצות כ־PDF</a>
     </div>
   </section>
   <article class="article ye">
@@ -980,6 +983,58 @@ def checklist_page():
   </article>
 </main>
 {footer(p)}"""
+
+
+def year_end_print_page():
+    """All year-end topics on plain A4 pages, the source of the downloadable PDF.
+    Written to tools/print/ (not published); tools/make-year-end-pdf.js turns it into YEAR_END_PDF."""
+    p = "../../"
+    def he(d):
+        y, m, day = d.split("-")
+        return f"{int(day)} ב{HE_MONTHS[int(m) - 1]} {y}"
+    toc = "".join(f'<li><span>{k + 1:02d}</span>{t}</li>' for k, t in enumerate(YE_ORDER))
+    sections = "".join(
+        f"""
+    <section class="pr-sec">
+      <p class="ye-section__num">{k + 1:02d}</p>
+      <h2 class="h4">{x['title']}</h2>
+      <div class="ye-section__body">{x['body']}</div>
+    </section>"""
+        for k, x in enumerate(YEAR_END))
+    html = f"""<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>{YEAR_END_TITLE} | {FIRM_FULL}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Heebo:wght@800&display=swap">
+  <link rel="stylesheet" href="{p}assets/styles.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body class="pr">
+  <header class="pr-cover">
+    <div class="pr-brand">{logo(p, "pr-logo")}<b>{FIRM_FULL}</b></div>
+    <h1 class="h2">{YEAR_END_TITLE}</h1>
+    <p class="pr-date">עודכן לאחרונה: {he(YEAR_END_UPDATED)}</p>
+    <div class="pr-contact">
+      <ul>
+        <li>טלפון: <bdi dir="ltr">{PHONE}</bdi></li>
+        <li>וואטסאפ: <bdi dir="ltr">050-520-4016</bdi></li>
+        <li>דוא״ל: <bdi dir="ltr">{EMAIL}</bdi></li>
+        <li>{ADDRESS}</li>
+        <li>אתר: <bdi dir="ltr">eliraz.co.il</bdi></li>
+      </ul>
+      <figure><img src="{p}assets/img/qr-eliraz.svg" alt="קוד QR לאתר"><figcaption>סרקו לכניסה לאתר</figcaption></figure>
+    </div>
+    <nav class="pr-toc"><p class="ye-toc__title">בקובץ הזה</p><ol>{toc}</ol></nav>
+  </header>
+  <main>{sections}
+    <p class="pr-note">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
+    <p class="pr-end">רוצים לבדוק מה מתאים לכם לפני סוף השנה? <b>התקשרו: <bdi dir="ltr">{PHONE}</bdi></b> · <bdi dir="ltr">eliraz.co.il</bdi></p>
+  </main>
+</body>
+</html>"""
+    # links inside the topics point at other pages of the site: make them absolute for the PDF
+    return html.replace('href="../', f'href="{SITE_URL}')
 
 
 # ---------------------------------------------------------------------------
@@ -2021,6 +2076,7 @@ write(f"{REFUND_SLUG}/index.html", refund_page())
 write(f"{CALC_SLUG}/index.html", calc_page())
 write(f"{TOPICS_SLUG}/index.html", topics_page())
 write(f"{CHECKLIST_SLUG}/index.html", checklist_page())
+write("tools/print/year-end-2026.html", year_end_print_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.

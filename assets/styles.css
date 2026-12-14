@@ -797,3 +797,5 @@ html.lenis, html.lenis body { height: auto; }
   .cl-item.is-on .cl-box { background: #fff; color: #111; }
   .cl-num { -webkit-text-stroke: 0; color: #111; }
 }
+/* "download all recommendations as PDF" in the year-end hero */
+.ye-pdf { margin-top: 24px; gap: 8px; }

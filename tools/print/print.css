@@ -1,0 +1,40 @@
+/* A4 layout for the downloadable year-end PDF (tools/print/year-end-2026.html).
+   Builds on assets/styles.css; only what differs on paper is set here. */
+@page { size: A4; margin: 16mm 14mm 18mm; }
+html, body.pr { background: #fff; }
+body.pr { color: var(--ink); font-size: 13.5px; }
+.pr .fade-up, .pr .split { opacity: 1 !important; transform: none !important; filter: none !important; }
+.pr-cover { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.pr-brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--font-display); }
+.pr-logo { width: 34px; height: auto; }
+.pr-cover h1 { margin-top: 22px; font-size: 34px; line-height: 1.15; }
+.pr-date { margin-top: 8px; color: var(--grey); font-size: 14px; }
+.pr-contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 18px;
+  padding: 14px 18px; background: var(--cream); border-radius: 12px; }
+.pr-contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 14px; }
+.pr-contact figure { margin: 0; text-align: center; }
+.pr-contact img { width: 96px; height: 96px; display: block; }
+.pr-contact figcaption { font-size: 11px; color: var(--grey); margin-top: 4px; }
+.pr-toc { margin-top: 18px; }
+.pr-toc ol { list-style: none; margin: 8px 0 0; padding: 0; columns: 2; column-gap: 28px; font-size: 13px; }
+.pr-toc li { display: flex; gap: 8px; padding: 2px 0; break-inside: avoid; }
+.pr-toc li span { flex: none; font-weight: 700; color: var(--grey); }
+.pr-sec { padding: 20px 0 6px; border-top: 1px solid var(--line); }
+.pr-sec:first-child { border-top: 0; }
+.pr-sec .ye-section__num { font-size: 28px; }
+/* keep the number, the title and the first lines of a topic together */
+.pr-sec .ye-section__num { break-after: avoid; }
+.pr-sec h2 { margin-top: 8px; break-after: avoid; }
+.pr-sec .ye-section__body > :first-child { break-before: avoid; }
+.pr-sec .ye-section__body > p { orphans: 3; widows: 3; }
+.pr-sec h3, .pr-sec .ye-example__title, .pr-sec .ye-note__title, .pr-sec .ye-todo__title { break-after: avoid; }
+.pr-sec .ye-section__body > * + * { margin-top: 10px; }
+.pr .ye-table-wrap { overflow: visible; }
+.pr .ye-table { font-size: 12px; }
+.pr .ye-table th, .pr .ye-table td { padding: 6px 8px; }
+.pr .ye-table--wide { font-size: 11px; }
+.pr .ye-table tr, .pr .ye-note, .pr .ye-todo, .pr .ye-checks li { break-inside: avoid; }
+.pr .ye-todo, .pr .ye-checks svg, .pr .ye-section__num, .pr-contact, .pr .ye-table th, .pr .ye-note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pr a { color: inherit; }
+.pr-note { margin-top: 20px; font-size: 12px; color: var(--grey); }
+.pr-end { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 12px; font-size: 14px; break-inside: avoid; }

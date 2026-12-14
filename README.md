@@ -57,3 +57,9 @@ Every page with figures shows `page_dates(published, updated)` under its title: 
 ## Page-view statistics
 
 Every page loads Cloudflare Web Analytics (cookie-free, no consent banner needed). The snippet is `ANALYTICS` in `tools/build.py`; view the numbers in the Cloudflare dashboard under Web Analytics → eliraz.co.il.
+
+## קובץ ה־PDF של המלצות סוף השנה וקוד ה־QR
+- **PDF:** כל 19 הנושאים בקובץ אחד, `assets/files/year-end-2026.pdf`. בכל שינוי בנושאי סוף השנה צריך לעדכן את `YEAR_END_UPDATED` ולהפיק את הקובץ מחדש:
+  `python3 tools/build.py && node tools/make-year-end-pdf.js`
+- **QR:** מוביל לדף הראשי (https://eliraz.co.il/), בקבצים `assets/img/qr-eliraz.svg` ו־`assets/img/qr-eliraz.png`. להפקה מחדש:
+  `pip install segno && python3 tools/make-qr.py`
