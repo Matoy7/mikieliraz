@@ -207,6 +207,7 @@ TOOL_ICONS = {
     "refund": '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5v9M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9s1 1.6 2.5 1.9 2.5.8 2.5 1.9-1.1 1.9-2.5 1.9c-1.1 0-2-.4-2.5-1.2"/>',
     "grid": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
     "tool": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2-2z"/>',
+    "list": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5 3-3M8 15l1.5 1.5 3-3M15 9h1.5M15 15.5h1.5"/>',
 }
 
 
@@ -219,6 +220,7 @@ TOOLS = [
     ("calc", "מחשבון שכר", "כמה נשאר לי נטו?", f"{CALC_SLUG}/"),
     ("refund", "האם מגיע לי החזר מס?", "בדיקה מהירה של הזכאות", f"{REFUND_SLUG}/"),
     ("grid", "סוגיות שונות", "שווי רכב, דמי שכירות, אזרח ותיק ועוד", f"{TOPICS_SLUG}/"),
+    ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", "year-end-checklist/"),
 ]
 HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
 HERO_LIST[HERO_LIST.index("עסק זעיר")] = ("עסק זעיר", f"{ESEK_SLUG}/")
@@ -828,6 +830,41 @@ YE_ORDER = [
 ]
 _ye_by_title = {x["title"]: x for x in YEAR_END}
 assert sorted(_ye_by_title) == sorted(YE_ORDER), "YE_ORDER must list every year-end topic exactly once"
+
+# ---------------------------------------------------------------------------
+# Personal year-end checklist: the visitor ticks what is relevant, the ticks stay
+# on their device (localStorage), and "הורדה כ־PDF" prints only the ticked items.
+# One short line per year-end topic, in the same order as the year-end page.
+# ---------------------------------------------------------------------------
+CHECKLIST_SLUG = "year-end-checklist"
+assert ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", f"{CHECKLIST_SLUG}/") in TOOLS
+CHECKLIST_TITLE = "הרשימה שלי לסוף השנה"
+CHECKLIST_DESC = "רשימת בדיקה אישית לסוף שנת 2026: מסמנים את הנושאים הרלוונטיים, הרשימה נשמרת במכשיר ואפשר להוריד אותה כ־PDF."
+CHECKLIST = {
+    "קרן השתלמות: להשלים הפקדות לפני 31 בדצמבר": ("קרן השתלמות", "להשלים הפקדות שייקלטו בקופה עד 31.12 ולנצל את תקרות הניכוי והפטור"),
+    "פנסיה לעצמאים: חובת הפקדה והטבות מס": ("פנסיה לעצמאים", "לבדוק שעמדתי בחובת ההפקדה ולהשלים הפקדות לניצול הטבות המס"),
+    "ספירת מלאי": ("ספירת מלאי", "לספור את הסחורה לסוף השנה ולתעד את הספירה"),
+    "דחיית הכנסות והקדמת הוצאות: לתזמן נכון את סוף השנה": ("דחיית הכנסות והקדמת הוצאות", "לבדוק אילו הוצאות להקדים ואילו הכנסות לדחות לינואר"),
+    "האם רכישת רכב תפחית לי את המס השנה?": ("רכישת רכב", "לדעת שרכישת רכב או ציוד לא מקטינה את המס השנה, ולבחון הוצאות שוטפות"),
+    "הפסדתם בשוק ההון?": ("הפסדים בשוק ההון", "לבחון מימוש הפסדים לקיזוז מול רווחים שמומשו השנה, עד 31.12"),
+    "חובות אבודים: לבדוק לפני סוף השנה מה כבר לא ייגבה": ("חובות אבודים", "לרכז חובות שלא ייגבו ואת המסמכים על ניסיונות הגבייה"),
+    "תביעות משפטיות: לעדכן אותנו לפני סגירת הדוחות": ("תביעות משפטיות", "להעביר לנו פרטי תביעות שהוגשו נגדי וחוות דעת של עורך הדין"),
+    "קופת גמל להשקעה: לנצל את תקרת ההפקדה לשנת 2026": ("קופת גמל להשקעה", "לבדוק כמה הפקדתי השנה וכמה נשאר עד התקרה"),
+    "משרתי מילואים: נקודות זיכוי על ימי השירות": ("משרתי מילואים", "להוציא אישור זכאות מצה״ל ולעדכן טופס 101"),
+    "סיימתם תואר? יש לכם נקודות זיכוי": ("סיום תואר", "לבדוק זכאות לנקודות זיכוי על התואר ולעדכן טופס 101"),
+    "דירה להשכרה בחו״ל: איזה מסלול משתלם?": ("דירה להשכרה בחו״ל", "לבחור מסלול מס להכנסה מההשכרה ולרכז אישורים על מס ששולם בחו״ל"),
+    "קרוב נטול יכולת וילד עם מוגבלות": ("קרוב נטול יכולת או ילד עם מוגבלות", "לבדוק זכאות לזיכוי ולהקדים תשלומים עד סוף השנה"),
+    "מגיל 60: מס מופחת על רווחי הון": ("מס מופחת על רווחי הון מגיל 60", "לבדוק אם מגיע לי מס מופחת ולהוציא טופס 867 מהבנק"),
+    "תרומות: 35% חוזרים אליכם": ("תרומות", "לרכז קבלות על תרומות למוסדות מוכרים"),
+    "עוסקים פטורים: איפה אתם עומדים מול התקרה?": ("עוסק פטור", "לבדוק את המחזור המצטבר של השנה מול תקרת העוסק הפטור"),
+    "רווחים כלואים: לבדוק את יחס הרווח למחזור": ("רווחים כלואים", "לבדוק את יחס הרווח למחזור בחברה ולשקול הגדלת שכר בעל השליטה"),
+    "גמלאים: השקעה לפי תיקון 190": ("גמלאים: תיקון 190", "לבדוק אם השקעה לפי תיקון 190 מתאימה לי"),
+    "שכירים: לנצל את הטבות המס בפנסיה": ("שכירים: פנסיה", "לבדוק בתלוש את ההפקדות לפנסיה ואת ניצול הטבות המס"),
+}
+assert sorted(CHECKLIST) == sorted(YE_ORDER), "CHECKLIST must have one line for every year-end topic"
+LIST_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/>'
+             '<path d="M8 8.5l1.5 1.5 3-3M8 15l1.5 1.5 3-3M15 9h1.5M15 15.5h1.5"/></svg>')
 YEAR_END = [_ye_by_title[t] for t in YE_ORDER]
 
 
@@ -868,6 +905,7 @@ def year_end_page():
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
       {page_dates("2026-12-10", "2026-12-13")}
+      <a class="btn cl-entry fade-up" style="--d:300ms" href="{p}{CHECKLIST_SLUG}/">{LIST_ICON}{CHECKLIST_TITLE}<span class="btn__arrow" aria-hidden="true">←</span></a>
     </div>
   </section>
   <article class="article ye">
@@ -878,6 +916,57 @@ def year_end_page():
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים לבדוק מה מתאים לכם לפני סוף השנה?</p>
+        <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
+      </div>
+    </div>
+  </article>
+</main>
+{footer(p)}"""
+
+
+def checklist_page():
+    p = "../"
+    tick = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
+            'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    items = "".join(
+        f"""
+        <li class="cl-item" data-id="{k + 1}"><label><input type="checkbox"><span class="cl-box" aria-hidden="true">{tick}</span>
+          <span class="cl-txt"><b>{CHECKLIST[t][0]}</b><small>{CHECKLIST[t][1]}</small></span><span class="cl-num" aria-hidden="true">{k + 1:02d}</span></label></li>"""
+        for k, t in enumerate(YE_ORDER))
+    n = len(YE_ORDER)
+    return f"""{head(p, f"{CHECKLIST_TITLE} | {FIRM_FULL}", CHECKLIST_DESC, url=f"{SITE_URL}{CHECKLIST_SLUG}/")}
+{header(p)}
+<main id="main">
+  <section class="page-hero page-hero--photo">
+    <div class="page-hero__media" aria-hidden="true">{picture(p, "hero-photo", "", "100vw", eager=True)}</div>
+    <div class="container">
+      {back_top(p)}
+      <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>כלי</span></p>
+      <h1 class="h2 split">{CHECKLIST_TITLE}</h1>
+      <p class="page-hero__lead fade-up" style="--d:200ms">סמנו ✓ ליד כל נושא שרלוונטי לכם. הסימונים נשמרים במכשיר שלכם, ואפשר להוריד את הרשימה כ־PDF.</p>
+    </div>
+  </section>
+  <article class="article cl" data-checklist="ye2026">
+    <div class="article__inner">
+      <div class="cl-print-head" aria-hidden="true"><b>{FIRM_FULL}</b><span>{CHECKLIST_TITLE} · סוף שנת 2026</span></div>
+      <div class="cl-bar fade-up">
+        <div class="cl-tabs" role="group" aria-label="תצוגה">
+          <button type="button" class="is-act" data-show="all" aria-pressed="true">כל הנושאים ({n})</button>
+          <button type="button" data-show="mine" aria-pressed="false">רק מה שסימנתי (<span class="cl-n">0</span>)</button>
+        </div>
+        <p class="cl-count" aria-live="polite"><b class="cl-n">0</b> מתוך {n} נבחרו</p>
+      </div>
+      <ul class="cl-list fade-up">{items}
+      </ul>
+      <p class="cl-empty">עוד לא סימנתם נושאים. חזרו ל„כל הנושאים” וסמנו ✓ את מה שרלוונטי לכם.</p>
+      <div class="cl-actions fade-up">
+        <button type="button" class="btn btn--dark cl-pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדה כ־PDF</button>
+        <button type="button" class="cl-reset">ניקוי הסימונים</button>
+      </div>
+      <p class="cl-hint fade-up">בחלון שייפתח בחרו „שמירה כ־PDF”. הקובץ יכלול רק את הנושאים שסימנתם.</p>
+      <p class="cl-more fade-up">ההסבר המלא על כל נושא: <a class="ye-link" href="{p}{YEAR_END_SLUG}/">המלצות לסוף שנת 2026</a></p>
+      <div class="article__cta fade-up">
+        <p class="h5">רוצים שנעבור יחד על הרשימה?</p>
         <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>
       </div>
     </div>
@@ -1924,10 +2013,11 @@ write(f"{ESEK_SLUG}/index.html", esek_page())
 write(f"{REFUND_SLUG}/index.html", refund_page())
 write(f"{CALC_SLUG}/index.html", calc_page())
 write(f"{TOPICS_SLUG}/index.html", topics_page())
+write(f"{CHECKLIST_SLUG}/index.html", checklist_page())
 write("404.html", not_found())
 
 # Search engines: robots.txt points to the sitemap, which lists every public page.
-pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{REFUND_SLUG}/", f"{CALC_SLUG}/", f"{TOPICS_SLUG}/"]
+pages = ["", *[f"insights/{g['slug']}/" for g in GUIDES], f"{YEAR_END_SLUG}/", f"{OAP_SLUG}/", f"{OSEK_SLUG}/", f"{CAR_SLUG}/", f"{RENT_SLUG}/", f"{ESEK_SLUG}/", f"{REFUND_SLUG}/", f"{CALC_SLUG}/", f"{TOPICS_SLUG}/", f"{CHECKLIST_SLUG}/"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")

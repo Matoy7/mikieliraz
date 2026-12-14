@@ -718,3 +718,62 @@ html.lenis, html.lenis body { height: auto; }
   .site-header .wa-btn { width: 36px; height: 36px; }
   .site-header .wa-btn svg { width: 20px; height: 20px; }
 }
+
+/* Personal year-end checklist (/year-end-checklist/) */
+.cl-entry { margin-top: 28px; gap: 10px; }
+.cl-entry .btn__arrow { transition: transform .3s var(--ease); }
+.cl-entry:hover .btn__arrow { transform: translateX(-4px); }
+.cl .article__inner { padding-top: 56px; }
+.cl-print-head { display: none; }
+.cl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.cl-tabs { display: inline-flex; background: var(--sand); border-radius: 40px; padding: 4px; }
+.cl-tabs button { border: 0; background: none; font: 600 15px var(--font-text); padding: 9px 16px; border-radius: 40px; color: var(--grey); cursor: pointer; }
+.cl-tabs button.is-act { background: var(--ink); color: var(--white); }
+.cl-count { font-size: 15px; color: var(--grey); }
+.cl-count b { color: var(--ink); }
+.cl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cl-item label { position: relative; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 18px; cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.cl-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cl-box { flex: none; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); display: grid; place-items: center;
+  color: transparent; background: var(--white); transition: background-color .2s var(--ease); }
+.cl-box svg { width: 20px; height: 20px; }
+.cl-item input:focus-visible + .cl-box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.cl-item.is-on label { border-color: var(--ink); background: #fffbe0; }
+.cl-item.is-on .cl-box { background: var(--yellow); color: var(--ink); }
+.cl-txt { display: grid; gap: 3px; flex: 1; }
+.cl-txt b { font-size: 17px; font-weight: 600; }
+.cl-txt small { font-size: 14px; color: var(--grey); line-height: 1.35; }
+.cl-num { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--yellow); -webkit-text-stroke: 1px var(--ink); }
+.show-mine .cl-item:not(.is-on) { display: none; }
+.cl-empty { display: none; margin-top: 8px; padding: 22px; border-radius: 14px; background: var(--white); color: var(--grey); text-align: center; }
+.show-mine:not(.has-ticks) .cl-empty { display: block; }
+.cl-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+.cl-actions .btn { gap: 8px; }
+.cl-reset { border: 0; background: none; padding: 0; font: 500 15px var(--font-text); color: var(--grey); text-decoration: underline; cursor: pointer; }
+.cl-hint { margin-top: 10px; font-size: 14px; color: var(--grey); }
+.cl-more { margin-top: 20px; }
+@media (max-width: 809px) {
+  .cl .article__inner { padding-top: 40px; }
+  .cl-item label { padding: 14px; gap: 12px; }
+  .cl-txt b { font-size: 16px; }
+  .cl-num { font-size: 16px; }
+  .cl-tabs button { padding: 8px 12px; font-size: 14px; }
+}
+/* PDF / print: only the list, only the ticked items (all items when nothing is ticked) */
+@media print {
+  body:has([data-checklist]) .site-header, body:has([data-checklist]) .site-footer, body:has([data-checklist]) .page-hero, .cl-bar, .cl-empty, .cl-actions, .cl-hint, .cl-more,
+  .cl .article__cta { display: none !important; }
+  body:has([data-checklist]) .fade-up, body:has([data-checklist]) .split { opacity: 1 !important; transform: none !important; filter: none !important; }
+  body:has([data-checklist]) { background: #fff !important; }
+  .cl .article__inner { width: 100%; padding-top: 0; }
+  .cl-print-head { display: grid; gap: 4px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #111; }
+  .cl-print-head b { font: 800 20px var(--font-display); }
+  .cl-print-head span { font-size: 15px; }
+  .has-ticks .cl-item:not(.is-on) { display: none !important; }
+  .cl-item { display: block !important; break-inside: avoid; }
+  .cl-item label { background: #fff !important; border: 1px solid #999 !important; padding: 10px 14px; }
+  .cl-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cl-item.is-on .cl-box { background: #fff; color: #111; }
+  .cl-num { -webkit-text-stroke: 0; color: #111; }
+}

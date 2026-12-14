@@ -128,6 +128,45 @@
     place();
   }
 
+  /* Personal year-end checklist: ticks are kept on this device; "only mine" hides the rest;
+     the PDF button prints the ticked items (all of them when nothing is ticked). */
+  const cl = document.querySelector("[data-checklist]");
+  if (cl) {
+    const key = "eliraz-checklist-" + cl.dataset.checklist;
+    const items = [...cl.querySelectorAll(".cl-item")];
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { saved = []; }
+    const save = () => {
+      const on = items.filter((li) => li.querySelector("input").checked).map((li) => li.dataset.id);
+      try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) { /* private mode: keep working without saving */ }
+      return on.length;
+    };
+    const update = () => {
+      items.forEach((li) => li.classList.toggle("is-on", li.querySelector("input").checked));
+      const n = save();
+      cl.querySelectorAll(".cl-n").forEach((el) => { el.textContent = n; });
+      cl.classList.toggle("has-ticks", n > 0);
+    };
+    items.forEach((li) => {
+      const box = li.querySelector("input");
+      box.checked = saved.includes(li.dataset.id);
+      box.addEventListener("change", update);
+    });
+    cl.querySelectorAll("[data-show]").forEach((btn) => btn.addEventListener("click", () => {
+      cl.querySelectorAll("[data-show]").forEach((b) => {
+        b.classList.toggle("is-act", b === btn);
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      cl.classList.toggle("show-mine", btn.dataset.show === "mine");
+    }));
+    cl.querySelector(".cl-reset").addEventListener("click", () => {
+      items.forEach((li) => { li.querySelector("input").checked = false; });
+      update();
+    });
+    cl.querySelector(".cl-pdf").addEventListener("click", () => window.print());
+    update();
+  }
+
   /* FAQ accordion */
   document.querySelectorAll(".faq__item").forEach((item) => {
     const q = item.querySelector(".faq__q");
