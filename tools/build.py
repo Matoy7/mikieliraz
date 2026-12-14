@@ -918,13 +918,11 @@ def year_end_page():
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
       {page_dates(YEAR_END_PUBLISHED, YEAR_END_UPDATED)}
-      <a class="btn ye-pdf fade-up" style="--d:300ms" href="{p}{YEAR_END_PDF}" download="המלצות-סוף-שנת-2026-אלירז.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדת כל ההמלצות כ־PDF</a>
     </div>
   </section>
   <article class="article ye">
     <div class="article__inner">
-      <p class="ye-howto fade-up"><span class="ye-howto__box" aria-hidden="true">{TICK_SVG}</span><span>סמנו <strong>„רלוונטי לי”</strong> בנושאים שמתאימים לכם, ובסוף הדף הפיקו את הרשימה האישית שלכם.</span></p>
-      <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><ol class="ye-toc__list">{toc}</ol></nav>
+      <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><p class="ye-howto"><span class="ye-howto__box" aria-hidden="true">{TICK_SVG}</span><span>סמנו <strong>„רלוונטי לי”</strong> בנושאים שמתאימים לכם, ובסוף הדף הפיקו את הרשימה האישית שלכם.</span></p><a class="btn btn--dark ye-pdf" href="{p}{YEAR_END_PDF}" download="המלצות-סוף-שנת-2026-אלירז.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדת כל ההמלצות כ־PDF</a><ol class="ye-toc__list">{toc}</ol></nav>
       <div class="ye-stack" data-picks="ye2026">{sections}
       </div>
       <div class="ye-make fade-up" data-picks-end="ye2026">
