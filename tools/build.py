@@ -922,7 +922,7 @@ def year_end_page():
   </section>
   <article class="article ye">
     <div class="article__inner">
-      <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><p class="ye-howto"><span class="ye-howto__box" aria-hidden="true">{TICK_SVG}</span><span>סמנו <strong>„רלוונטי לי”</strong> בנושאים שמתאימים לכם, ובסוף הדף הפיקו את הרשימה האישית שלכם.</span></p><a class="btn btn--dark ye-pdf" href="{p}{YEAR_END_PDF}" download="המלצות-סוף-שנת-2026-אלירז.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדת כל ההמלצות כ־PDF</a><ol class="ye-toc__list">{toc}</ol></nav>
+      <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><div class="ye-toc__tools"><p class="ye-chip-s">ניתן לסמן „רלוונטי לי”</p><a class="ye-chip-s ye-pdf" href="{p}{YEAR_END_PDF}" download="המלצות-סוף-שנת-2026-אלירז.pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורידו הכל כ־PDF</a></div><ol class="ye-toc__list">{toc}</ol></nav>
       <div class="ye-stack" data-picks="ye2026">{sections}
       </div>
       <div class="ye-make fade-up" data-picks-end="ye2026">
