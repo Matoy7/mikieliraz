@@ -220,7 +220,7 @@ TOOLS = [
     ("calc", "מחשבון שכר", "כמה נשאר לי נטו?", f"{CALC_SLUG}/"),
     ("refund", "האם מגיע לי החזר מס?", "בדיקה מהירה של הזכאות", f"{REFUND_SLUG}/"),
     ("grid", "סוגיות שונות", "שווי רכב, דמי שכירות, אזרח ותיק ועוד", f"{TOPICS_SLUG}/"),
-    ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", "year-end-checklist/"),
+    ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", "year-end-2026/"),
 ]
 HERO_LIST[HERO_LIST.index("עוסק פטור")] = ("עוסק פטור", f"{OSEK_SLUG}/")
 HERO_LIST[HERO_LIST.index("עסק זעיר")] = ("עסק זעיר", f"{ESEK_SLUG}/")
@@ -837,7 +837,7 @@ assert sorted(_ye_by_title) == sorted(YE_ORDER), "YE_ORDER must list every year-
 # One short line per year-end topic, in the same order as the year-end page.
 # ---------------------------------------------------------------------------
 CHECKLIST_SLUG = "year-end-checklist"
-assert ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", f"{CHECKLIST_SLUG}/") in TOOLS
+assert ("list", "הרשימה שלי לסוף השנה", "מסמנים מה רלוונטי ומורידים PDF", f"{YEAR_END_SLUG}/") in TOOLS
 CHECKLIST_TITLE = "הרשימה שלי לסוף השנה"
 CHECKLIST_DESC = "רשימת בדיקה אישית לסוף שנת 2026: מסמנים את הנושאים הרלוונטיים, הרשימה נשמרת במכשיר ואפשר להוריד אותה כ־PDF."
 CHECKLIST = {
@@ -910,7 +910,6 @@ def year_end_page():
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>ידע מקצועי</span></p>
       <h1 class="h2 split">{YEAR_END_TITLE}</h1>
       {page_dates("2026-12-10", "2026-12-13")}
-      <a class="btn cl-entry fade-up" style="--d:300ms" href="{p}{CHECKLIST_SLUG}/">{LIST_ICON}{CHECKLIST_TITLE}<span class="btn__arrow" aria-hidden="true">←</span></a>
     </div>
   </section>
   <article class="article ye">
@@ -925,7 +924,7 @@ def year_end_page():
       </div>
     </div>
   </article>
-  <a class="ye-listbar" href="{p}{CHECKLIST_SLUG}/#mine" data-picks="ye2026" hidden>
+  <a class="ye-listbar" href="{p}{CHECKLIST_SLUG}/" data-picks="ye2026" hidden>
     {LIST_ICON}<span>הרשימה שלי (<b class="ye-listbar__n">0</b>)</span><span class="ye-listbar__go">הפק רשימה <span aria-hidden="true">←</span></span></a>
 </main>
 {footer(p)}"""
@@ -939,7 +938,6 @@ def checklist_page():
         <li class="cl-item" data-id="{k + 1}"><label><input type="checkbox"><span class="cl-box" aria-hidden="true">{tick}</span>
           <span class="cl-txt"><b>{CHECKLIST[t][0]}</b><small>{CHECKLIST[t][1]}</small></span><span class="cl-num" aria-hidden="true">{k + 1:02d}</span></label></li>"""
         for k, t in enumerate(YE_ORDER))
-    n = len(YE_ORDER)
     return f"""{head(p, f"{CHECKLIST_TITLE} | {FIRM_FULL}", CHECKLIST_DESC, url=f"{SITE_URL}{CHECKLIST_SLUG}/")}
 {header(p)}
 <main id="main">
@@ -949,28 +947,22 @@ def checklist_page():
       {back_top(p)}
       <p class="tags fade-up"><span>סוף שנה 2026</span><i></i><span>כלי</span></p>
       <h1 class="h2 split">{CHECKLIST_TITLE}</h1>
-      <p class="page-hero__lead fade-up" style="--d:200ms">סמנו ✓ ליד כל נושא שרלוונטי לכם. הסימונים נשמרים במכשיר שלכם, ואפשר להוריד את הרשימה כ־PDF.</p>
+      <p class="page-hero__lead fade-up" style="--d:200ms">כאן מופיעים הנושאים שסימנתם „רלוונטי לי” בדף ההמלצות. הרשימה נשמרת במכשיר שלכם, ואפשר להוריד אותה כ־PDF.</p>
     </div>
   </section>
   <article class="article cl" data-checklist="ye2026">
     <div class="article__inner">
       <div class="cl-print-head" aria-hidden="true"><b>{FIRM_FULL}</b><span>{CHECKLIST_TITLE} · סוף שנת 2026</span></div>
-      <div class="cl-bar fade-up">
-        <div class="cl-tabs" role="group" aria-label="תצוגה">
-          <button type="button" class="is-act" data-show="all" aria-pressed="true">כל הנושאים ({n})</button>
-          <button type="button" data-show="mine" aria-pressed="false">רק מה שסימנתי (<span class="cl-n">0</span>)</button>
-        </div>
-        <p class="cl-count" aria-live="polite"><b class="cl-n">0</b> מתוך {n} נבחרו</p>
-      </div>
+      <h2 class="h4 cl-title fade-up">הנושאים הרלוונטיים שלי לטיפול</h2>
       <ul class="cl-list fade-up">{items}
       </ul>
-      <p class="cl-empty">עוד לא סימנתם נושאים. חזרו ל„כל הנושאים” וסמנו ✓ את מה שרלוונטי לכם.</p>
+      <p class="cl-empty">עוד לא סימנתם נושאים. סמנו „רלוונטי לי” בנושאים שבדף <a class="ye-link" href="{p}{YEAR_END_SLUG}/">המלצות לסוף שנת 2026</a>.</p>
       <div class="cl-actions fade-up">
         <button type="button" class="btn btn--dark cl-pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הורדה כ־PDF</button>
         <button type="button" class="cl-reset">ניקוי הסימונים</button>
       </div>
       <p class="cl-hint fade-up">בחלון שייפתח בחרו „שמירה כ־PDF”. הקובץ יכלול רק את הנושאים שסימנתם.</p>
-      <p class="cl-more fade-up">ההסבר המלא על כל נושא: <a class="ye-link" href="{p}{YEAR_END_SLUG}/">המלצות לסוף שנת 2026</a></p>
+      <p class="cl-more fade-up">להוספת נושאים ולהסבר המלא: <a class="ye-link" href="{p}{YEAR_END_SLUG}/">המלצות לסוף שנת 2026</a></p>
       <div class="article__cta fade-up">
         <p class="h5">רוצים שנעבור יחד על הרשימה?</p>
         <div class="article__cta-actions"><a class="btn btn--outline" href="{p}">חזרה לדף הראשי</a><a class="btn btn--dark" href="{TEL}">יצירת קשר</a>{WA_BTN}</div>

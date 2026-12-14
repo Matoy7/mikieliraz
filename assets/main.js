@@ -128,8 +128,8 @@
     place();
   }
 
-  /* Personal year-end checklist: ticks are kept on this device; "only mine" hides the rest;
-     the PDF button prints the ticked items (all of them when nothing is ticked). */
+  /* Personal year-end checklist: shows only the topics ticked "רלוונטי לי" (kept on this device);
+     unticking one removes it; the PDF button prints the list. */
   /* Year-end picks: the "רלוונטי לי" button on each topic card and the "הפק רשימה" bar share
      their ticks with the checklist page (same localStorage key, ids = topic numbers). */
   const pickKey = (name) => "eliraz-checklist-" + name;
@@ -178,7 +178,6 @@
     const update = () => {
       items.forEach((li) => li.classList.toggle("is-on", li.querySelector("input").checked));
       const n = save();
-      cl.querySelectorAll(".cl-n").forEach((el) => { el.textContent = n; });
       cl.classList.toggle("has-ticks", n > 0);
     };
     items.forEach((li) => {
@@ -186,20 +185,12 @@
       box.checked = saved.includes(li.dataset.id);
       box.addEventListener("change", update);
     });
-    cl.querySelectorAll("[data-show]").forEach((btn) => btn.addEventListener("click", () => {
-      cl.querySelectorAll("[data-show]").forEach((b) => {
-        b.classList.toggle("is-act", b === btn);
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      cl.classList.toggle("show-mine", btn.dataset.show === "mine");
-    }));
     cl.querySelector(".cl-reset").addEventListener("click", () => {
       items.forEach((li) => { li.querySelector("input").checked = false; });
       update();
     });
     cl.querySelector(".cl-pdf").addEventListener("click", () => window.print());
     update();
-    if (location.hash === "#mine") cl.querySelector('[data-show="mine"]').click();
   }
 
   /* FAQ accordion */
