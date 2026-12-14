@@ -130,9 +130,43 @@
 
   /* Personal year-end checklist: ticks are kept on this device; "only mine" hides the rest;
      the PDF button prints the ticked items (all of them when nothing is ticked). */
+  /* Year-end picks: the "רלוונטי לי" button on each topic card and the "הפק רשימה" bar share
+     their ticks with the checklist page (same localStorage key, ids = topic numbers). */
+  const pickKey = (name) => "eliraz-checklist-" + name;
+  const readPicks = (name) => { try { return JSON.parse(localStorage.getItem(pickKey(name)) || "[]"); } catch (e) { return []; } };
+  const writePicks = (name, ids) => { try { localStorage.setItem(pickKey(name), JSON.stringify(ids)); } catch (e) { /* private mode */ } };
+  const pickStack = document.querySelector(".ye-stack[data-picks]");
+  if (pickStack) {
+    const name = pickStack.dataset.picks;
+    const bar = document.querySelector(`.ye-listbar[data-picks="${name}"]`);
+    const buttons = [...pickStack.querySelectorAll(".ye-pick")];
+    const paint = () => {
+      const ids = readPicks(name);
+      buttons.forEach((b) => {
+        const on = ids.includes(b.dataset.id);
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (bar) {
+        bar.hidden = ids.length === 0;
+        bar.querySelector(".ye-listbar__n").textContent = ids.length;
+      }
+      document.documentElement.classList.toggle("has-listbar", ids.length > 0);
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      const ids = readPicks(name);
+      const i = ids.indexOf(b.dataset.id);
+      if (i === -1) ids.push(b.dataset.id); else ids.splice(i, 1);
+      writePicks(name, ids.sort((x, y) => x - y));
+      paint();
+    }));
+    window.addEventListener("pageshow", paint);   // coming back from the checklist page
+    paint();
+  }
+
   const cl = document.querySelector("[data-checklist]");
   if (cl) {
-    const key = "eliraz-checklist-" + cl.dataset.checklist;
+    const key = pickKey(cl.dataset.checklist);
     const items = [...cl.querySelectorAll(".cl-item")];
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { saved = []; }
@@ -165,6 +199,7 @@
     });
     cl.querySelector(".cl-pdf").addEventListener("click", () => window.print());
     update();
+    if (location.hash === "#mine") cl.querySelector('[data-show="mine"]').click();
   }
 
   /* FAQ accordion */

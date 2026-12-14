@@ -404,14 +404,38 @@ a.brand { color: inherit; text-decoration: none; }
    main.js sets --h (each card's height; tall cards stick with their bottom edge inside the smallest screen height) and --sc / --dim on covered cards. */
 .ye-stack { --step: 12px; display: flex; flex-direction: column; gap: 16px; }
 .ye-stack .ye-section { position: sticky;
-  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100vh - var(--h, 0px) - 16px));
-  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100svh - var(--h, 0px) - 16px));
+  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100vh - var(--h, 0px) - 16px - var(--bar, 0px)));
+  top: min(calc(var(--header-h) + 24px + var(--i) * var(--step)), calc(100svh - var(--h, 0px) - 16px - var(--bar, 0px)));
   box-shadow: 0 -10px 30px rgba(17, 17, 17, .08); scale: var(--sc, 1); transform-origin: 50% 0; }
 .ye-stack .ye-section::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink);
   opacity: var(--dim, 0); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .ye-stack .ye-section { position: static; scale: none; } .ye-stack .ye-section::after { content: none; } }
 .ye-section__num { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1; color: var(--yellow); -webkit-text-stroke: 1px var(--ink); }
 .ye-section .h4 { margin-top: 16px; }
+/* "רלוונטי לי" on each year-end card: adds the topic to the personal checklist */
+.ye-section__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ye-pick { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border-radius: 40px;
+  border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 600 15px var(--font-text); cursor: pointer;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.ye-pick:hover { border-color: var(--ink); }
+.ye-pick__box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--ink); display: grid; place-items: center; color: transparent; }
+.ye-pick__box svg { width: 15px; height: 15px; }
+.ye-pick__on { display: none; }
+.ye-pick.is-on { background: var(--yellow-light); border-color: var(--ink); }
+.ye-pick.is-on .ye-pick__box { background: var(--yellow); color: var(--ink); }
+.ye-pick.is-on .ye-pick__on { display: inline; }
+.ye-pick.is-on .ye-pick__off { display: none; }
+/* floating "הפק רשימה" bar, shown once something is picked */
+.ye-listbar { position: fixed; z-index: 55; inset-inline: 0; bottom: 16px; margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 40px; background: var(--ink); color: var(--white);
+  text-decoration: none; box-shadow: 0 10px 30px rgba(17, 17, 17, .25); font-size: 16px; font-weight: 600; }
+.ye-listbar[hidden] { display: none; }
+.ye-listbar svg { color: var(--yellow); flex: none; }
+.ye-listbar b { color: var(--yellow); }
+.ye-listbar__go { background: var(--yellow); color: var(--ink); padding: 7px 14px; border-radius: 30px; white-space: nowrap; }
+/* keep the end of every stacked card and the footer clear of the bar */
+.has-listbar .ye-stack { --bar: 72px; }
+.has-listbar .site-footer { padding-bottom: 72px; }
 .ye-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ye-link::after { content: " ←"; }
 /* table of contents at the top of the year-end page */
@@ -754,6 +778,8 @@ html.lenis, html.lenis body { height: auto; }
 .cl-hint { margin-top: 10px; font-size: 14px; color: var(--grey); }
 .cl-more { margin-top: 20px; }
 @media (max-width: 809px) {
+  .ye-pick { padding: 6px 12px 6px 10px; font-size: 14px; }
+  .ye-listbar { font-size: 15px; bottom: 12px; }
   .cl .article__inner { padding-top: 40px; }
   .cl-item label { padding: 14px; gap: 12px; }
   .cl-txt b { font-size: 16px; }

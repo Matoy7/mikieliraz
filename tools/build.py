@@ -862,6 +862,7 @@ CHECKLIST = {
     "שכירים: לנצל את הטבות המס בפנסיה": ("שכירים: פנסיה", "לבדוק בתלוש את ההפקדות לפנסיה ואת ניצול הטבות המס"),
 }
 assert sorted(CHECKLIST) == sorted(YE_ORDER), "CHECKLIST must have one line for every year-end topic"
+TICK_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 LIST_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" '
              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/>'
              '<path d="M8 8.5l1.5 1.5 3-3M8 15l1.5 1.5 3-3M15 9h1.5M15 15.5h1.5"/></svg>')
@@ -888,7 +889,11 @@ def year_end_page():
     sections = "".join(
         f"""
       <section class="ye-section fade-up" style="--i:{min(k, 3)}" aria-labelledby="ye-{k + 1}">
-        <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+        <div class="ye-section__top">
+          <p class="ye-section__num" aria-hidden="true">{k + 1:02d}</p>
+          <button type="button" class="ye-pick" data-id="{k + 1}" aria-pressed="false" aria-label="רלוונטי לי: {CHECKLIST[s['title']][0]}">
+            <span class="ye-pick__box" aria-hidden="true">{TICK_SVG}</span><span class="ye-pick__off">רלוונטי לי</span><span class="ye-pick__on">נוסף לרשימה שלי</span></button>
+        </div>
         <h2 class="h4" id="ye-{k + 1}">{s['title']}</h2>
         <div class="ye-section__body">{s['body']}
         </div>
@@ -911,7 +916,7 @@ def year_end_page():
   <article class="article ye">
     <div class="article__inner">
       <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><ol class="ye-toc__list">{toc}</ol></nav>
-      <div class="ye-stack">{sections}
+      <div class="ye-stack" data-picks="ye2026">{sections}
       </div>
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
       <div class="article__cta fade-up">
@@ -920,14 +925,15 @@ def year_end_page():
       </div>
     </div>
   </article>
+  <a class="ye-listbar" href="{p}{CHECKLIST_SLUG}/#mine" data-picks="ye2026" hidden>
+    {LIST_ICON}<span>הרשימה שלי (<b class="ye-listbar__n">0</b>)</span><span class="ye-listbar__go">הפק רשימה <span aria-hidden="true">←</span></span></a>
 </main>
 {footer(p)}"""
 
 
 def checklist_page():
     p = "../"
-    tick = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
-            'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    tick = TICK_SVG
     items = "".join(
         f"""
         <li class="cl-item" data-id="{k + 1}"><label><input type="checkbox"><span class="cl-box" aria-hidden="true">{tick}</span>
