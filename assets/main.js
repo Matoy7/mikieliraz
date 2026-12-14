@@ -112,15 +112,36 @@
       cards.forEach((c) => c.style.setProperty("--h", c.offsetHeight + "px"));
       onScroll();
     };
-    const onScroll = () => {
+    /* Runs at most once per frame. All positions are read first and styles written after, so the
+       browser lays the page out once instead of once per card; values are written only when they
+       change. A card that a later card (two or more places after it) already hides completely is
+       not painted (is-buried): it cannot be seen, and on phones a pile of tall covered cards is
+       what made scrolling stall further down the page. */
+    const state = cards.map(() => ({ sc: "", dim: "", buried: false }));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const r = cards.map((c) => c.getBoundingClientRect());
       cards.forEach((c, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        const dist = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
-        const p = Math.min(Math.max(1 - dist / (window.innerHeight * 0.8), 0), 1);
-        c.style.setProperty("--sc", (1 - 0.05 * p).toFixed(4));
-        c.style.setProperty("--dim", (0.18 * p).toFixed(3));
+        const st = state[i];
+        let sc = "1.0000", dim = "0.000", buried = false;
+        if (i < cards.length - 1) {
+          const p = Math.min(Math.max(1 - (r[i + 1].top - r[i].top) / (vh * 0.8), 0), 1);
+          sc = (1 - 0.05 * p).toFixed(4);
+          dim = (0.18 * p).toFixed(3);
+          const bottom = Math.min(r[i].bottom, vh);
+          for (let j = i + 2; j < cards.length && !buried; j++) {
+            buried = r[j].top <= r[i].top + 1 && r[j].bottom >= bottom - 1;
+          }
+        }
+        if (sc !== st.sc) { c.style.setProperty("--sc", sc); st.sc = sc; }
+        if (dim !== st.dim) { c.style.setProperty("--dim", dim); st.dim = dim; }
+        if (buried !== st.buried) { c.classList.toggle("is-buried", buried); st.buried = buried; }
       });
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", place);
