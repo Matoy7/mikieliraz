@@ -412,17 +412,18 @@ a.brand { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .ye-stack .ye-section { position: static; scale: none; } .ye-stack .ye-section::after { content: none; } }
 .ye-section__num { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); line-height: 1; color: var(--yellow); -webkit-text-stroke: 1px var(--ink); }
 .ye-section .h4 { margin-top: 16px; }
+.ye-fine { font-size: 14px; color: var(--grey); }
 /* "רלוונטי לי" on each year-end card: adds the topic to the personal checklist */
 .ye-section__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ye-pick { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border-radius: 40px;
-  border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 600 15px var(--font-text); cursor: pointer;
+  border: 1px solid rgba(17, 17, 17, .45); background: rgba(255, 242, 122, .75); color: var(--ink); font: 600 15px var(--font-text); cursor: pointer;
   transition: background-color .2s var(--ease), border-color .2s var(--ease); }
-.ye-pick:hover { border-color: var(--ink); }
+.ye-pick:hover { border-color: var(--ink); background: var(--yellow-light); }
 .ye-pick__box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--ink); display: grid; place-items: center; color: transparent; }
 .ye-pick__box svg { width: 15px; height: 15px; }
 .ye-pick__on { display: none; }
-.ye-pick.is-on { background: var(--yellow-light); border-color: var(--ink); }
-.ye-pick.is-on .ye-pick__box { background: var(--yellow); color: var(--ink); }
+.ye-pick.is-on { background: var(--yellow); border-color: var(--ink); }
+.ye-pick.is-on .ye-pick__box { background: var(--ink); color: var(--yellow); }
 .ye-pick.is-on .ye-pick__on { display: inline; }
 .ye-pick.is-on .ye-pick__off { display: none; }
 /* floating "הפק רשימה" bar, shown once something is picked */
@@ -473,6 +474,8 @@ a.brand { color: inherit; text-decoration: none; }
 .ye-table--wide { min-width: 560px; }
 /* short labels and amounts: keep each cell on one line */
 .ye-table--labels th, .ye-table--labels td { white-space: nowrap; }
+/* labels may wrap, amounts stay whole: the table fits a phone without sideways scrolling */
+.ye-table--fit td:not(:first-child), .ye-table--fit th:not(:first-child) { white-space: nowrap; }
 /* label + amount tables: the amount column never wraps */
 .ye-table--amount td:last-child, .ye-table--amount th:last-child { white-space: nowrap; }
 .ye-table td { vertical-align: top; }
@@ -543,6 +546,7 @@ html.lenis, html.lenis body { height: auto; }
   .ye-section { padding: 24px 20px; }
   .ye-stack { --step: 8px; }
   .ye-table--labels th, .ye-table--labels td { padding: 10px 6px; }
+  .ye-table--fit th, .ye-table--fit td { padding: 10px 6px; }
 
   .mission { position: relative; top: auto; }
   .mission__title { margin-bottom: 32px; }
