@@ -130,15 +130,15 @@
 
   /* Personal year-end checklist: shows only the topics ticked "רלוונטי לי" (kept on this device);
      unticking one removes it; the PDF button prints the list. */
-  /* Year-end picks: the "רלוונטי לי" button on each topic card and the "הפק רשימה" bar share
-     their ticks with the checklist page (same localStorage key, ids = topic numbers). */
+  /* Year-end picks: the "רלוונטי לי" button on each topic card shares its ticks with the checklist
+     page (same localStorage key, ids = topic numbers); the "הפק רשימה" button at the end shows the count. */
   const pickKey = (name) => "eliraz-checklist-" + name;
   const readPicks = (name) => { try { return JSON.parse(localStorage.getItem(pickKey(name)) || "[]"); } catch (e) { return []; } };
   const writePicks = (name, ids) => { try { localStorage.setItem(pickKey(name), JSON.stringify(ids)); } catch (e) { /* private mode */ } };
   const pickStack = document.querySelector(".ye-stack[data-picks]");
   if (pickStack) {
     const name = pickStack.dataset.picks;
-    const bar = document.querySelector(`.ye-listbar[data-picks="${name}"]`);
+    const end = document.querySelector(`[data-picks-end="${name}"]`);
     const buttons = [...pickStack.querySelectorAll(".ye-pick")];
     const paint = () => {
       const ids = readPicks(name);
@@ -147,11 +147,10 @@
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      if (bar) {
-        bar.hidden = ids.length === 0;
-        bar.querySelector(".ye-listbar__n").textContent = ids.length;
+      if (end) {
+        end.classList.toggle("has-picks", ids.length > 0);
+        end.querySelector(".ye-make__n").textContent = ids.length;
       }
-      document.documentElement.classList.toggle("has-listbar", ids.length > 0);
     };
     buttons.forEach((b) => b.addEventListener("click", () => {
       const ids = readPicks(name);

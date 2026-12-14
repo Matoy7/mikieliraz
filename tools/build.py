@@ -920,8 +920,13 @@ def year_end_page():
   </section>
   <article class="article ye">
     <div class="article__inner">
+      <p class="ye-howto fade-up"><span class="ye-howto__box" aria-hidden="true">{TICK_SVG}</span><span>סמנו <strong>„רלוונטי לי”</strong> בנושאים שמתאימים לכם, ובסוף הדף הפיקו את הרשימה האישית שלכם.</span></p>
       <nav class="ye-toc fade-up" aria-label="תוכן העניינים"><p class="ye-toc__title">בדף הזה</p><ol class="ye-toc__list">{toc}</ol></nav>
       <div class="ye-stack" data-picks="ye2026">{sections}
+      </div>
+      <div class="ye-make fade-up" data-picks-end="ye2026">
+        <a class="btn btn--dark ye-make__btn" href="{p}{CHECKLIST_SLUG}/">{LIST_ICON}<span>הפק רשימה (<span class="ye-make__n">0</span>)</span><span aria-hidden="true">←</span></a>
+        <p class="ye-make__none">עוד לא סימנתם נושאים. סמנו „רלוונטי לי” בנושאים שמתאימים לכם, ואז תוכלו להפיק רשימה.</p>
       </div>
       <p class="article__note fade-up">המידע כללי בלבד ואינו מחליף ייעוץ מקצועי אישי. הסכומים והשיעורים מתייחסים לשנת המס 2026, וההטבות כפופות לתנאים הקבועים בחוק.</p>
       <div class="article__cta fade-up">
@@ -930,8 +935,6 @@ def year_end_page():
       </div>
     </div>
   </article>
-  <a class="ye-listbar" href="{p}{CHECKLIST_SLUG}/" data-picks="ye2026" hidden>
-    {LIST_ICON}<span>הרשימה שלי (<b class="ye-listbar__n">0</b>)</span><span class="ye-listbar__go">הפק רשימה <span aria-hidden="true">←</span></span></a>
 </main>
 {footer(p)}"""
 
